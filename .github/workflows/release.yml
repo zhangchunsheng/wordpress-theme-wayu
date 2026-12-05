@@ -249,7 +249,7 @@ jobs:
                 . as $commit
                 | ($commit.commit.message | split("\n")[0]) as $header
                 | select(($header | test("^Merge ")) | not)
-                | (try ($header | capture("^(?<type>[A-Za-z]+)(?:\\((?<scope>[^)]+)\\))?!?:[[:space:]]+(?<subject>.+)$")) catch null) as $parsed
+                | ((try ($header | capture("^(?<type>[A-Za-z]+)(?:\\((?<scope>[^)]+)\\))?!?:[[:space:]]+(?<subject>.+)$")) catch null) // null) as $parsed
                 | {
                     type: ($parsed.type // null), scope: ($parsed.scope // null),
                     subject: ($parsed.subject // null), header: $header, hash: $commit.sha,
