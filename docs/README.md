@@ -1,4 +1,6 @@
 ```shell
 根据项目../docker-wordpress/wordpress-theme-wayu的代码，开发一个wordpress主题wayu，中文名蛙鱼，保留所有功能，命名空间等包含wayu的信息均需要修改，使用Wayu/Theme的命名空间，wy_等前缀需要修改为wy_
 为什么github actions没有执行？
+将screenshot.png添加到README.md中
+更新版本到v0.0.3
 ```

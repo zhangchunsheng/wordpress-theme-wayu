@@ -1,6 +1,6 @@
 {
   "name": "wayu",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "devDependencies": {
     "@babel/cli": "^7.29.7",
     "@babel/core": "^7.29.7",
