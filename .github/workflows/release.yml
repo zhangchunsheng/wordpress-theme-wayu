@@ -211,15 +211,27 @@ jobs:
             fi
           done
 
-          previous_tag="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name')"
-          if [[ ! "${previous_tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || "${previous_tag}" == "${tag}" ]]; then
-            echo "Could not determine the previous stable release tag" >&2
+          previous_tag="$(
+            gh api "${releases_endpoint}" | jq -r --arg tag "${tag}" \
+              '[.[] | select(.draft == false and .prerelease == false and .tag_name != $tag)][0].tag_name // empty'
+          )"
+          if [[ -n "${previous_tag}" && ! "${previous_tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Previous stable release tag is not a semantic version: ${previous_tag}" >&2
             exit 1
           fi
-          compare_json="$(
-            gh api --paginate --slurp \
-              "repos/${GITHUB_REPOSITORY}/compare/${previous_tag}...${tag}?per_page=100"
-          )"
+          if [[ -n "${previous_tag}" ]]; then
+            compare_json="$(
+              gh api --paginate --slurp \
+                "repos/${GITHUB_REPOSITORY}/compare/${previous_tag}...${tag}?per_page=100"
+            )"
+          else
+            echo "No previous stable release found; generating the initial release changelog."
+            compare_json="$(
+              gh api --paginate --slurp \
+                "repos/${GITHUB_REPOSITORY}/commits?sha=${tag}&per_page=100" \
+                | jq -c '[{commits: [.[][]]}]'
+            )"
+          fi
           commit_count="$(jq '[.[] | .commits[]] | length' <<<"${compare_json}")"
           if (( commit_count == 0 )); then
             echo "No commits found between ${previous_tag} and ${tag}" >&2

@@ -1,0 +1,28 @@
+Run set -euo pipefail
+  set -euo pipefail
+  
+  tag="${GITHUB_REF_NAME}"
+  if [[ ! "${tag}" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+    echo "Release tag must match vX.Y.Z; received: ${tag}" >&2
+    exit 1
+  fi
+  
+  tag_version="${BASH_REMATCH[1]}"
+  mapfile -t style_versions < <(
+    sed -nE 's/^Version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+)[[:space:]]*$/\1/p' style.css
+  )
+  if (( ${#style_versions[@]} != 1 )); then
+    echo "style.css must contain exactly one strict X.Y.Z Version header" >&2
+    exit 1
+  fi
+  if [[ "${style_versions[0]}" != "${tag_version}" ]]; then
+    echo "Tag version ${tag_version} does not match style.css ${style_versions[0]}" >&2
+    exit 1
+  fi
+  shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+  env:
+    COMPOSER_PROCESS_TIMEOUT: 0
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_NO_AUDIT: 1
+Tag version 0.0.1 does not match style.css 2.12.0
+Error: Process completed with exit code 1.
