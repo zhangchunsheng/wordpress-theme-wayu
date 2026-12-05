@@ -4,4 +4,5 @@
 将screenshot.png添加到README.md中
 更新版本到v0.0.3
 将screenshot.png调整为适合的尺寸
+更新版本到v0.0.4
 ```
