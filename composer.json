@@ -1,0 +1,32 @@
+{
+  "name": "zhangchunsheng/wordpress-theme-wayu",
+  "description": "Wayu (蛙鱼) is a responsive WordPress theme with dark/light modes, instant loading, and multiple layouts.",
+  "type": "project",
+  "license": "GPL-3.0-only",
+  "autoload": {
+    "psr-4": {
+      "Wayu\\Theme\\": "inc/"
+    }
+  },
+  "authors": [
+    {
+      "name": "zhangchunsheng"
+    }
+  ],
+  "require": {
+    "yurunsoft/yurun-oauth-login": "~3.0",
+    "zoujingli/ip2region": "^2.0",
+    "orhanerday/open-ai": "^4.7",
+    "rahul900day/gpt-3-encoder": "^1.1",
+    "yahnis-elsts/plugin-update-checker": "^5.7"
+  },
+  "config": {
+    "platform-check": false,
+    "allow-plugins": {
+      "php-http/discovery": false
+    },
+    "platform": {
+      "php": "7.4"
+    }
+  }
+}

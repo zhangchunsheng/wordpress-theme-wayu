@@ -1,0 +1,30 @@
+<!--文章列表-->
+<div id="posts">
+    <div class="<?php if(!wy_post_style_list()){echo 'row';} ?> me-0 ms-0">
+        <?php while(have_posts()) : the_post(); ?>
+            <?php get_template_part('templates/module','post') ?>
+        <?php endwhile; ?>
+    </div>
+    <?php
+    $show_load_more = false;
+    if (is_home()) {
+        $index_mode = wy_get_option('index_mode', '');
+        if ($index_mode == 'blog' && wy_is_checked('blog_show_load_more')) {
+            $show_load_more = true;
+        } elseif ($index_mode == 'cms' && wy_is_checked('cms_show_load_more')) {
+            $show_load_more = true;
+        }
+    }
+
+    $show_pagination = !(wy_get_option('index_mode','')=='cms' && is_home()) || wy_get_option('cms_show_pagination',false);
+    ?>
+    <?php if ($show_load_more): ?>
+    <div class="text-center mt20 mb20">
+        <button id="load-more-btn" class="btn btn-sm btn-outline-primary" data-paged="<?php echo isset($paged) ? $paged : 1; ?>">
+            <i class="fa fa-plus"></i> <?php _e('加载更多', WAYU) ?>
+        </button>
+    </div>
+    <?php elseif ($show_pagination): ?>
+    <?php wy_paging(); ?>
+    <?php endif; ?>
+</div>

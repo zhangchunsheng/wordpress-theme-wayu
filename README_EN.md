@@ -1,0 +1,69 @@
+# Wayu WordPress Theme
+
+[中文](./README.md) | English
+
+<div align="center">
+  <img alt="Wayu logo" height="120" src="./assets/img/logo/wayu.png" width="120"/>
+  <p>Wayu (蛙鱼) is a responsive WordPress theme with dark/light modes, instant loading, and multiple layouts.</p>
+</div>
+
+## Requirements
+
+- WordPress `>= 6.0`
+- PHP `>= 7.4`
+- Node.js `>= 14` for development builds
+
+## Installation
+
+1. Download `Wayu-VX.Y.Z.zip` from [Releases](https://github.com/zhangchunsheng/wordpress-theme-wayu/releases).
+2. In WordPress, open **Appearance → Themes → Add New → Upload Theme**.
+3. Upload the package, then install and activate Wayu.
+
+Back up your site and database first. GitHub's automatically generated `Source code` archives are source snapshots, not installable release packages.
+
+## Features
+
+- Light, dark, and system color modes; instant navigation and Ajax post loading.
+- Blog, CMS, and company layouts with responsive sidebars.
+- Frontend user center and QQ, GitHub, Gitee, Weibo, and Rainbow OAuth login.
+- Ajax comments, notifications, likes, rewards, poster generation, and sharing.
+- SEO tools, reading statistics, article TOC, code copy, and lazy-loaded images.
+- Page templates, shortcodes, widgets, ad slots, links, and announcements.
+- Captcha, custom SMTP, frontend login/registration/password recovery.
+- ChatGPT, AI painting, DPlayer, Twemoji, and a Gutenberg alert block.
+- Vue 3 + Naive UI settings, caching, custom colors, and online theme updates.
+
+See the [feature usage guide](./USAGE_EN.md) for details.
+
+## Development
+
+```bash
+npm ci
+composer install
+npm run build
+```
+
+- Less sources: `assets/style/`; output: `assets/dist/style/`.
+- JavaScript sources: `assets/js/`; output: `assets/dist/js/`.
+- PHP namespace: `Wayu\Theme`; function and Ajax action prefix: `wy_`.
+- Cache constants: `WYC_`; theme constant: `WAYU`; option name: `wayu_options`.
+
+Run `npm run dev` to watch and rebuild frontend assets.
+
+## Verification
+
+```bash
+find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+for test in tests/*.test.php; do php "$test"; done
+npm run build
+```
+
+## Links
+
+- [Usage guide](./USAGE_EN.md)
+- [Issue tracker](https://github.com/zhangchunsheng/wordpress-theme-wayu/issues)
+- [Releases](https://github.com/zhangchunsheng/wordpress-theme-wayu/releases)
+
+## License
+
+Wayu is derived from a GPL-3.0 theme and remains licensed under [GPL-3.0](./LICENSE). Please preserve the applicable copyright and attribution notices.

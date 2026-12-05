@@ -1,0 +1,23 @@
+<?php get_header() ?>
+
+    <div id="content" class="mt15 container">
+        <?php get_template_part('templates/box', 'global-top') ?>
+
+        <?php echo wy_breadcrumbs() ?>
+
+        <div class="row row-cols-1">
+            <div class="col-lg-<?php wy_hide_sidebar_out('12','8') ?> col-md-12 <?php wy_open_box_animated('animated fadeInLeft') ?> ">
+
+                <?php get_template_part('templates/module','posts') ?>
+
+            </div>
+            <?php get_sidebar() ?>
+        </div>
+
+
+        <?php get_template_part('templates/box', 'global-bottom') ?>
+    </div>
+
+
+
+<?php get_footer() ?>

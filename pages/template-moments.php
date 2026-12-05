@@ -1,0 +1,81 @@
+<?php
+/*
+Template Name: 时光圈
+*/
+
+get_header();
+
+?>
+
+<div id="page" class="container mt20">
+    <?php get_template_part('templates/box', 'global-top') ?>
+    <?php echo wy_breadcrumbs(); ?>
+    <?php
+    $page = get_query_var('paged') ? get_query_var('paged') : 1;
+    $cache_key = sprintf(WYC_MOMENTS, $page);
+    $posts = wy_cache_get($cache_key);
+    if (!$posts) {
+        $posts = query_posts(array(
+            'post_type' => 'moments',
+            'posts_per_page' => 10,
+            'paged' => get_query_var('paged') ? get_query_var('paged') : 1
+        ));
+        wy_cache_set($cache_key, $posts);
+    }
+    ?>
+    <div id="page-moments">
+        <div id="page-<?php the_ID() ?>" class="row">
+            <div id="posts"
+                 class="col-lg-<?php wy_hide_sidebar_out('12', '8') ?> col-md-12 <?php wy_open_box_animated('animated fadeInLeft') ?> ">
+                <?php foreach ($posts as $post):setup_postdata($post);
+                    the_post(); ?>
+                    <div class="mb20 wayu-text moments-item">
+                        <div class="row">
+                            <div class="col-12 col-md-1">
+                                <a class="meta ta3" href="<?php echo get_author_posts_url($post->post_author) ?>">
+                                    <div class="avatar mb10">
+                                        <img <?php echo wy_get_lazy_img_info(get_avatar_url(get_the_author_meta('email')), 'md-avatar mt-1') ?>
+                                                alt="<?php the_author_meta('display_name') ?>"
+                                                title="<?php the_author_meta('display_name') ?>">
+                                    </div>
+                                    <div class="t-line-1 info fs12"><?php the_author_meta('display_name') ?></div>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-11">
+                                <div class="p-block moment-content-box">
+                                    <span class="al"></span>
+                                    <div class="mt10 moment-content <?php get_entry_content_class() ?>">
+                                        <?php the_content(); ?>
+                                    </div>
+                                    <div class="mt10 moment-footer p-flex-s-right">
+                            <span class="t-sm c-sub">
+                            <span class="me-2"><i class="fa-regular fa-clock me-1"></i><?php wy_get_post_date(); ?></span>
+                            <?php if (!wy_is_checked('hide_post_views')): ?>
+                                <span class="me-2"><i
+                                            class="fa-regular fa-eye me-1"></i><?php wy_get_post_views() ?></span>
+                            <?php endif; ?>
+                                <?php if (!wy_post_comment_is_closed()): ?>
+                                    <a class="c-sub-a" <?php wy_link_target() ?> href="<?php the_permalink() ?>#comments">
+                                <i class="fa-regular fa-comment me-1"></i>
+                                <?php echo get_comments_number() ?></a>
+                                <?php endif; ?>
+                                <a class="c-sub-a ms-2" <?php wy_link_target() ?> href="<?php the_permalink() ?>">
+                                    <i class="fa-solid fa-arrow-up-right-from-square me-1"></i><?php _e('详情', WAYU) ?></a>
+                                </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach;
+                wp_reset_postdata(); ?>
+                <?php wy_paging(); ?>
+            </div>
+            <?php wp_reset_query();
+            get_sidebar() ?>
+        </div>
+    </div>
+    <?php get_template_part('templates/box', 'global-bottom') ?>
+</div>
+
+<?php get_footer() ?>
