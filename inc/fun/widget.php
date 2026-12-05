@@ -22,15 +22,15 @@ abstract class wayuWidgetBase extends WP_Widget{
         }
         if($type=='input'){
             $out .= "<input class='widefat' id='{$fid}' type='text' name='{$fname}'
-                   value='".(@$instance[$key])."' />";
+                   value='".esc_attr((string)($instance[$key] ?? ''))."' />";
         }
         if($type=='cats'){
             $out .= wp_dropdown_categories(array('name' => $fname,'echo'=>0,
                 'show_option_all' => __('全部分类', WAYU), 'hide_empty'=>0, 'hierarchical'=>1, 'selected'=>@$instance[$key]));
         }
         if($type=='text'){
-            $out .= '<textarea class="monospace widefat" rows="10" cols="40" id="'.($fid).'" 
-                name="'.$fname.'">'.@$instance[$key].'</textarea>';
+            $out .= '<textarea class="monospace widefat" rows="10" cols="40" id="'.($fid).'"
+                name="'.$fname.'">'.esc_textarea((string)($instance[$key] ?? '')).'</textarea>';
         }
         if($type=='checkbox'){
             $use = (isset($instance[$key]) && $instance[$key]=='on') ? 'checked' : '';
@@ -591,9 +591,19 @@ class wayuStrongText extends wayuWidgetBase {
         $this->merge_common_form($instance);
     }
 
+    function update($cur, $old) {
+        $instance = parent::update($cur, $old);
+        // 兼容旧版本或第三方编辑器保存为 HTML 实体的内容。
+        $content = html_entity_decode((string)($cur['content'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $instance['content'] = current_user_can('unfiltered_html') ? $content : wp_kses_post($content);
+        return $instance;
+    }
+
     function widget( $args, $instance ){
         $this->get_common_widget_header($instance);
-        echo '<div class="wayu-text t-md">'.$instance['content'].'</div>';
+        $content = (string)($instance['content'] ?? '');
+        $content = apply_filters('wayu_html_widget_content', $content, $instance, $this);
+        echo '<div class="wayu-text t-md">'.do_shortcode($content).'</div>';
         $this->get_common_widget_footer($instance);
      }
 }

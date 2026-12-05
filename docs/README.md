@@ -5,4 +5,5 @@
 更新版本到v0.0.3
 将screenshot.png调整为适合的尺寸
 更新版本到v0.0.4
+WordPress 7.1.5，Wayu HTML文本，无法渲染html内容
 ```
