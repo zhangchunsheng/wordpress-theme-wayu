@@ -106,7 +106,7 @@ function wy_toolbar_link(WP_Admin_Bar $bar)
         'id' => 'theme-docs',
         'parent' => $menu_id,
         'title' => '<i class="czs-doc-file" style="color:#496cf9"></i>&nbsp;' . __('主题文档', WAYU),
-        'href' => 'https://github.com/zhangchunsheng/wordpress-theme-wayu#readme',
+        'href' => 'https://wayu.luomor.com/',
         'meta' => array(
             'target' => 'blank'
         )

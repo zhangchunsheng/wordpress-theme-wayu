@@ -426,7 +426,7 @@ A: 在主题根目录创建子主题，或直接修改对应模板文件
 
 - **GitHub**: https://github.com/zhangchunsheng/wordpress-theme-wayu
 - **Issues**: https://github.com/zhangchunsheng/wordpress-theme-wayu/issues
-- **文档**: https://github.com/zhangchunsheng/wordpress-theme-wayu#readme
+- **文档**: https://wayu.luomor.com/
 
 ## 许可证
 

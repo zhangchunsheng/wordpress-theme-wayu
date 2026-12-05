@@ -382,7 +382,7 @@ A: 进入 `链接` → `链接分类`，鼠标悬停在分类名称上，查看�
 
 ## 更多帮助
 
-- 主题文档：https://github.com/zhangchunsheng/wordpress-theme-wayu#readme
+- 主题文档：https://wayu.luomor.com/
 - 问题反馈：https://github.com/zhangchunsheng/wordpress-theme-wayu/issues
 - QQ/微信交流群：https://github.com/zhangchunsheng/wordpress-theme-wayu/issues
 

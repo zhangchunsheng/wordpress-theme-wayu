@@ -382,7 +382,7 @@ A: Go to `Links` → `Link Categories`, hover over a category name, and look at 
 
 ## More Help
 
-- Theme Documentation: https://github.com/zhangchunsheng/wordpress-theme-wayu#readme
+- Theme Documentation: https://wayu.luomor.com/
 - Issue Feedback: https://github.com/zhangchunsheng/wordpress-theme-wayu/issues
 - Community Group: https://github.com/zhangchunsheng/wordpress-theme-wayu/issues
 

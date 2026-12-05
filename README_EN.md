@@ -60,6 +60,7 @@ npm run build
 
 ## Links
 
+- [Official website](https://wayu.luomor.com/)
 - [Usage guide](./USAGE_EN.md)
 - [Issue tracker](https://github.com/zhangchunsheng/wordpress-theme-wayu/issues)
 - [Releases](https://github.com/zhangchunsheng/wordpress-theme-wayu/releases)

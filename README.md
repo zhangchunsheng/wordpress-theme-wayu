@@ -68,6 +68,7 @@ npm run build
 
 ## 项目地址
 
+- [蛙鱼官方网站](https://wayu.luomor.com/)
 - [使用文档](./USAGE.md)
 - [问题反馈](https://github.com/zhangchunsheng/wordpress-theme-wayu/issues)
 - [版本发布](https://github.com/zhangchunsheng/wordpress-theme-wayu/releases)

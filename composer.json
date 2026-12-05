@@ -1,6 +1,7 @@
 {
   "name": "zhangchunsheng/wordpress-theme-wayu",
   "description": "Wayu (蛙鱼) is a responsive WordPress theme with dark/light modes, instant loading, and multiple layouts.",
+  "homepage": "https://wayu.luomor.com/",
   "type": "project",
   "license": "GPL-3.0-only",
   "autoload": {

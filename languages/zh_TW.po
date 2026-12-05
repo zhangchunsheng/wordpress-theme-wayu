@@ -249,6 +249,9 @@ msgid "Wayu"
 msgstr "Wayu"
 
 #. Theme URI of the plugin/theme
+msgid "https://wayu.luomor.com/"
+msgstr "https://wayu.luomor.com/"
+
 #. Author URI of the plugin/theme
 msgid "https://github.com/zhangchunsheng/wordpress-theme-wayu"
 msgstr "https://github.com/zhangchunsheng/wordpress-theme-wayu"
