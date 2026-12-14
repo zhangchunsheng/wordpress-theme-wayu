@@ -104,8 +104,8 @@ effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($scr
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
-effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the right above floating elements.');
-effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'bottom: 132px') !== false, 'Snow clear should avoid the existing floating action buttons.');
+effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'top: 90px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the upper right without covering bottom controls.');
+effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'top: 138px') !== false, 'Snow clear should be grouped below the music control without covering other buttons.');
 
 $fields = (new \Wayu\Theme\setting\options\OptionEffects())->get_fields();
 $defaults = [];
