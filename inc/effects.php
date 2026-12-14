@@ -34,6 +34,7 @@ function wy_effects_config()
     return [
         'music' => [
             'enabled' => wy_is_checked('effects_music_open', false),
+            'button' => wy_is_checked('effects_music_button', true),
             'url' => $music_url,
             'volume' => wy_effects_number(wy_get_option('effects_music_volume', 0.5), 0, 1, 0.5, true),
             'loop' => wy_is_checked('effects_music_loop', true),
