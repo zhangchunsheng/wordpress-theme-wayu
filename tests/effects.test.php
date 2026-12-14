@@ -47,7 +47,6 @@ $options['effects_snow_open'] = true;
 $config = wy_effects_config();
 effects_assert(strpos($config['music']['url'], rawurlencode('徐州味道.mp3')) !== false, 'Bundled music filename should be URL encoded.');
 effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] === true, 'Music defaults are incorrect.');
-effects_assert($config['music']['button'] === true, 'Music button configuration should be enabled when selected.');
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
 wy_effects_enqueue_assets();
 effects_assert(isset($scripts['wayu-effects']), 'Effects loader should be enqueued when enabled.');
@@ -99,13 +98,14 @@ effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Rel
 effects_assert(strpos($release, 'assets/music') !== false, 'Release must include music assets.');
 $script = file_get_contents(__DIR__ . '/../assets/js/effects.js');
 effects_assert(strpos($script, 'new Audio(config.music.url)') !== false, 'Music should use the configured audio URL.');
-effects_assert(strpos($script, 'function ensureMusicButton()') !== false, 'Music button should be recreated if footer output or PJAX markup is missing.');
 effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
 effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
 effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
+effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the right above floating elements.');
+effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'bottom: 132px') !== false, 'Snow clear should avoid the existing floating action buttons.');
 
 $fields = (new \Wayu\Theme\setting\options\OptionEffects())->get_fields();
 $defaults = [];

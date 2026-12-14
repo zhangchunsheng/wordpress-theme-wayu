@@ -21,29 +21,7 @@
         return document.getElementById('wayu-music-toggle');
     }
 
-    function ensureMusicButton() {
-        if (!config.music || !config.music.enabled || !config.music.button || musicButton()) {
-            return;
-        }
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.id = 'wayu-music-toggle';
-        button.className = 'p-block wayu-effect-control';
-        button.setAttribute('aria-pressed', 'false');
-        button.title = '播放背景音乐';
-        var icon = document.createElement('i');
-        icon.className = 'fa-solid fa-music';
-        icon.setAttribute('aria-hidden', 'true');
-        var label = document.createElement('span');
-        label.className = 'wayu-effect-control-label';
-        label.textContent = '播放音乐';
-        button.appendChild(icon);
-        button.appendChild(label);
-        document.body.appendChild(button);
-    }
-
     function updateMusicButton() {
-        ensureMusicButton();
         var button = musicButton();
         if (!button || !music) {
             return;
