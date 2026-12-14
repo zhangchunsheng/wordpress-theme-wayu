@@ -15,4 +15,6 @@ WordPress 主题
 优化SEO
 增加GEO配置，优化GEO
 更新版本到v0.0.7
+WordPress 主题
+增加live2d配置
 ```

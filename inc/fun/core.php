@@ -43,6 +43,7 @@ require_once WAYU_ABS_DIR . '/inc/fun/opt.php';
 require_once WAYU_ABS_DIR . '/inc/fun/post-meta.php';
 require_once WAYU_ABS_DIR . '/inc/seo.php';
 require_once WAYU_ABS_DIR . '/inc/geo.php';
+require_once WAYU_ABS_DIR . '/inc/live2d.php';
 require_once WAYU_ABS_DIR . '/inc/fun/sidebar.php';
 require_once WAYU_ABS_DIR . '/inc/fun/post-tags.php';
 require_once WAYU_ABS_DIR . '/inc/fun/comment-notify.php';

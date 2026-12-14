@@ -41,6 +41,12 @@ The optional **Generative Engine Optimization (GEO)** panel provides editor-cont
 
 Wayu does not call an online AI service or invent citations. Maintain summaries and references manually with accurate sources.
 
+## Live2D
+
+The optional **Live2D** panel supports custom model JSON URLs, left/right placement, canvas size, offsets, scale, opacity, z-index, mobile behavior, and the built-in dialog. Live2D is disabled by default and respects the operating system's reduced-motion preference.
+
+The bundled Shizuku model and runtime are served locally, so no third-party CDN is required. See `assets/libs/live2d/NOTICE.md` for upstream package and license information. Custom models require accessible assets and appropriate usage rights.
+
 See the [feature usage guide](./USAGE_EN.md) for details.
 
 ## Development

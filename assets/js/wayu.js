@@ -127,7 +127,8 @@ class Wayu {
         }
         InstantClick.on('change', (e) => {
             this.loadParams();
-            this.pageChangeInit()
+            this.pageChangeInit();
+            document.dispatchEvent(new CustomEvent('wayu:page-change'));
         })
         // InstantClick.on('receive',(url, body, title)=>{
         //     console.log(body)

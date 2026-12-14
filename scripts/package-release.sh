@@ -144,6 +144,7 @@ copy_required \
     gutenberg/components/alert/style-index.css \
     assets/dist/js/admin.min.js \
     assets/dist/js/libs.min.js \
+    assets/dist/js/live2d.min.js \
     assets/dist/js/page-ai.min.js \
     assets/dist/js/wayu.min.js \
     assets/dist/style/libs.min.css \
@@ -157,6 +158,7 @@ copy_required \
     assets/img \
     assets/libs/dplayer \
     assets/libs/layer \
+    assets/libs/live2d \
     assets/libs/gt4.js \
     assets/libs/html2canvas.min.js \
     assets/libs/jquery.min.js \
@@ -254,6 +256,10 @@ required_release_paths=(
     vendor/autoload.php
     vendor/yahnis-elsts/plugin-update-checker/plugin-update-checker.php
     assets/dist/js/wayu.min.js
+    assets/dist/js/live2d.min.js
+    assets/libs/live2d/L2Dwidget.min.js
+    assets/libs/live2d/L2Dwidget.0.min.js
+    assets/libs/live2d/models/shizuku/shizuku.model.json
     assets/dist/style/style.min.css
     assets/dist/setting/index.css
     assets/dist/setting/index.js
