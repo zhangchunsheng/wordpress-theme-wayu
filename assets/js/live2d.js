@@ -2,6 +2,9 @@
     'use strict';
 
     var initialized = false;
+    var eventsBound = false;
+    var dialogTimer = null;
+    var welcomeTimer = null;
     var config = window.WAYU_LIVE2D_CONFIG || {};
     var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -35,6 +38,68 @@
         updateVisibility();
     }
 
+    function randomMessage(messages) {
+        if (!Array.isArray(messages) || messages.length === 0) {
+            return '';
+        }
+        return messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    function showMessage(message, duration) {
+        var dialog = document.querySelector('#wayu-live2d-widget .live2d-widget-dialog');
+        if (!dialog || !message) {
+            return;
+        }
+        window.clearTimeout(dialogTimer);
+        dialog.innerText = message;
+        dialog.style.opacity = '1';
+        dialogTimer = window.setTimeout(function () {
+            dialog.style.opacity = '0';
+        }, duration || config.dialogDuration || 5000);
+    }
+
+    function showTapMessage(event) {
+        var canvas = document.getElementById('wayu-live2d-canvas');
+        if (!canvas || !event) {
+            return;
+        }
+        var rect = canvas.getBoundingClientRect();
+        var inside = event.clientX >= rect.left && event.clientX <= rect.right
+            && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (inside) {
+            showMessage(randomMessage(config.tapMessages));
+        }
+    }
+
+    function bindEvents() {
+        if (eventsBound) {
+            return;
+        }
+        eventsBound = true;
+        window.L2Dwidget.on('config', function () {
+            window.setTimeout(applyWidgetAttributes, 0);
+            window.setTimeout(applyWidgetAttributes, 1000);
+        });
+        window.L2Dwidget.on('create-dialog', function (container) {
+            if (config.position === 'left') {
+                container.style.right = 'auto';
+                container.style.left = '0';
+                container.style.transformOrigin = 'left';
+            }
+            if (config.loadingText) {
+                showMessage(config.loadingText, 1500);
+            }
+            window.clearTimeout(welcomeTimer);
+            var welcome = randomMessage(config.welcomeMessages);
+            if (welcome) {
+                welcomeTimer = window.setTimeout(function () {
+                    showMessage(welcome);
+                }, config.loadingText ? 1600 : 300);
+            }
+        });
+        window.L2Dwidget.on('tap', showTapMessage);
+    }
+
     function initLive2d() {
         if (initialized || reducedMotionEnabled() || !config.modelJsonPath) {
             return;
@@ -48,10 +113,7 @@
 
         initialized = true;
         try {
-            window.L2Dwidget.on('config', function () {
-                window.setTimeout(applyWidgetAttributes, 0);
-                window.setTimeout(applyWidgetAttributes, 1000);
-            });
+            bindEvents();
             window.L2Dwidget.init({
                 model: {
                     jsonPath: config.modelJsonPath,

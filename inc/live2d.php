@@ -25,6 +25,44 @@ function wy_live2d_safe_model_url($url)
     return in_array($scheme, ['http', 'https'], true) ? esc_url_raw($url) : '';
 }
 
+function wy_live2d_message_lines($value, $defaults = [])
+{
+    if ($value === null) {
+        $value = $defaults;
+    }
+    if (is_array($value)) {
+        $value = implode("\n", array_filter($value, 'is_scalar'));
+    }
+    if (!is_scalar($value)) {
+        return [];
+    }
+    $messages = [];
+    foreach (preg_split('/\r\n|\r|\n/', (string)$value) as $line) {
+        $line = sanitize_text_field($line);
+        if ($line === '') {
+            continue;
+        }
+        if (function_exists('mb_substr')) {
+            $line = mb_substr($line, 0, 120, 'UTF-8');
+        } else {
+            $line = substr($line, 0, 120);
+        }
+        $messages[] = $line;
+        if (count($messages) >= 10) {
+            break;
+        }
+    }
+    return $messages;
+}
+
+function wy_live2d_default_messages($type)
+{
+    if ($type === 'welcome') {
+        return ['你好呀，我是蛙鱼，欢迎来到我的博客！', '今天也要保持好心情哦！', '想找什么内容？从搜索开始吧。'];
+    }
+    return ['嘻嘻，再点我就要害羞啦！', '别忘了看看最新文章哦！', '愿你今天有所收获！'];
+}
+
 function wy_live2d_config()
 {
     if (!wy_is_checked('live2d_open', false)) {
@@ -46,7 +84,11 @@ function wy_live2d_config()
         'zIndex' => wy_live2d_number(wy_get_option('live2d_z_index', 998), 1, 9999, 998),
         'mobileShow' => wy_is_checked('live2d_mobile_show', false),
         'mobileScale' => wy_live2d_number(wy_get_option('live2d_mobile_scale', 0.8), 0.5, 1.5, 0.8, true),
-        'dialog' => wy_is_checked('live2d_dialog', false),
+        'dialog' => wy_is_checked('live2d_dialog', true),
+        'welcomeMessages' => wy_live2d_message_lines(wy_get_option('live2d_welcome_messages'), wy_live2d_default_messages('welcome')),
+        'tapMessages' => wy_live2d_message_lines(wy_get_option('live2d_tap_messages'), wy_live2d_default_messages('tap')),
+        'loadingText' => wy_live2d_message_lines(wy_get_option('live2d_loading_text', '正在召唤蛙鱼，请稍候…'), [])[0] ?? '',
+        'dialogDuration' => wy_live2d_number(wy_get_option('live2d_dialog_duration', 5000), 2000, 15000, 5000),
         'respectReducedMotion' => wy_is_checked('live2d_respect_reduced_motion', true),
     ];
 }
@@ -67,6 +109,14 @@ function wy_live2d_sanitize_options($options, $old = null)
     if (isset($options['live2d_position']) && !in_array($options['live2d_position'], ['left', 'right'], true)) {
         $options['live2d_position'] = 'right';
     }
+    foreach (['live2d_welcome_messages', 'live2d_tap_messages'] as $key) {
+        if (array_key_exists($key, $options)) {
+            $options[$key] = implode("\n", wy_live2d_message_lines($options[$key], []));
+        }
+    }
+    if (isset($options['live2d_loading_text'])) {
+        $options['live2d_loading_text'] = wy_live2d_message_lines($options['live2d_loading_text'], [])[0] ?? '';
+    }
     $rules = [
         'live2d_width' => [80, 500, 200, false],
         'live2d_height' => [120, 800, 400, false],
@@ -76,6 +126,7 @@ function wy_live2d_sanitize_options($options, $old = null)
         'live2d_opacity' => [0.1, 1, 0.9, true],
         'live2d_z_index' => [1, 9999, 998, false],
         'live2d_mobile_scale' => [0.5, 1.5, 0.8, true],
+        'live2d_dialog_duration' => [2000, 15000, 5000, false],
     ];
     foreach ($rules as $key => $rule) {
         if (array_key_exists($key, $options)) {

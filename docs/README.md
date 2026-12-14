@@ -18,4 +18,6 @@ WordPress 主题
 WordPress 主题
 增加live2d配置
 更新版本到v0.0.8
+live2d使用中文模型
+更新版本到v0.0.9
 ```
