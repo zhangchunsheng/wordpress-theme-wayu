@@ -7,6 +7,10 @@ class OptionGlobal extends BaseOptionItem
 
     function get_fields(): array
     {
+        $palette_options = [];
+        foreach (wy_theme_palette_options() as $value => $palette) {
+            $palette_options[] = ['value' => $value, 'label' => $palette['label']];
+        }
         return [
             'key' => 'global',
             'label' => __('全局设置', WAYU),
@@ -99,6 +103,22 @@ class OptionGlobal extends BaseOptionItem
                             'label' => __('蓝黑', WAYU),
                         ],
                     ],
+                ],
+                [
+                    'id' => 'theme_light_palette',
+                    'label' => __('浅色模式主题颜色', WAYU),
+                    'type' => 'radio',
+                    'sdt' => 'default',
+                    'radioType' => 'button',
+                    'options' => $palette_options,
+                    'tips' => __('柔和绿参考 Soft Green 的米白与橄榄绿风格，浅粉参考 Light Pink 的灰粉与玫粉风格；仅影响浅色模式', WAYU),
+                ],
+                [
+                    'id' => 'theme_palette_s',
+                    'label' => __('允许用户选择主题配色', WAYU),
+                    'type' => 'switch',
+                    'sdt' => true,
+                    'tips' => __('开启后前台显示调色板按钮，用户选择会保存一年；关闭后统一使用上方默认配色', WAYU),
                 ],
                 [
                     'id' => 'theme_mode_s',

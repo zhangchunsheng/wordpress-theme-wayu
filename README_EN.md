@@ -33,6 +33,10 @@ Back up your site and database first. GitHub's automatically generated `Source c
 - ChatGPT, AI painting, DPlayer, Twemoji, and a Gutenberg alert block.
 - Vue 3 + Naive UI settings, caching, custom colors, and online theme updates.
 
+## Color palettes
+
+Light mode now includes the default palette, a Soft Green palette inspired by warm off-white and olive tones, and a Light Pink palette inspired by gray-pink surfaces and rose accents. Administrators can set the default light palette and allow visitors to choose from the frontend palette dialog. The selection persists for one year, works with PJAX navigation, and remains independent of the existing dark-mode palettes.
+
 ## SEO and GEO
 
 Wayu generates route-aware canonical URLs, descriptions, Open Graph, Twitter Cards, and robots rules. Disable the built-in SEO panel when using a third-party SEO plugin.

@@ -1,0 +1,77 @@
+<?php
+
+define('WAYU', 'wayu');
+$options = [];
+
+function palette_assert($condition, $message)
+{
+    if (!$condition) {
+        fwrite(STDERR, $message . PHP_EOL);
+        exit(1);
+    }
+}
+
+function __($text, $domain = null) { return $text; }
+function add_filter(...$args) {}
+function get_template() { return 'wayu'; }
+function wy_get_option($key, $default = null) { global $options; return $options[$key] ?? $default; }
+function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return in_array($value, [true, 1, '1', 'true', 'on'], true); }
+
+require __DIR__ . '/../inc/theme-palette.php';
+require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
+require __DIR__ . '/../inc/setting/options/OptionGlobal.php';
+
+$palettes = wy_theme_palette_options();
+palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink'], 'Palette presets should include default, soft green and light pink.');
+palette_assert($palettes['soft-green']['color'] === '#577909', 'Soft green accent should use the reference-inspired olive color.');
+palette_assert($palettes['light-pink']['color'] === '#e17092', 'Light pink swatch should use the reference-inspired pink color.');
+palette_assert(wy_theme_light_palette() === 'default', 'Default palette should preserve the original theme.');
+
+$_COOKIE['wayu_palette'] = 'soft-green';
+palette_assert(wy_theme_light_palette() === 'soft-green', 'Valid user palette should be read from the cookie.');
+$_COOKIE['wayu_palette'] = 'invalid';
+palette_assert(wy_theme_light_palette() === 'default', 'Invalid cookie palette should fall back to default.');
+$_COOKIE['wayu_palette'] = 'light-pink';
+$options['theme_palette_s'] = false;
+$options['theme_light_palette'] = 'soft-green';
+palette_assert(wy_theme_light_palette() === 'soft-green', 'Disabling user selection should force the administrator palette.');
+
+$sanitized = wy_sanitize_theme_palette_options([
+    'theme_light_palette' => 'invalid',
+    'theme_palette_s' => ['true'],
+]);
+palette_assert($sanitized['theme_light_palette'] === 'default', 'Invalid saved palette should be normalized.');
+palette_assert($sanitized['theme_palette_s'] === false, 'Array input must not enable user palette switching.');
+palette_assert(wy_sanitize_theme_palette_options(['theme_light_palette' => ['soft-green']])['theme_light_palette'] === 'default', 'Array palette input must be rejected.');
+
+$options['theme_light_palette'] = 'soft-green';
+$_COOKIE['wayu_palette'] = 'invalid';
+palette_assert(wy_theme_light_palette() === 'soft-green', 'Invalid cookie should fall back to the administrator palette.');
+
+$fields = (new \Wayu\Theme\setting\options\OptionGlobal())->get_fields();
+$defaults = [];
+foreach ($fields['fields'] as $field) {
+    $defaults[$field['id']] = $field;
+}
+palette_assert(isset($defaults['theme_light_palette'], $defaults['theme_palette_s']), 'Global settings should expose palette options.');
+palette_assert($defaults['theme_light_palette']['sdt'] === 'default', 'Default light palette setting is incorrect.');
+palette_assert($defaults['theme_palette_s']['sdt'] === true, 'User palette switching should be configurable.');
+
+$style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
+palette_assert(strpos($style, 'body.wayu-palette-soft-green:not(.wayu-dark)') !== false, 'Soft green should only override light mode variables.');
+palette_assert(strpos($style, 'body.wayu-palette-light-pink:not(.wayu-dark)') !== false, 'Light pink should only override light mode variables.');
+palette_assert(strpos($style, '--wy-bg-body: #fffae8') !== false, 'Soft green should include the reference-inspired warm background.');
+palette_assert(strpos($style, '--wy-c-primary: #b63f68') !== false, 'Light pink should use a readable primary color.');
+
+$script = file_get_contents(__DIR__ . '/../assets/js/wayu.js');
+palette_assert(strpos($script, 'themePaletteInit()') !== false, 'Palette picker should be implemented in the theme script.');
+palette_assert(strpos($script, "Cookies.set('wayu_palette', palette, {expires: 365})") !== false, 'User palette should persist for one year.');
+palette_assert(strpos($script, 'this.themePaletteInit();') !== false, 'Palette should be restored after PJAX navigation.');
+palette_assert(strpos($script, 'aria-pressed') !== false, 'Palette options should expose pressed state.');
+
+$header = file_get_contents(__DIR__ . '/../header.php');
+palette_assert(strpos($header, 'wayu-palette-') !== false, 'Header should render the selected palette class.');
+$palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
+palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
+
+echo "Theme palette tests passed\n";

@@ -12,6 +12,9 @@
                 theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
             document.documentElement.setAttribute('data-bs-theme', theme);
+            var paletteMatch = document.cookie.match(/(?:^|;\s*)wayu_palette=([^;]*)/);
+            var palette = paletteMatch ? decodeURIComponent(paletteMatch[1]) : '<?php echo esc_js(wy_theme_light_palette()); ?>';
+            document.documentElement.setAttribute('data-wayu-palette', palette);
         })();
     </script>
     <?php echo wy_icon_mate(); ?>
@@ -20,7 +23,7 @@
         <?php echo wy_get_option('tj_code_header', ''); ?>
     <?php endif; ?>
 </head>
-<body class="wayu-<?php echo esc_attr(wy_theme_mode()); ?> wayu-dark-palette-<?php echo esc_attr(wy_theme_dark_palette());
+<body class="wayu-<?php echo esc_attr(wy_theme_mode()); ?> wayu-dark-palette-<?php echo esc_attr(wy_theme_dark_palette()); ?> wayu-palette-<?php echo esc_attr(wy_theme_light_palette());
 echo current_theme_supports('custom-background') ? ' custom-background' : ''; ?>">
 <div>
     <?php if (is_single()): ?>
@@ -53,6 +56,9 @@ echo current_theme_supports('custom-background') ? ' custom-background' : ''; ?>
                 </div>
                 <div class="mobile-menus d-block d-lg-none p-1 wayu-text">
                     <i class="fa fa-bars t-md me-2 mobile-menu-s"></i>
+                    <?php if (wy_is_checked('theme_palette_s', true)): ?>
+                        <i class="fa fa-palette themePalette t-md me-2" role="button" tabindex="0" title="<?php esc_attr_e('选择主题配色', WAYU) ?>"></i>
+                    <?php endif; ?>
                     <?php if (wy_is_checked('theme_mode_s')): ?>
                         <i class="fa fa-<?php echo((wy_theme_mode() === 'auto' ? 'circle-half-stroke' : (wy_theme_light() ? 'sun' : 'moon'))); ?> colorMode t-md me-2"></i>
                     <?php endif; ?>

@@ -44,6 +44,7 @@ require_once WAYU_ABS_DIR . '/inc/fun/post-meta.php';
 require_once WAYU_ABS_DIR . '/inc/seo.php';
 require_once WAYU_ABS_DIR . '/inc/geo.php';
 require_once WAYU_ABS_DIR . '/inc/live2d.php';
+require_once WAYU_ABS_DIR . '/inc/theme-palette.php';
 require_once WAYU_ABS_DIR . '/inc/fun/sidebar.php';
 require_once WAYU_ABS_DIR . '/inc/fun/post-tags.php';
 require_once WAYU_ABS_DIR . '/inc/fun/comment-notify.php';
@@ -939,6 +940,9 @@ function wy_get_main_menu($mobile = false)
         }
     }
     if (!$mobile) {
+        if (wy_is_checked('theme_palette_s', true)) {
+            $out .= '<li><a class="themePalette" data-bs-toggle="tooltip" title="' . esc_attr__('选择主题配色', WAYU) . '" href="javascript:void(0)"><i class="fa fa-palette"></i></a></li>';
+        }
         if (wy_is_checked('theme_mode_s')) {
             $out .= '<li><a class="colorMode" data-bs-toggle="tooltip" title="' . esc_attr__('模式切换', WAYU) . '" href="javascript:void(0)"><i class="fa fa-' . ((wy_theme_mode() === 'auto' ? 'circle-half-stroke' : (wy_theme_light() ? 'sun' : 'moon'))) . '"></i></a></li>';
         }

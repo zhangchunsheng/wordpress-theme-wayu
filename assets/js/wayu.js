@@ -479,6 +479,7 @@ class Wayu {
     pageChangeInit() {
         this.initReadProgress()
         this.modeInit();
+        this.themePaletteInit();
         this.scTcInit();
         this.loadCommentInfo();
         this.katexParse();
@@ -826,6 +827,87 @@ class Wayu {
                 })
             }
         }
+    }
+
+    themePaletteInit() {
+        const options = this.data.params.palette_options || {};
+        let palette = this.data.params.theme_palette || 'default';
+        if (this.data.params.palette_switch && Cookies.get('wayu_palette')) {
+            palette = Cookies.get('wayu_palette');
+        }
+        this.applyThemePalette(palette, false);
+        if (!this.data.params.palette_switch || this.data.instance.themePaletteEvents) {
+            return;
+        }
+        this.data.instance.themePaletteEvents = true;
+        $(document).on('click', '.themePalette', (e) => {
+            e.preventDefault();
+            this.showThemePalette();
+        });
+        $(document).on('keydown', '.themePalette', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.showThemePalette();
+            }
+        });
+        $(document).on('click', '.wayu-theme-option', (e) => {
+            const palette = $(e.currentTarget).attr('data-palette');
+            this.applyThemePalette(palette, true);
+            this.hideThemePalette();
+        });
+        $(document).on('click', '.wayu-theme-palette-backdrop, .wayu-theme-palette-close', () => {
+            this.hideThemePalette();
+        });
+        $(document).on('keydown.wayuThemePalette', (e) => {
+            if (e.key === 'Escape') {
+                this.hideThemePalette();
+            }
+        });
+    }
+
+    applyThemePalette(palette, persist = true) {
+        const options = this.data.params.palette_options || {};
+        if (!options[palette]) {
+            palette = 'default';
+        }
+        const body = $('body');
+        Object.keys(options).forEach((key) => body.removeClass('wayu-palette-' + key));
+        body.addClass('wayu-palette-' + palette);
+        document.documentElement.setAttribute('data-wayu-palette', palette);
+        if (persist && this.data.params.palette_switch) {
+            Cookies.set('wayu_palette', palette, {expires: 365});
+        }
+        $('.wayu-theme-option').attr('aria-pressed', 'false');
+        $('.wayu-theme-option[data-palette="' + palette + '"]').attr('aria-pressed', 'true');
+    }
+
+    showThemePalette() {
+        $('#wayu-theme-palette').remove();
+        const options = this.data.params.palette_options || {};
+        const root = $('<div id="wayu-theme-palette" class="wayu-theme-palette" role="dialog" aria-modal="true" aria-label="' + this.t('选择主题配色') + '"></div>');
+        const backdrop = $('<div class="wayu-theme-palette-backdrop" aria-hidden="true"></div>');
+        const dialog = $('<div class="wayu-theme-palette-dialog p-block"></div>');
+        const header = $('<div class="wayu-theme-palette-header"></div>');
+        header.append($('<strong></strong>').text(this.t('选择主题配色')));
+        header.append($('<button type="button" class="wayu-theme-palette-close" aria-label="Close">×</button>'));
+        const list = $('<div class="wayu-theme-options"></div>');
+        Object.entries(options).forEach(([key, option]) => {
+            const button = $('<button type="button" class="wayu-theme-option"></button>').attr('data-palette', key).attr('aria-pressed', 'false');
+            button.append($('<span class="wayu-theme-swatch" aria-hidden="true"></span>').css('background-color', option.color));
+            button.append($('<span></span>').text(option.label));
+            list.append(button);
+        });
+        dialog.append(header).append(list);
+        root.append(backdrop).append(dialog);
+        $('body').append(root);
+        const current = document.documentElement.getAttribute('data-wayu-palette') || 'default';
+        const currentButton = root.find('.wayu-theme-option[data-palette="' + current + '"]');
+        currentButton.attr('aria-pressed', 'true');
+        currentButton.trigger('focus');
+    }
+
+    hideThemePalette() {
+        $('#wayu-theme-palette').remove();
     }
 
     modeInit() {
