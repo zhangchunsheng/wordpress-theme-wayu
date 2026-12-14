@@ -14,4 +14,5 @@ WordPress 主题
 美化页面
 优化SEO
 增加GEO配置，优化GEO
+更新版本到v0.0.7
 ```
