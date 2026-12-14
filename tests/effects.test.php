@@ -1,0 +1,117 @@
+<?php
+
+define('WAYU', 'wayu');
+define('WAYU_CUR_VER_STR', 'test');
+$options = [];
+$scripts = [];
+$inline_scripts = [];
+$inline_styles = [];
+
+function effects_assert($condition, $message)
+{
+    if (!$condition) {
+        fwrite(STDERR, $message . PHP_EOL);
+        exit(1);
+    }
+}
+
+function __($text, $domain = null) { return $text; }
+function esc_html__($text, $domain = null) { return $text; }
+function esc_attr__($text, $domain = null) { return $text; }
+function esc_attr($text) { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
+function esc_html($text) { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
+function esc_url($url) { return (string)$url; }
+function esc_url_raw($url) { return trim((string)$url); }
+function wp_parse_url($url, $component = -1) { return $component === -1 ? parse_url($url) : parse_url($url, $component); }
+function wp_json_encode($data, $flags = 0) { return json_encode($data, $flags); }
+function add_action(...$args) {}
+function add_filter(...$args) {}
+function wy_get_static_url() { return 'https://example.test/wp-content/themes/wayu'; }
+function wy_get_option($key, $default = null) { global $options; return $options[$key] ?? $default; }
+function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return in_array($value, [true, 1, '1', 'true', 'on'], true); }
+function wp_enqueue_script($handle, $src, $deps = [], $version = null, $footer = false) { global $scripts; $scripts[$handle] = compact('src', 'deps', 'version', 'footer'); }
+function wp_add_inline_script($handle, $code, $position = 'after') { global $inline_scripts; $inline_scripts[$handle][$position] = $code; }
+function wp_add_inline_style($handle, $code) { global $inline_styles; $inline_styles[$handle][] = $code; }
+
+require __DIR__ . '/../inc/effects.php';
+require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
+require __DIR__ . '/../inc/setting/options/OptionEffects.php';
+
+$config = wy_effects_config();
+effects_assert($config['music']['enabled'] === false && $config['snow']['enabled'] === false, 'Music and snow must be disabled by default.');
+wy_effects_enqueue_assets();
+effects_assert($scripts === [], 'No effect script should load while music and snow are disabled.');
+
+$options['effects_music_open'] = true;
+$options['effects_snow_open'] = true;
+$config = wy_effects_config();
+effects_assert(strpos($config['music']['url'], rawurlencode('徐州味道.mp3')) !== false, 'Bundled music filename should be URL encoded.');
+effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] === true, 'Music defaults are incorrect.');
+effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
+wy_effects_enqueue_assets();
+effects_assert(isset($scripts['wayu-effects']), 'Effects loader should be enqueued when enabled.');
+effects_assert(isset($inline_scripts['wayu-effects']['before']), 'Effects configuration should be inline JSON.');
+
+ob_start();
+wy_effects_footer();
+$footer = ob_get_clean();
+effects_assert(strpos($footer, 'id="wayu-music-toggle"') !== false, 'Music control button is missing.');
+effects_assert(strpos($footer, 'id="wayu-snow-clear"') !== false, 'Snow clear button is missing.');
+effects_assert(substr_count($footer, 'class="p-block wayu-effect-control"') === 2, 'Effect controls should use p-block styling.');
+
+$options['effects_animation_open'] = true;
+$options['effects_cursor_open'] = true;
+$options['effects_cursor_url'] = '/images/cursor.png';
+$options['effects_menu_image_open'] = true;
+$options['effects_menu_image_url'] = '/images/menu.png';
+$classes = wy_effects_body_class([]);
+effects_assert(in_array('wayu-effects-fade-up', $classes, true), 'Animation body class is missing.');
+effects_assert(in_array('wayu-effects-custom-cursor', $classes, true), 'Custom cursor body class is missing.');
+effects_assert(in_array('wayu-snow-no-mobile', $classes, true), 'Mobile snow fallback class is missing.');
+ob_start();
+wy_effects_menu_image();
+$menu_image = ob_get_clean();
+effects_assert(strpos($menu_image, 'wayu-menu-decoration-right') !== false, 'Menu decoration should use the configured position.');
+effects_assert(strpos($menu_image, '/images/menu.png') !== false && strpos($menu_image, 'height:48px') !== false, 'Menu decoration URL or size is incorrect.');
+wy_effects_enqueue_assets();
+effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor.png') !== false, 'Custom cursor CSS should be registered.');
+
+$sanitized = wy_effects_sanitize_options([
+    'effects_music_open' => ['true'], 'effects_music_volume' => 2,
+    'effects_music_url' => 'javascript:alert(1)',
+    'effects_animation_type' => 'invalid', 'effects_menu_image_height' => 500,
+    'effects_menu_image_position' => 'invalid', 'effects_snow_density' => 999,
+    'effects_snow_speed' => -1, 'effects_snow_max_depth' => 0,
+]);
+effects_assert($sanitized['effects_music_open'] === false, 'Array input must not enable music.');
+effects_assert($sanitized['effects_music_volume'] === 1, 'Music volume should be clamped.');
+effects_assert($sanitized['effects_music_url'] === '', 'Unsafe music URLs must be rejected.');
+effects_assert($sanitized['effects_animation_type'] === 'fade-up', 'Invalid animation should use the default.');
+effects_assert($sanitized['effects_menu_image_height'] === 100, 'Menu image height should be clamped.');
+effects_assert($sanitized['effects_menu_image_position'] === 'right', 'Invalid menu image position should use default.');
+effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should be capped.');
+effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
+
+effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
+$release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
+effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
+effects_assert(strpos($release, 'assets/music') !== false, 'Release must include music assets.');
+$script = file_get_contents(__DIR__ . '/../assets/js/effects.js');
+effects_assert(strpos($script, 'new Audio(config.music.url)') !== false, 'Music should use the configured audio URL.');
+effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
+effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
+effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');
+$style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
+effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
+effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
+
+$fields = (new \Wayu\Theme\setting\options\OptionEffects())->get_fields();
+$defaults = [];
+foreach ($fields['fields'] as $field) {
+    $defaults[$field['id']] = $field['sdt'] ?? null;
+}
+effects_assert($defaults['effects_music_open'] === false && $defaults['effects_snow_open'] === false, 'Music and snow settings must be opt-in.');
+effects_assert($defaults['effects_animation_open'] === false, 'Animations must be opt-in.');
+effects_assert($defaults['effects_snow_accumulate'] === true && $defaults['effects_snow_clear'] === true, 'Accumulation and clearing should be available by default when snow is enabled.');
+
+echo "Effects tests passed\n";

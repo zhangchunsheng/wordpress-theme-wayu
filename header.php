@@ -68,6 +68,7 @@ echo current_theme_supports('custom-background') ? ' custom-background' : ''; ?>
                     <i class="search-modal-btn fa fa-search t-md position-relative" style="top:0.5px"></i>
                 </div>
             </div>
+            <?php wy_effects_menu_image(); ?>
         </div>
     </header>
     <div id="search" class="d-none">

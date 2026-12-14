@@ -12,6 +12,7 @@ use Wayu\Theme\setting\options\OptionCms;
 use Wayu\Theme\setting\options\OptionCompany;
 use Wayu\Theme\setting\options\OptionDebug;
 use Wayu\Theme\setting\options\OptionEmail;
+use Wayu\Theme\setting\options\OptionEffects;
 use Wayu\Theme\setting\options\OptionExtend;
 use Wayu\Theme\setting\options\OptionGlobal;
 use Wayu\Theme\setting\options\OptionGeo;
@@ -48,6 +49,7 @@ class WayuSetting
         $classes[] = ['class' => OptionSeo::class, 'sort' => 10];
         $classes[] = ['class' => OptionGeo::class, 'sort' => 10];
         $classes[] = ['class' => OptionLive2d::class, 'sort' => 11];
+        $classes[] = ['class' => OptionEffects::class, 'sort' => 11];
         $classes[] = ['class' => OptionExtend::class, 'sort' => 10];
         $classes[] = ['class' => OptionScript::class, 'sort' => 11];
         $classes[] = ['class' => OptionCache::class, 'sort' => 12];

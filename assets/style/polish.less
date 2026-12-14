@@ -258,6 +258,128 @@ div {
   }
 }
 
+.wayu-menu-decoration {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translateY(-50%);
+  opacity: .9;
+
+  &.wayu-menu-decoration-left {
+    left: 12px;
+  }
+
+  &.wayu-menu-decoration-right {
+    right: 12px;
+  }
+}
+
+.wayu-effect-control {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--wy-c-border);
+  background: var(--wy-bg-box);
+  color: var(--wy-c-font);
+  cursor: pointer;
+  box-shadow: var(--wy-shadow-sm);
+
+  &:hover {
+    color: var(--wy-c-primary);
+    transform: translateY(-2px);
+  }
+}
+
+#wayu-snow-clear {
+  bottom: 60px;
+}
+
+.wayu-effect-control-label {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+#wayu-snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+@keyframes wayu-effect-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wayu-effect-fade-side {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wayu-effect-zoom-in {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+body.wayu-effects-fade-up,
+body.wayu-effects-fade-side,
+body.wayu-effects-zoom-in {
+  #posts .post-item,
+  #post-main > .p-block,
+  #sidebar .p-block {
+    animation-duration: .55s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+
+  #posts .post-item:nth-child(2) { animation-delay: .05s; }
+  #posts .post-item:nth-child(3) { animation-delay: .1s; }
+  #posts .post-item:nth-child(4) { animation-delay: .15s; }
+  #posts .post-item:nth-child(5) { animation-delay: .2s; }
+  #posts .post-item:nth-child(6) { animation-delay: .25s; }
+
+  #menus > ul > li > a {
+    transition: color .2s ease, transform .2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+body.wayu-effects-fade-up {
+  #posts .post-item,
+  #post-main > .p-block,
+  #sidebar .p-block {
+    animation-name: wayu-effect-fade-up;
+  }
+}
+
+body.wayu-effects-fade-side {
+  #posts .post-item,
+  #post-main > .p-block,
+  #sidebar .p-block {
+    animation-name: wayu-effect-fade-side;
+  }
+}
+
+body.wayu-effects-zoom-in {
+  #posts .post-item,
+  #post-main > .p-block,
+  #sidebar .p-block {
+    animation-name: wayu-effect-zoom-in;
+  }
+}
+
 .badge,
 .wy-badge {
   border-radius: 5px;
@@ -497,6 +619,11 @@ textarea,
 }
 
 @media (max-width: 767px) {
+  .wayu-menu-decoration,
+  .wayu-snow-no-mobile #wayu-snow-clear {
+    display: none;
+  }
+
   .p-block,
   .widget {
     margin-bottom: 12px;

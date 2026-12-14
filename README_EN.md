@@ -33,6 +33,10 @@ Back up your site and database first. GitHub's automatically generated `Source c
 - ChatGPT, AI painting, DPlayer, Twemoji, and a Gutenberg alert block.
 - Vue 3 + Naive UI settings, caching, custom colors, and online theme updates.
 
+## Page effects
+
+The optional **Page Effects** panel includes background music with a play/pause control, configurable entry animations, menu decoration and cursor images, and a canvas snow effect. Music uses `assets/music/徐州味道.mp3` by default or a custom audio URL. Snow density, speed, mobile behavior, accumulation depth, and one-click clearing are configurable. Animations and snow respect reduced-motion preferences and are disabled by default.
+
 ## Color palettes
 
 Light mode now includes the default palette, a Soft Green palette inspired by warm off-white and olive tones, and a Light Pink palette inspired by gray-pink surfaces and rose accents. Administrators can set the default light palette and allow visitors to choose from the frontend palette dialog. The selection persists for one year, works with PJAX navigation, and remains independent of the existing dark-mode palettes.

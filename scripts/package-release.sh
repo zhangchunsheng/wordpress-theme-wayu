@@ -143,6 +143,7 @@ copy_required \
     gutenberg/components/alert/index.js \
     gutenberg/components/alert/style-index.css \
     assets/dist/js/admin.min.js \
+    assets/dist/js/effects.min.js \
     assets/dist/js/libs.min.js \
     assets/dist/js/live2d.min.js \
     assets/dist/js/page-ai.min.js \
@@ -165,6 +166,7 @@ copy_required \
     assets/libs/marked.js \
     assets/libs/spark-md5.min.js \
     assets/libs/strawberry-icon.css \
+    assets/music \
     cache/index.html
 
 setting_entry="$package_dir/assets/dist/setting/index.js"
@@ -257,6 +259,8 @@ required_release_paths=(
     vendor/yahnis-elsts/plugin-update-checker/plugin-update-checker.php
     assets/dist/js/wayu.min.js
     assets/dist/js/live2d.min.js
+    assets/dist/js/effects.min.js
+    assets/music/徐州味道.mp3
     assets/libs/live2d/L2Dwidget.min.js
     assets/libs/live2d/L2Dwidget.0.min.js
     assets/libs/live2d/models/shizuku/shizuku.model.json

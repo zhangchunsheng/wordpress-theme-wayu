@@ -29,4 +29,7 @@ live2d使用中文模型，中文语音，除了用户手动输入模型地址�
 增加主题，参考https://marketplace.visualstudio.com/items?itemName=lainbo.soft-green&ssr=false#overview
 增加主题，参考https://marketplace.visualstudio.com/items?itemName=mgwg.light-pink-theme
 更新版本到v0.0.12
+1.增加背景音乐《徐州味道.mp3》，assets/music/徐州味道.mp3，增加按钮可关闭，参考div class="p-block"
+2.美化页面，增加动画效果，菜单、鼠标等增加图片样式，可配置
+3.增加下雪效果，可配置雪的密度和速度，雪可以累积在屏幕上，用户可以点击清除雪
 ```
