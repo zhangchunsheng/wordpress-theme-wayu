@@ -17,4 +17,5 @@ WordPress 主题
 更新版本到v0.0.7
 WordPress 主题
 增加live2d配置
+更新版本到v0.0.8
 ```
