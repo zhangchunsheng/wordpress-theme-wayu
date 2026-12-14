@@ -243,3 +243,63 @@ Run set -euo pipefail
 No previous stable release found; generating the initial release changelog.
 Generated release changelog is empty
 Error: Process completed with exit code 1.
+⏺ 有，但需要把中文角色模型、现成中文语音包、中文 TTS 实时合成分开看。经过搜索，暂未找到一套同时明确允许“网页看板
+  娘使用、二次修改、公开再分发”的中文模型＋中文语音资源。
+
+  1. 中文角色模型：有
+
+  可以找到以下资源：
+
+  - 梦梦奈：官方应用具有中文语音，但没有找到官方公开的 Live2D 模型和语音素材再分发许可，不建议从安装包提取。
+  - 洛天依相关项目：已有
+    Live2D＋中文语音方案，但项目中的模型使用权限存在非商业限制，不能直接视为通用可商用素材。
+  - 模之屋“月馨”等模型：提供 Live2D
+    模型下载，适合进一步筛选；需要逐项确认网站嵌入、修改、再分发和商业使用权限，未核实到配套中文语音包。
+  - Live2D 官方示例模型：授权说明相对清晰，适合应用集成，但不等于自带中文配音，仍需检查每个模型的独立条款。
+
+  2. 现成中文语音包：有，但授权限制较多
+  
+  - 梦梦奈等官方助手包含中文语音，但应用内的语音文件不代表可以提取后用于网站。
+  - 哔哩哔哩工房存在带中日配音的桌宠商品，但通常禁止二改、二传，不能打包进 Wayu。
+  - GitHub 上很多所谓“中文语音模型”，实际上是项目作者自行接入 TTS 或语音克隆，并非可自由下载的中文语音包。
+
+  3. 中文实时语音：方案比较成熟
+
+  以下项目可以生成中文语音：
+  
+  - Open-LLM-VTuber：支持 Live2D、语音交互及多种 TTS，包括 MeloTTS、GPT-SoVITS、CosyVoice、Edge TTS
+    等。项目代码为 MIT，但内置 Live2D 示例模型使用独立许可证。
+  - GPT-SoVITS：支持少样本中文语音合成和语音转换，可配合自录或已授权音色使用。
+  - 其他方案包括 CosyVoice、Edge TTS、MeloTTS。
+
+  这些属于外部中文语音服务，不是 Live2D 模型自身的功能。实时生成时需要额外部署服务，API 密钥也不能放在浏览器中。
+
+  对 Wayu 的建议
+
+  目前最稳妥的方案是：
+
+  1. 保留现有可配置模型和中文对话。
+  2. 增加“欢迎、点击、加载”等动作对应的中文 MP3 地址配置。
+  3. 使用你自录、购买或获得授权的中文语音，不直接打包互联网提取的音频。
+  4. 如果后续需要实时中文对话，再单独接入 GPT-SoVITS、CosyVoice 或 Open-LLM-VTuber，而不是简单更换模型 JSON。
+
+  这样既能实现中文配音，也能避免模型和语音的版权风险。
+
+  Sources
+
+  - Live2D 官方示例模型 (https://www.live2d.com/zh-CHS/learn/sample/)
+  - Open-LLM-VTuber (https://github.com/Open-LLM-VTuber/Open-LLM-VTuber)
+  - GPT-SoVITS 中文文档 (https://github.com/bilibili/GPT-SoVITS/blob/main/docs/cn/README.md)
+  - 模之屋“月馨”模型 (https://www.aplaybox.com/details/model/eNwxjyvTnWHD)
+  - Agent-LuoTianyi (https://github.com/SheepLiu712/Agent-LuoTianyi)
+  - 梦梦奈相关说明 (https://shouyou.gamersky.com/gl/201604/741626.shtml?tag=wap)
+  - Live2D 桌宠语音商品示例
+    (https://gf.bilibili.com/item/detail/1106281049?from=mall-up_itemDetail&msource=auto-dynamic&noTitleBar=1)
+
+'正在召唤蛙鱼，请稍候…' => 'loading.mp3',                                     
+'你好呀，我是蛙鱼，欢迎来到我的博客！' => 'welcome-01.mp3',                   
+'今天也要保持好心情哦！' => 'welcome-02.mp3',                                 
+'想找什么内容？从搜索开始吧。' => 'welcome-03.mp3',                           
+'嘻嘻，再点我就要害羞啦！' => 'tap-01.mp3',                                   
+'别忘了看看最新文章哦！' => 'tap-02.mp3',                                     
+'愿你今天有所收获！' => 'tap-03.mp3',       

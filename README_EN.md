@@ -43,7 +43,7 @@ Wayu does not call an online AI service or invent citations. Maintain summaries 
 
 ## Live2D
 
-The optional **Live2D** panel supports custom model JSON URLs, left/right placement, canvas size, offsets, scale, opacity, z-index, and mobile behavior. Configurable Chinese loading text, random welcome messages, tap replies, and dialog duration are included without calling a third-party quote API. Live2D is disabled by default and respects the operating system's reduced-motion preference.
+The optional **Live2D** panel provides Shizuku, Koharu, and Haruto presets or a custom model JSON URL, plus placement, canvas size, offsets, scale, opacity, z-index, and mobile behavior. Configurable Chinese loading text, random welcome messages, tap replies, dialog duration, local Mandarin audio, volume, and text-to-audio mappings are included without calling a third-party quote or TTS API. Live2D is disabled by default and respects the operating system's reduced-motion preference.
 
 The bundled Shizuku model and runtime are served locally, so no third-party CDN is required. See `assets/libs/live2d/NOTICE.md` for upstream package and license information. Custom models require accessible assets and appropriate usage rights.
 

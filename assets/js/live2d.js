@@ -5,6 +5,8 @@
     var eventsBound = false;
     var dialogTimer = null;
     var welcomeTimer = null;
+    var audioPlayer = null;
+    var pendingVoice = '';
     var config = window.WAYU_LIVE2D_CONFIG || {};
     var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -45,6 +47,37 @@
         return messages[Math.floor(Math.random() * messages.length)];
     }
 
+    function playVoice(message) {
+        if (!config.voiceEnabled || !config.voiceMap || !config.voiceMap[message]) {
+            return;
+        }
+        try {
+            if (audioPlayer) {
+                audioPlayer.pause();
+            }
+            audioPlayer = new Audio(config.voiceMap[message]);
+            audioPlayer.preload = 'auto';
+            audioPlayer.volume = typeof config.voiceVolume === 'number' ? config.voiceVolume : 0.8;
+            pendingVoice = '';
+            var playback = audioPlayer.play();
+            if (playback && typeof playback.catch === 'function') {
+                playback.catch(function () {
+                    pendingVoice = message;
+                });
+            }
+        } catch (error) {
+            pendingVoice = message;
+        }
+    }
+
+    document.addEventListener('pointerdown', function () {
+        if (pendingVoice) {
+            var message = pendingVoice;
+            pendingVoice = '';
+            playVoice(message);
+        }
+    });
+
     function showMessage(message, duration) {
         var dialog = document.querySelector('#wayu-live2d-widget .live2d-widget-dialog');
         if (!dialog || !message) {
@@ -53,6 +86,7 @@
         window.clearTimeout(dialogTimer);
         dialog.innerText = message;
         dialog.style.opacity = '1';
+        playVoice(message);
         dialogTimer = window.setTimeout(function () {
             dialog.style.opacity = '0';
         }, duration || config.dialogDuration || 5000);
@@ -170,6 +204,10 @@
     });
 
     document.addEventListener('wayu:page-change', function () {
+        if (audioPlayer) {
+            audioPlayer.pause();
+        }
+        pendingVoice = '';
         if (!widgetElement()) {
             initialized = false;
         }

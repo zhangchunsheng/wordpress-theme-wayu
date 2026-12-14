@@ -63,16 +63,83 @@ function wy_live2d_default_messages($type)
     return ['嘻嘻，再点我就要害羞啦！', '别忘了看看最新文章哦！', '愿你今天有所收获！'];
 }
 
+function wy_live2d_models()
+{
+    $base = wy_get_static_url() . '/assets/libs/live2d/models/';
+    return [
+        'shizuku' => ['label' => 'Shizuku（雫）', 'url' => $base . 'shizuku/shizuku.model.json'],
+        'koharu' => ['label' => 'Koharu（小春）', 'url' => $base . 'koharu/koharu.model.json'],
+        'haruto' => ['label' => 'Haruto（晴人）', 'url' => $base . 'haruto/haruto.model.json'],
+    ];
+}
+
+function wy_live2d_selected_model()
+{
+    $model = wy_get_option('live2d_model');
+    if ($model === null) {
+        $model = wy_live2d_safe_model_url(wy_get_option('live2d_model_url')) !== '' ? 'custom' : 'shizuku';
+    }
+    $presets = wy_live2d_models();
+    return is_string($model) && ($model === 'custom' || isset($presets[$model])) ? $model : 'shizuku';
+}
+
+function wy_live2d_default_voice_map()
+{
+    $base = wy_get_static_url() . '/assets/libs/live2d/voice/zh-CN/';
+    return [
+        '正在召唤蛙鱼，请稍候…' => $base . 'loading.mp3',
+        '你好呀，我是蛙鱼，欢迎来到我的博客！' => $base . 'welcome-01.mp3',
+        '今天也要保持好心情哦！' => $base . 'welcome-02.mp3',
+        '想找什么内容？从搜索开始吧。' => $base . 'welcome-03.mp3',
+        '嘻嘻，再点我就要害羞啦！' => $base . 'tap-01.mp3',
+        '别忘了看看最新文章哦！' => $base . 'tap-02.mp3',
+        '愿你今天有所收获！' => $base . 'tap-03.mp3',
+    ];
+}
+
+function wy_live2d_custom_voice_map($value)
+{
+    if (!is_scalar($value)) {
+        return [];
+    }
+    $map = [];
+    foreach (preg_split('/\r\n|\r|\n/', (string)$value) as $line) {
+        $line = trim($line);
+        if ($line === '' || strpos($line, '|') === false) {
+            continue;
+        }
+        list($text, $url) = explode('|', $line, 2);
+        $text = sanitize_text_field($text);
+        $url = wy_live2d_safe_model_url($url);
+        if ($text !== '' && $url !== '') {
+            $map[$text] = $url;
+        }
+        if (count($map) >= 20) {
+            break;
+        }
+    }
+    return $map;
+}
+
 function wy_live2d_config()
 {
     if (!wy_is_checked('live2d_open', false)) {
         return [];
     }
-    $model_url = wy_live2d_safe_model_url(wy_get_option('live2d_model_url'));
-    if ($model_url === '') {
-        $model_url = wy_get_static_url() . '/assets/libs/live2d/models/shizuku/shizuku.model.json';
+    $selected_model = wy_live2d_selected_model();
+    if ($selected_model === 'custom') {
+        $model_url = wy_live2d_safe_model_url(wy_get_option('live2d_model_url'));
+        if ($model_url === '') {
+            $selected_model = 'shizuku';
+        }
     }
+    if ($selected_model !== 'custom') {
+        $presets = wy_live2d_models();
+        $model_url = $presets[$selected_model]['url'];
+    }
+    $voice_map = array_merge(wy_live2d_default_voice_map(), wy_live2d_custom_voice_map(wy_get_option('live2d_voice_map')));
     return [
+        'model' => $selected_model,
         'modelJsonPath' => $model_url,
         'position' => wy_get_option('live2d_position', 'right') === 'left' ? 'left' : 'right',
         'width' => wy_live2d_number(wy_get_option('live2d_width', 200), 80, 500, 200),
@@ -89,6 +156,9 @@ function wy_live2d_config()
         'tapMessages' => wy_live2d_message_lines(wy_get_option('live2d_tap_messages'), wy_live2d_default_messages('tap')),
         'loadingText' => wy_live2d_message_lines(wy_get_option('live2d_loading_text', '正在召唤蛙鱼，请稍候…'), [])[0] ?? '',
         'dialogDuration' => wy_live2d_number(wy_get_option('live2d_dialog_duration', 5000), 2000, 15000, 5000),
+        'voiceEnabled' => wy_is_checked('live2d_voice_open', true),
+        'voiceVolume' => wy_live2d_number(wy_get_option('live2d_voice_volume', 0.8), 0, 1, 0.8, true),
+        'voiceMap' => $voice_map,
         'respectReducedMotion' => wy_is_checked('live2d_respect_reduced_motion', true),
     ];
 }
@@ -98,13 +168,26 @@ function wy_live2d_sanitize_options($options, $old = null)
     if (!is_array($options)) {
         return $options;
     }
-    foreach (['live2d_open', 'live2d_mobile_show', 'live2d_dialog', 'live2d_respect_reduced_motion'] as $key) {
+    foreach (['live2d_open', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_respect_reduced_motion'] as $key) {
         if (array_key_exists($key, $options)) {
             $options[$key] = in_array($options[$key], [true, 1, '1', 'true', 'on'], true);
         }
     }
     if (isset($options['live2d_model_url'])) {
         $options['live2d_model_url'] = wy_live2d_safe_model_url($options['live2d_model_url']);
+    }
+    if (isset($options['live2d_model'])) {
+        $presets = wy_live2d_models();
+        if (!is_string($options['live2d_model']) || ($options['live2d_model'] !== 'custom' && !isset($presets[$options['live2d_model']]))) {
+            $options['live2d_model'] = 'shizuku';
+        }
+    }
+    if (isset($options['live2d_voice_map'])) {
+        $custom_voices = [];
+        foreach (wy_live2d_custom_voice_map($options['live2d_voice_map']) as $text => $url) {
+            $custom_voices[] = $text . ' | ' . $url;
+        }
+        $options['live2d_voice_map'] = implode("\n", $custom_voices);
     }
     if (isset($options['live2d_position']) && !in_array($options['live2d_position'], ['left', 'right'], true)) {
         $options['live2d_position'] = 'right';
@@ -127,6 +210,7 @@ function wy_live2d_sanitize_options($options, $old = null)
         'live2d_z_index' => [1, 9999, 998, false],
         'live2d_mobile_scale' => [0.5, 1.5, 0.8, true],
         'live2d_dialog_duration' => [2000, 15000, 5000, false],
+        'live2d_voice_volume' => [0, 1, 0.8, true],
     ];
     foreach ($rules as $key => $rule) {
         if (array_key_exists($key, $options)) {

@@ -260,6 +260,9 @@ required_release_paths=(
     assets/libs/live2d/L2Dwidget.min.js
     assets/libs/live2d/L2Dwidget.0.min.js
     assets/libs/live2d/models/shizuku/shizuku.model.json
+    assets/libs/live2d/models/koharu/koharu.model.json
+    assets/libs/live2d/models/haruto/haruto.model.json
+    assets/libs/live2d/voice/zh-CN/loading.mp3
     assets/dist/style/style.min.css
     assets/dist/setting/index.css
     assets/dist/setting/index.js

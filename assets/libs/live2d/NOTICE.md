@@ -17,6 +17,25 @@ License declared by the package: GPL-2.0
 Files: models/shizuku/**
 Original package metadata: models/shizuku/package.json
 
+Additional preset model: live2d-widget-model-koharu 1.0.5
+Source: https://www.npmjs.com/package/live2d-widget-model-koharu/v/1.0.5
+Project: https://github.com/xiazeyu/live2d-widget-models
+License declared by the package: GPL-2.0
+Files and original metadata: models/koharu/**
+
+Additional preset model: live2d-widget-model-haruto 1.0.5
+Source: https://www.npmjs.com/package/live2d-widget-model-haruto/v/1.0.5
+Project: https://github.com/xiazeyu/live2d-widget-models
+License declared by the package: GPL-2.0
+Files and original metadata: models/haruto/**
+
+Chinese voice examples: voice/zh-CN/*.mp3
+These seven short Mandarin audio files were generated locally with the macOS
+Tingting zh-CN speech voice from Wayu's own Chinese UI text. They do not contain
+third-party character recordings or downloaded voice packs. They are examples
+only; sites should replace them with their own recordings or properly licensed
+audio if their use case requires different voice or redistribution terms.
+
 The files are bundled without source modifications so Wayu can serve the runtime
 and default model locally instead of relying on a third-party CDN. Live2D itself
 is subject to the respective upstream terms and model/SDK licenses.
