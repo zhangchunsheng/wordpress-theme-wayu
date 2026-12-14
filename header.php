@@ -2,10 +2,7 @@
 <html lang="<?php echo esc_attr(str_replace('_', '-', get_locale())) ?>" data-bs-theme="<?php echo wy_theme_light() ? 'light' : 'dark'; ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta http-equiv='content-language' content='<?php echo esc_attr(get_locale()) ?>'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
         (function () {
             var match = document.cookie.match(/(?:^|;\s*)mode=([^;]*)/);
@@ -18,8 +15,6 @@
         })();
     </script>
     <?php echo wy_icon_mate(); ?>
-    <?php echo wy_get_seo_title(); ?>
-    <?php if(wy_is_checked('seo_open',true) && !defined('THE_SEO_FRAMEWORK_VERSION')) get_template_part('inc/seo') ?>
     <?php wp_head(); ?>
     <?php if (!empty(wy_get_option('tj_code_header', ''))): ?>
         <?php echo wy_get_option('tj_code_header', ''); ?>

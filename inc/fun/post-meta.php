@@ -20,6 +20,30 @@ WayuAbsMeta::newPostMeta('wy-post-seo', [
     ]
 ]);
 
+WayuAbsMeta::newPostMeta('wy-post-geo', [
+    'title' => __('GEO 生成式优化', WAYU),
+    'options' => [
+        array(
+            'id' => 'geo_summary',
+            'title' => __('内容摘要', WAYU),
+            'desc' => __('使用 1–3 句概括文章的核心结论；留空使用 SEO 描述或真实摘要，不会调用 AI 自动生成', WAYU),
+            'type' => 'textarea'
+        ),
+        array(
+            'id' => 'geo_about',
+            'title' => __('核心实体', WAYU),
+            'desc' => __('每行一个，格式：实体名称 | 权威链接（链接可选，例如 Wikipedia/Wikidata）', WAYU),
+            'type' => 'textarea'
+        ),
+        array(
+            'id' => 'geo_references',
+            'title' => __('参考文献', WAYU),
+            'desc' => __('每行一个，格式：资料标题 | https://example.com/source；仅填写真实参考来源', WAYU),
+            'type' => 'textarea'
+        )
+    ]
+]);
+
 WayuAbsMeta::newPostMeta('wy-post-basic', [
     'title' => __('基本设置', WAYU),
     'options' => [

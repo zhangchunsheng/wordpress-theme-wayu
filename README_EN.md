@@ -33,6 +33,14 @@ Back up your site and database first. GitHub's automatically generated `Source c
 - ChatGPT, AI painting, DPlayer, Twemoji, and a Gutenberg alert block.
 - Vue 3 + Naive UI settings, caching, custom colors, and online theme updates.
 
+## SEO and GEO
+
+Wayu generates route-aware canonical URLs, descriptions, Open Graph, Twitter Cards, and robots rules. Disable the built-in SEO panel when using a third-party SEO plugin.
+
+The optional **Generative Engine Optimization (GEO)** panel provides editor-controlled summaries, named entities, references, Article/WebSite JSON-LD, separate AI crawler policies, and an experimental `/llms.txt` endpoint. GEO is disabled by default. Visible summaries and structured data use the same content, and common SEO plugins suppress duplicate schema.
+
+Wayu does not call an online AI service or invent citations. Maintain summaries and references manually with accurate sources.
+
 See the [feature usage guide](./USAGE_EN.md) for details.
 
 ## Development

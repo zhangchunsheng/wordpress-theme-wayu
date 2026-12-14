@@ -52,6 +52,22 @@ class OptionSeo extends BaseOptionItem{
                     'showRefId' => 'seo_open',
                 ],
                 [
+                    'id' => 'seo_social_open',
+                    'label' => __('输出 Open Graph 与 Twitter Card', WAYU),
+                    'type' => 'switch',
+                    'sdt' => true,
+                    'showRefId' => 'seo_open',
+                    'tips' => __('用于社交分享预览，第三方 SEO 插件启用时自动停用', WAYU),
+                ],
+                [
+                    'id' => 'seo_noindex_search',
+                    'label' => __('搜索页禁止索引', WAYU),
+                    'type' => 'switch',
+                    'sdt' => true,
+                    'showRefId' => 'seo_open',
+                    'tips' => __('为搜索结果页输出 noindex,follow，减少重复内容', WAYU),
+                ],
+                [
                     'id' => 'no_category',
                     'label' => __('不显示分类链接中的<code>category</code>', WAYU),
                     'type' => 'switch',

@@ -95,6 +95,7 @@ function wy_ajax_update_theme_options()
         if (!current_user_can('unfiltered_html')) {
             $body = wy_theme_options_kses($body, get_option(WAYU_OPT));
         }
+        $body = apply_filters('wy_sanitize_theme_options', $body, get_option(WAYU_OPT));
         update_option(WAYU_OPT, $body);
         do_action('wy_option_updated', $body);
         flush_rewrite_rules();

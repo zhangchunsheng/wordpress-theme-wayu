@@ -10,4 +10,8 @@ WordPress 7.1.5，Wayu HTML文本，无法渲染html内容
 写一个网站介绍https://github.com/zhangchunsheng/wordpress-theme-wayu
 蛙鱼官方网站https://wayu.luomor.com/
 更新版本到v0.0.6
+WordPress 主题
+美化页面
+优化SEO
+增加GEO配置，优化GEO
 ```

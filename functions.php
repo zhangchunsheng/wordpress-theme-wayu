@@ -533,9 +533,9 @@ function wy_icon_mate() {
  * @author lvshujun
  * @date 2024-03-19
  */
-function wy_get_seo_title() {
-    // 未启用SEO返回空
-    if (!wy_is_checked('seo_open',true) || defined('THE_SEO_FRAMEWORK_VERSION')) {
+function wy_get_seo_title_text() {
+    // 未启用SEO时由 WordPress 或第三方 SEO 插件生成标题
+    if (!wy_seo_is_enabled()) {
         return '';
     }
     // 用户定义的连接符
@@ -564,7 +564,7 @@ function wy_get_seo_title() {
             $wy_title .= $wy_blog_name . $wy_paged_title;
         }
     } else if (is_search()) {
-        $wy_title .= sprintf(__('搜索"%s"的结果', WAYU), esc_html($_REQUEST['s'])) . $wy_common_end;
+        $wy_title .= sprintf(__('搜索"%s"的结果', WAYU), wp_strip_all_tags(get_search_query(false))) . $wy_common_end;
     } else if (is_single() || is_page()) {
         $wy_title .= single_post_title('', false) . $wy_common_end;
     } else if (is_year()) {
@@ -584,8 +584,25 @@ function wy_get_seo_title() {
     } else {
         $wy_title .= $wy_blog_name . $wy_paged_title;
     }
-    return '<title>' . esc_html($wy_title) . '</title>';
+    return $wy_title;
 }
+
+/**
+ * 保留旧模板 API；新主题通过 pre_get_document_title 输出原生 title-tag。
+ */
+function wy_get_seo_title()
+{
+    $title = wy_get_seo_title_text();
+    return $title !== '' ? '<title>' . esc_html($title) . '</title>' : '';
+}
+
+function wy_filter_document_title($title)
+{
+    $seo_title = wy_get_seo_title_text();
+    return $seo_title !== '' ? $seo_title : $title;
+}
+
+add_filter('pre_get_document_title', 'wy_filter_document_title', 20);
 
 //获取阅读数量
 function wy_get_post_views()

@@ -10,6 +10,13 @@
                  class="col-lg-<?php wy_hide_sidebar_out('12', '8') ?> col-md-12 <?php wy_open_box_animated('animated fadeInLeft') ?> ">
                 <div class="p-block">
                     <div><h1 id="post-title" class="mb-0 wayu-text t-xxl"><?php the_title() ?></h1></div>
+                    <div class="wayu-post-byline c-sub t-sm">
+                        <span><i class="fa-regular fa-user me-1"></i><a rel="author" href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>"><?php echo esc_html(get_the_author()); ?></a></span>
+                        <time datetime="<?php echo esc_attr(get_post_time('c', true)); ?>"><i class="fa-regular fa-clock me-1"></i><?php echo esc_html(get_the_date()); ?></time>
+                        <?php if (get_post_time('U') !== get_post_modified_time('U')): ?>
+                            <span><?php _e('更新于', WAYU); ?> <time datetime="<?php echo esc_attr(get_post_modified_time('c', true)); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></span>
+                        <?php endif; ?>
+                    </div>
                     <div class="options p-flex-sbc mt20">
                         <div>
                             <?php if (!wy_is_checked('hide_post_views')): ?>
@@ -47,6 +54,7 @@
                                     <?php echo wy_read_time_tip() ?>
                                 </p>
                             <?php endif; ?>
+                            <?php wy_geo_render_summary(); ?>
                             <?php the_content(); ?>
                             <?php do_action('wy_post_content_footer'); ?>
                         </div>
