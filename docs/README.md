@@ -28,4 +28,5 @@ live2d使用中文模型，中文语音，除了用户手动输入模型地址�
 模式切换，增加选项让用户选择主题
 增加主题，参考https://marketplace.visualstudio.com/items?itemName=lainbo.soft-green&ssr=false#overview
 增加主题，参考https://marketplace.visualstudio.com/items?itemName=mgwg.light-pink-theme
+更新版本到v0.0.12
 ```
