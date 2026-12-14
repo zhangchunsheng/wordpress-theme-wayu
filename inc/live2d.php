@@ -157,6 +157,7 @@ function wy_live2d_config()
         'loadingText' => wy_live2d_message_lines(wy_get_option('live2d_loading_text', '正在召唤蛙鱼，请稍候…'), [])[0] ?? '',
         'dialogDuration' => wy_live2d_number(wy_get_option('live2d_dialog_duration', 5000), 2000, 15000, 5000),
         'voiceEnabled' => wy_is_checked('live2d_voice_open', true),
+        'muteModelAudio' => wy_is_checked('live2d_voice_open', true) && wy_is_checked('live2d_mute_model_audio', true),
         'voiceVolume' => wy_live2d_number(wy_get_option('live2d_voice_volume', 0.8), 0, 1, 0.8, true),
         'voiceMap' => $voice_map,
         'respectReducedMotion' => wy_is_checked('live2d_respect_reduced_motion', true),
@@ -168,7 +169,7 @@ function wy_live2d_sanitize_options($options, $old = null)
     if (!is_array($options)) {
         return $options;
     }
-    foreach (['live2d_open', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_respect_reduced_motion'] as $key) {
+    foreach (['live2d_open', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_mute_model_audio', 'live2d_respect_reduced_motion'] as $key) {
         if (array_key_exists($key, $options)) {
             $options[$key] = in_array($options[$key], [true, 1, '1', 'true', 'on'], true);
         }

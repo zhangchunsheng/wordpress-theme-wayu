@@ -170,6 +170,14 @@ class OptionLive2d extends BaseOptionItem
                     'tips' => __('内置本地普通话语音，按默认中文文本精确匹配；浏览器限制自动播放时会在首次交互后播放', WAYU),
                 ],
                 [
+                    'id' => 'live2d_mute_model_audio',
+                    'label' => __('屏蔽模型原生音效', WAYU),
+                    'type' => 'switch',
+                    'sdt' => true,
+                    'showRefId' => 'live2d_voice_open',
+                    'tips' => __('中文语音开启时，静音模型自带的日语等动作音效，避免两种语言同时播放；关闭中文语音后恢复模型音效', WAYU),
+                ],
+                [
                     'id' => 'live2d_voice_volume',
                     'label' => __('语音音量', WAYU),
                     'type' => 'number',

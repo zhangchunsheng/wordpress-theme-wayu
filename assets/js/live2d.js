@@ -9,6 +9,44 @@
     var pendingVoice = '';
     var config = window.WAYU_LIVE2D_CONFIG || {};
     var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var originalMediaPlay = window.HTMLMediaElement ? window.HTMLMediaElement.prototype.play : null;
+    var mediaPlayPatched = false;
+
+    function modelAudioBase() {
+        if (!config.modelJsonPath) {
+            return '';
+        }
+        try {
+            var modelUrl = new URL(config.modelJsonPath, window.location.href).href;
+            return modelUrl.substring(0, modelUrl.lastIndexOf('/') + 1);
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function isNativeModelAudio(media) {
+        if (!config.muteModelAudio || !media || media === audioPlayer || !media.src) {
+            return false;
+        }
+        var base = modelAudioBase();
+        return base !== '' && media.src.indexOf(base) === 0;
+    }
+
+    function installModelAudioMute() {
+        if (mediaPlayPatched || !originalMediaPlay) {
+            return;
+        }
+        mediaPlayPatched = true;
+        window.HTMLMediaElement.prototype.play = function () {
+            if (isNativeModelAudio(this)) {
+                this.pause();
+                return Promise.resolve();
+            }
+            return originalMediaPlay.apply(this, arguments);
+        };
+    }
+
+    installModelAudioMute();
 
     function reducedMotionEnabled() {
         return config.respectReducedMotion && motionQuery && motionQuery.matches;
