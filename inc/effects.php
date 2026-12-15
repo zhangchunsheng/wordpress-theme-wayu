@@ -136,7 +136,25 @@ function wy_effects_config()
         ['title' => '温暖原声', 'url' => $base . '/assets/music/warm-acoustic.mp3'],
     ];
     if ($custom_music_url !== '') {
-        $playlist = [['title' => __('自定义音乐', WAYU), 'url' => $custom_music_url]];
+        $playlist[] = ['title' => __('自定义音乐', WAYU), 'url' => $custom_music_url];
+    }
+    $custom_tracks = wy_get_option('effects_music_tracks', []);
+    if (is_array($custom_tracks)) {
+        foreach ($custom_tracks as $track) {
+            if (!is_array($track)) {
+                continue;
+            }
+            $enabled = !isset($track['enable']) || in_array($track['enable'], [true, 1, '1', 'true', 'on'], true);
+            $url = wy_effects_safe_asset_url($track['url'] ?? '');
+            if (!$enabled || $url === '') {
+                continue;
+            }
+            $title = isset($track['title']) && is_scalar($track['title']) ? sanitize_text_field($track['title']) : '';
+            $playlist[] = [
+                'title' => $title !== '' ? $title : __('自定义音乐', WAYU),
+                'url' => $url,
+            ];
+        }
     }
     $music_url = $playlist[0]['url'];
     return [
@@ -213,6 +231,30 @@ function wy_effects_sanitize_options($options, $old = null)
         if (array_key_exists($key, $options)) {
             $options[$key] = wy_effects_number($options[$key], $rule[0], $rule[1], $rule[2], $rule[3]);
         }
+    }
+    if (isset($options['effects_music_tracks'])) {
+        $tracks = [];
+        if (is_array($options['effects_music_tracks'])) {
+            foreach ($options['effects_music_tracks'] as $track) {
+                if (!is_array($track)) {
+                    continue;
+                }
+                $url = wy_effects_safe_asset_url($track['url'] ?? '');
+                if ($url === '') {
+                    continue;
+                }
+                $title = isset($track['title']) && is_scalar($track['title']) ? sanitize_text_field($track['title']) : '';
+                $tracks[] = [
+                    'title' => $title,
+                    'url' => $url,
+                    'enable' => !isset($track['enable']) || in_array($track['enable'], [true, 1, '1', 'true', 'on'], true),
+                ];
+                if (count($tracks) >= 20) {
+                    break;
+                }
+            }
+        }
+        $options['effects_music_tracks'] = $tracks;
     }
     return $options;
 }

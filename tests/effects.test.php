@@ -23,6 +23,7 @@ function esc_attr($text) { return htmlspecialchars((string)$text, ENT_QUOTES, 'U
 function esc_html($text) { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
 function esc_url($url) { return (string)$url; }
 function esc_url_raw($url) { return trim((string)$url); }
+function sanitize_text_field($text) { return trim(preg_replace('/\s+/', ' ', strip_tags((string)$text))); }
 function wp_parse_url($url, $component = -1) { return $component === -1 ? parse_url($url) : parse_url($url, $component); }
 function wp_json_encode($data, $flags = 0) { return json_encode($data, $flags); }
 function add_action(...$args) {}
@@ -51,6 +52,16 @@ effects_assert(strpos($config['music']['url'], rawurlencode('徐州味道.mp3'))
 effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] === true, 'Music defaults are incorrect.');
 effects_assert($config['music']['random'] === true && count($config['music']['playlist']) === 4, 'Music should include four tracks in random mode.');
 effects_assert($config['music']['playlist'][1]['url'] === 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'Playlist should include the Han ambience track.');
+$options['effects_music_tracks'] = [
+    ['title' => 'Track A', 'url' => '/music/a.mp3', 'enable' => true],
+    ['title' => 'Bad URL', 'url' => 'javascript:alert(1)', 'enable' => true],
+    ['title' => 'Track C', 'url' => '/music/c.mp3', 'enable' => false],
+    ['title' => 'Track D', 'url' => 'https://example.test/d.mp3', 'enable' => true],
+];
+$config = wy_effects_config();
+effects_assert(count($config['music']['playlist']) === 6, 'Custom music tracks should be appended to the built-in playlist.');
+effects_assert($config['music']['playlist'][4]['title'] === 'Track A' && $config['music']['playlist'][5]['title'] === 'Track D', 'Only enabled valid custom tracks should be included.');
+$options['effects_music_tracks'] = [];
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
 effects_assert($config['snow']['size'] === 6, 'Snowflakes should use a larger configurable default size.');
 wy_effects_enqueue_assets();
@@ -112,6 +123,11 @@ $sanitized = wy_effects_sanitize_options([
     'effects_animation_type' => 'invalid', 'effects_menu_border_width' => 99,
     'effects_menu_image_position' => 'invalid', 'effects_snow_density' => 999,
     'effects_snow_speed' => -1, 'effects_snow_max_depth' => 0, 'effects_snow_size' => 99,
+    'effects_music_tracks' => [
+        ['title' => '<b>A</b>', 'url' => '/a.mp3', 'enable' => 'true'],
+        ['title' => 'Bad', 'url' => 'javascript:alert(1)', 'enable' => true],
+        ['title' => 'Off', 'url' => '/off.mp3', 'enable' => false],
+    ],
 ]);
 effects_assert($sanitized['effects_music_open'] === false, 'Array input must not enable music.');
 effects_assert($sanitized['effects_music_volume'] === 1, 'Music volume should be clamped.');
@@ -122,6 +138,7 @@ effects_assert($sanitized['effects_menu_image_position'] === 'right', 'Invalid m
 effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should be capped.');
 effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
 effects_assert($sanitized['effects_snow_size'] === 12, 'Snowflake size should be clamped.');
+effects_assert(count($sanitized['effects_music_tracks']) === 2 && $sanitized['effects_music_tracks'][0]['title'] === 'A' && $sanitized['effects_music_tracks'][1]['enable'] === false, 'Music track input should be sanitized and retain enabled states.');
 
 effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
@@ -154,8 +171,8 @@ effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($sty
 $borderStyleStart = strpos($style, 'body.wayu-border-image');
 effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === false, 'Border decoration should exclude p-block containers.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
-effects_assert(strpos($style, 'border-left: 3px solid transparent') !== false && strpos($style, 'opacity: .1') !== false, 'Han menu should use a narrow left decoration with inactive opacity.');
-effects_assert(strpos($style, 'opacity: .3') !== false, 'Selected menu decoration should use stronger opacity.');
+effects_assert(strpos($style, 'current-menu-item') !== false && strpos($style, 'opacity: .3') !== false, 'Menu decoration should only appear for selected items with proper opacity.');
+effects_assert(strpos($style, 'border: 0') !== false, 'Menu decoration should use background images instead of borders.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
@@ -178,5 +195,6 @@ effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effect
 effects_assert($defaults['effects_border_open'] === true, 'Border decoration should be available by default for the Han palette.');
 effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoration should follow the active theme by default.');
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
+effects_assert($defaults['effects_music_tracks'] === [], 'Custom music track list should default to empty.');
 
 echo "Effects tests passed\n";

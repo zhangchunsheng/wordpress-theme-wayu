@@ -23,7 +23,21 @@ class OptionEffects extends BaseOptionItem
                     'label' => __('自定义音乐地址', WAYU),
                     'sdt' => '',
                     'showRefId' => 'effects_music_open',
-                    'tips' => __('留空使用《徐州味道.mp3》，支持 HTTP/HTTPS 或站内绝对路径', WAYU),
+                    'tips' => __('留空使用《徐州味道.mp3》，填写后追加到歌单，支持 HTTP/HTTPS 或站内绝对路径', WAYU),
+                ],
+                [
+                    'id' => 'effects_music_tracks',
+                    'label' => __('自定义音乐歌单', WAYU),
+                    'type' => 'dynamic-list',
+                    'sdt' => [],
+                    'draggable' => true,
+                    'showRefId' => 'effects_music_open',
+                    'dynamicModel' => [
+                        ['id' => 'title', 'label' => __('音乐标题', WAYU), 'std' => ''],
+                        ['id' => 'url', 'label' => __('音乐地址 URL', WAYU), 'std' => '', 'tips' => __('支持 HTTP/HTTPS 或站内绝对路径', WAYU)],
+                        ['id' => 'enable', 'label' => __('加入前台歌单', WAYU), 'type' => 'switch', 'sdt' => true],
+                    ],
+                    'tips' => __('可追加多首音乐，只有勾选「加入前台歌单」的项目才会显示；与内置四首音乐合并，支持随机和顺序播放', WAYU),
                 ],
                 [
                     'id' => 'effects_music_volume',
