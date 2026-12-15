@@ -79,11 +79,13 @@ $palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
 palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
 palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');
 palette_assert(strpos($script, 'applyEffectDecorations(palette)') !== false, 'Palette switching should update menu, cursor and border decorations.');
-palette_assert(strpos($script, "'han-xuzhou': 'han-cloud'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to cloud and seal decorations.');
+palette_assert(strpos($script, "'han-xuzhou': 'han-stone'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to stone and seal decorations.');
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 palette_assert(strpos($script, '--wy-border-image') !== false, 'Border images should update dynamically with the palette.');
 palette_assert(strpos($script, 'decorations.menuBorders[palette]') !== false, 'Han menu border image should update with the selected palette.');
+palette_assert(strpos($script, "className = 'wayu-menu-icon'") !== false, 'Selected menu items should use an actual icon image.');
+palette_assert(strpos($script, 'link.prepend(image)') !== false, 'Menu icon should be inserted before the menu text.');
 palette_assert(strpos($script, "'default': 'none'") !== false, 'Follow-theme border should preserve the default appearance.');
 
 echo "Theme palette tests passed\n";

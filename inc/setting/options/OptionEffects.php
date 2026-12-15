@@ -30,13 +30,6 @@ class OptionEffects extends BaseOptionItem
                     'tips' => __('使用 assets/music/徐州味道.mp3；浏览器可能要求首次交互后才能播放', WAYU),
                 ],
                 [
-                    'id' => 'effects_music_url',
-                    'label' => __('自定义音乐地址', WAYU),
-                    'sdt' => '',
-                    'showRefId' => 'effects_music_open',
-                    'tips' => __('留空使用《徐州味道.mp3》，填写后追加到歌单，支持 HTTP/HTTPS 或站内绝对路径', WAYU),
-                ],
-                [
                     'id' => 'effects_music_tracks',
                     'label' => __('自定义音乐歌单', WAYU),
                     'type' => 'dynamic-list',

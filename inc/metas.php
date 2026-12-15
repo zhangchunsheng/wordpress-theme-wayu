@@ -31,6 +31,7 @@ $headMetas = [
         'menuPreset' => wy_effects_decoration_preset('menu'),
         'cursorPreset' => wy_effects_decoration_preset('cursor'),
         'menu' => wy_effects_decoration_presets('menu'),
+        'menuCustom' => wy_effects_decoration_url('menu'),
         'cursor' => wy_effects_decoration_presets('cursor'),
         'menuBorders' => ['han-xuzhou' => wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png'],
         'menuBorderWidth' => wy_effects_number(wy_get_option('effects_menu_border_width', 4), 1, 12, 4),

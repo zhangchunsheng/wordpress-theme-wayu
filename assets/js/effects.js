@@ -115,6 +115,14 @@
             playToggle.title = playing ? '暂停' : '播放';
             playToggle.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>';
         }
+        var playFloat = document.getElementById('wayu-music-play-float');
+        if (playFloat && music) {
+            var floatPlaying = !music.paused && !music.ended;
+            playFloat.setAttribute('aria-pressed', floatPlaying ? 'true' : 'false');
+            playFloat.setAttribute('aria-label', floatPlaying ? '暂停' : '播放');
+            playFloat.title = floatPlaying ? '暂停' : '播放';
+            playFloat.innerHTML = '<i class="fa-solid ' + (floatPlaying ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>';
+        }
     }
 
     function setMusicTrack(initial, forceIndex) {
@@ -297,6 +305,22 @@
     }
 
     document.addEventListener('click', function (event) {
+        if (event.target.closest('#wayu-music-prev-float')) {
+            event.preventDefault();
+            changeMusicTrack(-1);
+        }
+        if (event.target.closest('#wayu-music-next-float')) {
+            event.preventDefault();
+            changeMusicTrack(1);
+        }
+        if (event.target.closest('#wayu-music-play-float')) {
+            event.preventDefault();
+            if (music.paused || music.ended) {
+                playMusic();
+            } else {
+                pauseMusic();
+            }
+        }
         var button = event.target.closest('#wayu-music-toggle');
         if (button) {
             event.preventDefault();

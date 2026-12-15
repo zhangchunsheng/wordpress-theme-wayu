@@ -348,7 +348,13 @@ function wy_effects_footer()
 {
     $config = wy_effects_config();
     if ($config['music']['enabled'] && wy_is_checked('effects_music_button', true)) {
+        echo '<div class="wayu-music-control-group">';
         echo '<button type="button" id="wayu-music-toggle" class="p-block wayu-effect-control" aria-haspopup="dialog" title="' . esc_attr__('背景音乐设置', WAYU) . '"><i class="fa-solid fa-gear" aria-hidden="true"></i><span class="wayu-effect-control-label">' . esc_html__('音乐设置', WAYU) . '</span></button>';
+        echo '<div class="wayu-music-playback-controls">';
+        echo '<button type="button" id="wayu-music-prev-float" class="p-block wayu-effect-control wayu-effect-icon" aria-label="' . esc_attr__('上一首', WAYU) . '" title="' . esc_attr__('上一首', WAYU) . '"><i class="fa-solid fa-backward" aria-hidden="true"></i></button>';
+        echo '<button type="button" id="wayu-music-play-float" class="p-block wayu-effect-control wayu-effect-icon" aria-label="' . esc_attr__('播放', WAYU) . '" title="' . esc_attr__('播放', WAYU) . '" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i></button>';
+        echo '<button type="button" id="wayu-music-next-float" class="p-block wayu-effect-control wayu-effect-icon" aria-label="' . esc_attr__('下一首', WAYU) . '" title="' . esc_attr__('下一首', WAYU) . '"><i class="fa-solid fa-forward" aria-hidden="true"></i></button>';
+        echo '</div></div>';
     }
     if ($config['snow']['enabled'] && $config['snow']['accumulate'] && wy_is_checked('effects_snow_clear', true)) {
         echo '<button type="button" id="wayu-snow-clear" class="p-block wayu-effect-control" title="' . esc_attr__('清除屏幕上的积雪', WAYU) . '"><i class="fa-solid fa-broom" aria-hidden="true"></i><span class="wayu-effect-control-label">' . esc_html__('清除积雪', WAYU) . '</span></button>';

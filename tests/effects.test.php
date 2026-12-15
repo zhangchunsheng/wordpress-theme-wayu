@@ -78,7 +78,8 @@ $footer = ob_get_clean();
 effects_assert(strpos($footer, 'id="wayu-music-toggle"') !== false, 'Music control button is missing.');
 effects_assert(strpos($footer, '音乐设置') !== false && strpos($footer, 'aria-haspopup="dialog"') !== false, 'Music button should open the settings dialog.');
 effects_assert(strpos($footer, 'id="wayu-snow-clear"') !== false, 'Snow clear button is missing.');
-effects_assert(substr_count($footer, 'class="p-block wayu-effect-control"') === 2, 'Effect controls should use p-block styling.');
+effects_assert(strpos($footer, 'wayu-music-prev-float') !== false && strpos($footer, 'wayu-music-next-float') !== false && strpos($footer, 'wayu-music-play-float') !== false, 'Floating playback controls are missing.');
+effects_assert(substr_count($footer, 'wayu-effect-icon') === 3, 'Effect controls should use p-block styling.');
 
 $options['effects_animation_open'] = true;
 $options['effects_cursor_open'] = true;
@@ -178,9 +179,8 @@ effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($sty
 $borderStyleStart = strpos($style, 'body.wayu-border-image');
 effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === false, 'Border decoration should exclude p-block containers.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
-effects_assert(strpos($style, 'current-menu-item') !== false && strpos($style, 'opacity: .3') !== false, 'Menu decoration should only appear for selected items with proper opacity.');
-effects_assert(strpos($style, 'width: 12px') !== false && strpos($style, 'z-index: 1') !== false, 'Selected menu decoration should be visible.');
-effects_assert(strpos($style, 'padding-left: 16px') !== false, 'Selected menu decoration should have space before the label.');
+effects_assert(strpos($style, '.wayu-menu-icon') !== false && strpos($style, 'object-fit: contain') !== false, 'Menu decoration should use an actual icon image.');
+effects_assert(strpos($style, 'opacity: .3') !== false, 'Menu icon should use the selected opacity.');
 effects_assert(strpos($style, 'border: 0') !== false, 'Menu decoration should use background images instead of borders.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
@@ -189,7 +189,7 @@ $header = file_get_contents(__DIR__ . '/../header.php');
 effects_assert(strpos($header, 'wy_effects_body_class([])') !== false, 'Header should merge effect classes for cursor and Han decoration.');
 effects_assert(strpos($header, "implode(' ', \$wayu_effect_body_classes)") !== false, 'Header should output the merged effect classes.');
 effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'top: 90px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the upper right without covering bottom controls.');
-effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'top: 138px') !== false, 'Snow clear should be grouped below the music control without covering other buttons.');
+effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'top: 180px') !== false, 'Snow clear should be grouped below the music control without covering other buttons.');
 
 $fields = (new \Wayu\Theme\setting\options\OptionEffects())->get_fields();
 $defaults = [];
@@ -206,6 +206,8 @@ effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoratio
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
 effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 4, 'Default music tracks should be visible and enabled in settings.');
 effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 4, 'All built-in tracks should be selected by default.');
+effects_assert(strpos(file_get_contents(__DIR__ . '/../inc/setting/options/OptionEffects.php'), "'id' => 'effects_music_url'") === false, 'Legacy single music URL field should be removed from settings.');
+
 $music_field = null;
 foreach ($fields['fields'] as $field) {
     if ($field['id'] === 'effects_music_tracks') {

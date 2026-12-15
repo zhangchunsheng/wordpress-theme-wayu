@@ -892,19 +892,42 @@ class Wayu {
         }
         body.toggleClass('wayu-menu-decor', !!decorations.menuOpen);
         document.documentElement.style.setProperty('--wy-menu-border-width', (decorations.menuBorderWidth || 4) + 'px');
-        if (decorations.menuOpen && decorations.menuPreset === 'theme') {
+        document.querySelectorAll('#menus li.menu-item > a .wayu-menu-icon').forEach(function (image) {
+            image.remove();
+        });
+        if (decorations.menuOpen) {
             const menuMap = {
                 'default': 'fish',
                 'soft-green': 'leaf',
                 'light-pink': 'blossom',
-                'han-xuzhou': 'han-cloud'
+                'han-xuzhou': 'han-stone'
             };
             const preset = menuMap[palette] || 'fish';
-            const url = decorations.menuBorders && decorations.menuBorders[palette]
-                ? decorations.menuBorders[palette]
-                : (decorations.menu ? decorations.menu[preset] : '');
+            const url = decorations.menuPreset === 'theme'
+                ? (decorations.menuBorders && decorations.menuBorders[palette]
+                    ? decorations.menuBorders[palette]
+                    : (decorations.menu ? decorations.menu[preset] : ''))
+                : (decorations.menuCustom || (decorations.menu ? decorations.menu[decorations.menuPreset] : ''));
             if (url) {
                 document.documentElement.style.setProperty('--wy-menu-decoration-image', 'url("' + encodeURI(url) + '")');
+                const selectedMenus = document.querySelectorAll(
+                    '#menus li.menu-item.current-menu-item > a,'
+                    + '#menus li.menu-item.current_page_item > a,'
+                    + '#menus li.menu-item.current-menu-parent > a,'
+                    + '#menus li.menu-item.current-page-ancestor > a,'
+                    + '#menus li.menu-item.menu-current > a'
+                );
+                selectedMenus.forEach(function (link) {
+                    let image = link.querySelector('.wayu-menu-icon');
+                    if (!image) {
+                        image = document.createElement('img');
+                        image.className = 'wayu-menu-icon';
+                        image.alt = '';
+                        image.setAttribute('aria-hidden', 'true');
+                        link.prepend(image);
+                    }
+                    image.src = url;
+                });
             }
         } else {
             document.documentElement.style.removeProperty('--wy-menu-decoration-image');
