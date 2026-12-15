@@ -31,7 +31,8 @@
         var preferences = {
             track: -1,
             mode: config.music && config.music.random ? 'random' : 'order',
-            volume: config.music && typeof config.music.volume === 'number' ? config.music.volume : 0.5
+            volume: config.music && typeof config.music.volume === 'number' ? config.music.volume : 0.5,
+            loop: config.music && typeof config.music.loop === 'boolean' ? config.music.loop : true
         };
         try {
             var saved = JSON.parse(window.localStorage.getItem('wayu_music_settings') || 'null');
@@ -44,6 +45,9 @@
                 }
                 if (typeof saved.volume === 'number') {
                     preferences.volume = Math.min(1, Math.max(0, saved.volume));
+                }
+                if (typeof saved.loop === 'boolean') {
+                    preferences.loop = saved.loop;
                 }
             }
         } catch (error) {
@@ -100,6 +104,10 @@
         if (output) {
             output.textContent = Math.round(musicPreferences.volume * 100) + '%';
         }
+        var loop = document.getElementById('wayu-music-loop');
+        if (loop) {
+            loop.checked = !!musicPreferences.loop;
+        }
         if (playToggle && music) {
             var playing = !music.paused && !music.ended;
             playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
@@ -130,7 +138,7 @@
             currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
         }
         music.src = playlist[currentTrackIndex].url;
-        music.loop = musicPreferences.mode === 'single' || (playlist.length === 1 && !!config.music.loop);
+        music.loop = musicPreferences.loop && (musicPreferences.mode === 'single' || playlist.length === 1);
         music.load();
         musicPreferences.track = currentTrackIndex;
         saveMusicPreferences();
@@ -184,6 +192,7 @@
             + '<div class="wayu-music-settings-header"><strong id="wayu-music-settings-title">背景音乐设置</strong><button type="button" class="wayu-music-settings-close" data-music-close aria-label="关闭音乐设置">×</button></div>'
             + '<label class="wayu-music-field" for="wayu-music-track"><span>选择音乐</span><select id="wayu-music-track" class="form-select"></select></label>'
             + '<label class="wayu-music-field" for="wayu-music-mode"><span>播放模式</span><select id="wayu-music-mode" class="form-select"><option value="random">随机播放</option><option value="order">顺序播放</option><option value="single">单曲循环</option></select></label>'
+            + '<label class="wayu-music-loop"><input id="wayu-music-loop" type="checkbox"> 循环播放</label>'
             + '<label class="wayu-music-field" for="wayu-music-volume"><span>音量 <output id="wayu-music-volume-value" for="wayu-music-volume"></output></span><input id="wayu-music-volume" type="range" min="0" max="100" step="1"></label>'
             + '<div class="wayu-music-settings-actions"><button type="button" id="wayu-music-play-toggle" class="btn btn-primary" aria-pressed="false"></button><button type="button" class="btn btn-outline-secondary" data-music-close>完成</button></div>'
             + '</div>';
@@ -200,6 +209,12 @@
             saveMusicPreferences();
             setMusicTrack(true);
             playMusic();
+        });
+        dialog.querySelector('#wayu-music-loop').addEventListener('change', function (event) {
+            musicPreferences.loop = !!event.target.checked;
+            saveMusicPreferences();
+            setMusicTrack(true);
+            updateMusicSettingsUI();
         });
         dialog.querySelector('#wayu-music-volume').addEventListener('input', function (event) {
             musicPreferences.volume = Number(event.target.value) / 100;
@@ -239,7 +254,7 @@
         music.addEventListener('play', updateMusicSettingsUI);
         music.addEventListener('pause', updateMusicSettingsUI);
         music.addEventListener('ended', function () {
-            if (musicPreferences.mode === 'single') {
+            if (musicPreferences.mode === 'single' || !musicPreferences.loop) {
                 updateMusicSettingsUI();
             } else {
                 setMusicTrack(false);

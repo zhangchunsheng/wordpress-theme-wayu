@@ -165,14 +165,14 @@ class OptionEffects extends BaseOptionItem
                     'showRefId' => 'effects_border_open',
                     'options' => [
                         ['label' => __('跟随当前主题', WAYU), 'value' => 'theme'],
-                        ['label' => __('汉文化回纹边框', WAYU), 'value' => 'han'],
+                        ['label' => __('汉画像石右上角装饰', WAYU), 'value' => 'han'],
                         ['label' => __('清新叶子边框', WAYU), 'value' => 'leaf'],
                         ['label' => __('浅粉樱花边框', WAYU), 'value' => 'blossom'],
                         ['label' => __('经典实线', WAYU), 'value' => 'solid'],
                         ['label' => __('经典虚线', WAYU), 'value' => 'dashed'],
                         ['label' => __('自定义边框图片', WAYU), 'value' => 'custom'],
                     ],
-                    'tips' => __('跟随主题时，默认主题保留原边框，柔和绿为叶子，浅粉为樱花，徐州汉文化为回纹边框', WAYU),
+                    'tips' => __('跟随主题时，默认主题保留原边框，柔和绿为叶子，浅粉为樱花，徐州汉文化仅在区块右上角显示画像石装饰', WAYU),
                 ],
                 [
                     'id' => 'effects_border_image_url',

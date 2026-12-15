@@ -124,8 +124,7 @@ body.wayu-palette-han-xuzhou:not(.wayu-dark) {
   }
 }
 
-body.wayu-border-image,
-body.wayu-han-decor.wayu-palette-han-xuzhou:not(.wayu-dark) {
+body.wayu-border-image {
   #posts .post-item,
   #posts .post-item-block,
   .p-block,
@@ -136,6 +135,21 @@ body.wayu-han-decor.wayu-palette-han-xuzhou:not(.wayu-dark) {
     border-image-width: 6px;
     border-image-repeat: round;
     background-clip: padding-box;
+  }
+}
+
+body.wayu-border-han,
+body.wayu-han-decor {
+  #posts .post-item,
+  #posts .post-item-block,
+  .p-block,
+  .widget {
+    border: 1px solid transparent;
+    background-image: url("../../img/decorations/generated/han-corner.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: 96px 96px;
+    background-origin: padding-box;
   }
 }
 
@@ -450,6 +464,19 @@ body.wayu-menu-decor #menus li > a {
 
     input[type="range"] {
       width: 100%;
+      accent-color: var(--wy-c-primary);
+    }
+  }
+
+  .wayu-music-loop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 16px;
+    color: var(--wy-c-font);
+    font-size: 14px;
+
+    input {
       accent-color: var(--wy-c-primary);
     }
   }
