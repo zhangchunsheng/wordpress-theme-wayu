@@ -32,14 +32,14 @@ $headMetas = [
         'cursorPreset' => wy_effects_decoration_preset('cursor'),
         'menu' => wy_effects_decoration_presets('menu'),
         'cursor' => wy_effects_decoration_presets('cursor'),
-        'menuBorders' => ['han-xuzhou' => wy_get_static_url() . '/assets/img/decorations/generated/han-border-motif.png'],
+        'menuBorders' => ['han-xuzhou' => wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png'],
         'menuBorderWidth' => wy_effects_number(wy_get_option('effects_menu_border_width', 4), 1, 12, 4),
         'border' => [
             'enabled' => wy_effects_border_open(),
             'preset' => wy_effects_border_preset_value(),
             'image' => wy_effects_border_image_url(),
             'images' => [
-                'han' => wy_get_static_url() . '/assets/img/decorations/generated/han-border-motif.png',
+                'han' => wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png',
                 'leaf' => wy_get_static_url() . '/assets/img/decorations/generated/leaf-menu.png',
                 'blossom' => wy_get_static_url() . '/assets/img/decorations/generated/blossom-menu.png',
             ],

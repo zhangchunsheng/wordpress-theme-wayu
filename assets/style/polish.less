@@ -127,7 +127,6 @@ body.wayu-palette-han-xuzhou:not(.wayu-dark) {
 body.wayu-border-image {
   #posts .post-item,
   #posts .post-item-block,
-  .p-block,
   .widget {
     border: 6px solid transparent;
     border-image-source: var(--wy-border-image, none);
@@ -142,7 +141,6 @@ body.wayu-border-han,
 body.wayu-han-decor {
   #posts .post-item,
   #posts .post-item-block,
-  .p-block,
   .widget {
     position: relative;
     border: 1px solid transparent;
@@ -183,7 +181,7 @@ body.wayu-border-han #menus li.menu-item > a {
     left: 0;
     width: 3px;
     background: var(--wy-menu-decoration-image) left center / cover no-repeat;
-    opacity: .35;
+    opacity: .1;
     pointer-events: none;
   }
 }
@@ -195,14 +193,13 @@ body.wayu-border-han #menus li.menu-item:focus-visible > a {
   font-weight: 600;
 
   &::before {
-    opacity: .9;
+    opacity: .3;
   }
 }
 
 body.wayu-border-solid {
   #posts .post-item,
   #posts .post-item-block,
-  .p-block,
   .widget {
     border: 2px solid var(--wy-c-primary);
   }
@@ -211,7 +208,6 @@ body.wayu-border-solid {
 body.wayu-border-dashed {
   #posts .post-item,
   #posts .post-item-block,
-  .p-block,
   .widget {
     border: 2px dashed var(--wy-c-primary);
   }
@@ -404,7 +400,7 @@ div {
   }
 }
 
-body.wayu-menu-decor #menus li > a {
+body.wayu-menu-decor #menus li.menu-item > a {
   border: var(--wy-menu-border-width, 4px) solid transparent;
   border-image-source: var(--wy-menu-decoration-image, none);
   border-image-slice: 16;

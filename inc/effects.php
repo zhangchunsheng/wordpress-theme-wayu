@@ -105,7 +105,7 @@ function wy_effects_border_image_url()
         return wy_effects_safe_asset_url(wy_get_option('effects_border_image_url'));
     }
     $images = [
-        'han' => 'han-border-motif.png',
+        'han' => 'han-stone.png',
         'leaf' => 'leaf-menu.png',
         'blossom' => 'blossom-menu.png',
     ];
@@ -120,7 +120,7 @@ function wy_effects_menu_border_url()
     $preset = wy_effects_decoration_preset('menu');
     $palette = wy_theme_light_palette();
     if ($preset === 'han-cloud' || ($preset === 'theme' && $palette === 'han-xuzhou')) {
-        return wy_get_static_url() . '/assets/img/decorations/generated/han-border-motif.png';
+        return wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png';
     }
     return wy_effects_decoration_url('menu');
 }

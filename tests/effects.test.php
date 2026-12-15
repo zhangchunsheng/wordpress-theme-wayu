@@ -127,7 +127,7 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud.png', 'han-border-motif.png', 'han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
+foreach (['han-menu-cloud.png', 'han-stone.png', 'han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/' . $decoration), 'Decoration resource is missing: ' . $decoration);
 }
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
@@ -151,8 +151,11 @@ effects_assert(strpos($style, '.wayu-music-settings-dialog') !== false, 'Music s
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '#menus li.menu-item > a') !== false, 'Snow or per-menu border styles are missing.');
 effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
 effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-border-dashed') !== false, 'Border presets should include image and dashed styles.');
+$borderStyleStart = strpos($style, 'body.wayu-border-image');
+effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === false, 'Border decoration should exclude p-block containers.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
-effects_assert(strpos($style, 'border-left: 3px solid transparent') !== false && strpos($style, 'opacity: .35') !== false, 'Han menu should use a narrow left decoration with inactive opacity.');
+effects_assert(strpos($style, 'border-left: 3px solid transparent') !== false && strpos($style, 'opacity: .1') !== false, 'Han menu should use a narrow left decoration with inactive opacity.');
+effects_assert(strpos($style, 'opacity: .3') !== false, 'Selected menu decoration should use stronger opacity.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
