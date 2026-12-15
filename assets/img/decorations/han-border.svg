@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 64">
+  <defs>
+    <pattern id="han-border" width="120" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 8h120M0 56h120" stroke="#b08d57" stroke-width="3"/>
+      <path d="M0 17h36v12H12v18h36V29H24v-6h24V5M60 5h24v18h24v12H72v18H36V35h24v-6" fill="none" stroke="#9e2b25" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M96 17h24v12h-12v18H72" fill="none" stroke="#b08d57" stroke-width="3"/>
+      <circle cx="60" cy="32" r="5" fill="#b08d57"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="64" fill="url(#han-border)"/>
+</svg>

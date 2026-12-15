@@ -3,6 +3,7 @@
 define('WAYU', 'wayu');
 define('WAYU_CUR_VER_STR', 'test');
 $options = [];
+$palette = 'default';
 $scripts = [];
 $inline_scripts = [];
 $inline_styles = [];
@@ -29,6 +30,7 @@ function add_filter(...$args) {}
 function wy_get_static_url() { return 'https://example.test/wp-content/themes/wayu'; }
 function wy_get_option($key, $default = null) { global $options; return $options[$key] ?? $default; }
 function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return in_array($value, [true, 1, '1', 'true', 'on'], true); }
+function wy_theme_light_palette() { global $palette; return $palette; }
 function wp_enqueue_script($handle, $src, $deps = [], $version = null, $footer = false) { global $scripts; $scripts[$handle] = compact('src', 'deps', 'version', 'footer'); }
 function wp_add_inline_script($handle, $code, $position = 'after') { global $inline_scripts; $inline_scripts[$handle][$position] = $code; }
 function wp_add_inline_style($handle, $code) { global $inline_styles; $inline_styles[$handle][] = $code; }
@@ -47,6 +49,8 @@ $options['effects_snow_open'] = true;
 $config = wy_effects_config();
 effects_assert(strpos($config['music']['url'], rawurlencode('徐州味道.mp3')) !== false, 'Bundled music filename should be URL encoded.');
 effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] === true, 'Music defaults are incorrect.');
+effects_assert($config['music']['random'] === true && count($config['music']['playlist']) === 4, 'Music should include four tracks in random mode.');
+effects_assert($config['music']['playlist'][1]['url'] === 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'Playlist should include the Han ambience track.');
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
 wy_effects_enqueue_assets();
 effects_assert(isset($scripts['wayu-effects']), 'Effects loader should be enqueued when enabled.');
@@ -73,6 +77,19 @@ wy_effects_menu_image();
 $menu_image = ob_get_clean();
 effects_assert(strpos($menu_image, 'wayu-menu-decoration-right') !== false, 'Menu decoration should use the configured position.');
 effects_assert(strpos($menu_image, '/images/menu.png') !== false && strpos($menu_image, 'height:48px') !== false, 'Menu decoration URL or size is incorrect.');
+$options['effects_menu_preset'] = 'han-cloud';
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-cloud.svg') !== false, 'Menu presets should support Han cloud decoration.');
+$options['effects_cursor_preset'] = 'han-seal';
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-seal-32.png') !== false, 'Cursor presets should support the Han seal icon.');
+$options['effects_menu_preset'] = 'theme';
+$options['effects_cursor_preset'] = 'theme';
+$palette = 'han-xuzhou';
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-cloud.svg') !== false, 'Han culture palette should automatically use the cloud menu image.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-seal-32.png') !== false, 'Han culture palette should automatically use the seal cursor.');
+effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
+wy_effects_enqueue_assets();
+effects_assert(strpos(implode('', $inline_styles['wayu']), 'han-seal-32.png') !== false, 'Han cursor CSS should use the selected preset.');
+$options['effects_cursor_preset'] = 'custom';
 wy_effects_enqueue_assets();
 effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor.png') !== false, 'Custom cursor CSS should be registered.');
 
@@ -93,17 +110,26 @@ effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should 
 effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
 
 effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
+foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
+    effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
+}
+foreach (['han-cloud.svg', 'han-border.svg', 'han-seal-32.png', 'fish-32.png', 'leaf-32.png', 'blossom-32.png'] as $decoration) {
+    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/' . $decoration), 'Decoration resource is missing: ' . $decoration);
+}
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
 effects_assert(strpos($release, 'assets/music') !== false, 'Release must include music assets.');
 $script = file_get_contents(__DIR__ . '/../assets/js/effects.js');
-effects_assert(strpos($script, 'new Audio(config.music.url)') !== false, 'Music should use the configured audio URL.');
+effects_assert(strpos($script, 'new Audio()') !== false && strpos($script, 'setMusicTrack(true)') !== false, 'Music should initialize a reusable playlist player.');
+effects_assert(strpos($script, 'setMusicTrack(false)') !== false && strpos($script, 'Math.random() * playlist.length') !== false, 'Music should rotate randomly when a track ends.');
 effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
 effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
 effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');
+effects_assert(strpos($script, 'function drawSnowflake') !== false && strpos($script, 'flake.rotation') !== false, 'Snow should use rotating six-branch snowflakes instead of circles.');
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
+effects_assert(strpos($style, 'han-border.svg') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
 effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'top: 90px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the upper right without covering bottom controls.');
 effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'top: 138px') !== false, 'Snow clear should be grouped below the music control without covering other buttons.');
 
@@ -115,5 +141,8 @@ foreach ($fields['fields'] as $field) {
 effects_assert($defaults['effects_music_open'] === false && $defaults['effects_snow_open'] === false, 'Music and snow settings must be opt-in.');
 effects_assert($defaults['effects_animation_open'] === false, 'Animations must be opt-in.');
 effects_assert($defaults['effects_snow_accumulate'] === true && $defaults['effects_snow_clear'] === true, 'Accumulation and clearing should be available by default when snow is enabled.');
+effects_assert($defaults['effects_music_random'] === true, 'Random playlist should be available by default when music is enabled.');
+effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effects_cursor_preset'] === 'theme', 'Decorations should follow the active palette by default.');
+effects_assert($defaults['effects_han_decor_open'] === true, 'Han border decoration should be available by default for the Han palette.');
 
 echo "Effects tests passed\n";

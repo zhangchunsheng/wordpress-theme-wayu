@@ -4,7 +4,7 @@
     var config = window.WAYU_EFFECTS_CONFIG || {};
     var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var music = null;
-    var musicWanted = false;
+    var currentTrackIndex = -1;
     var snow = {
         canvas: null,
         context: null,
@@ -39,15 +39,38 @@
         }
     }
 
+    function setMusicTrack(initial) {
+        var playlist = config.music.playlist || [];
+        if (playlist.length === 0 && config.music.url) {
+            playlist = [{title: '', url: config.music.url}];
+        }
+        if (playlist.length === 0) {
+            return false;
+        }
+        if (initial || currentTrackIndex < 0) {
+            currentTrackIndex = config.music.random ? Math.floor(Math.random() * playlist.length) : 0;
+        } else if (config.music.random && playlist.length > 1) {
+            var next = currentTrackIndex;
+            while (next === currentTrackIndex) {
+                next = Math.floor(Math.random() * playlist.length);
+            }
+            currentTrackIndex = next;
+        } else {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        }
+        music.src = playlist[currentTrackIndex].url;
+        music.loop = playlist.length === 1 ? !!config.music.loop : !config.music.random && !!config.music.loop;
+        music.load();
+        return true;
+    }
+
     function playMusic() {
         if (!music) {
             return;
         }
-        musicWanted = true;
         var playback = music.play();
         if (playback && typeof playback.catch === 'function') {
             playback.catch(function () {
-                musicWanted = false;
                 updateMusicButton();
             });
         }
@@ -57,7 +80,6 @@
         if (!music) {
             return;
         }
-        musicWanted = false;
         music.pause();
         updateMusicButton();
     }
@@ -67,13 +89,20 @@
             updateMusicButton();
             return;
         }
-        music = new Audio(config.music.url);
+        music = new Audio();
         music.preload = 'metadata';
-        music.loop = !!config.music.loop;
         music.volume = typeof config.music.volume === 'number' ? config.music.volume : 0.5;
+        setMusicTrack(true);
         music.addEventListener('play', updateMusicButton);
         music.addEventListener('pause', updateMusicButton);
-        music.addEventListener('ended', updateMusicButton);
+        music.addEventListener('ended', function () {
+            if (config.music.random) {
+                setMusicTrack(false);
+                playMusic();
+            } else {
+                updateMusicButton();
+            }
+        });
         if (config.music.autoplay) {
             document.addEventListener('pointerdown', function (event) {
                 if (!event.target.closest('#wayu-music-toggle')) {
@@ -119,6 +148,8 @@
             speedX: -0.35 + Math.random() * 0.7,
             swing: 0.4 + Math.random() * 1.1,
             phase: Math.random() * Math.PI * 2,
+            rotation: Math.random() * Math.PI,
+            spin: -0.02 + Math.random() * 0.04,
             opacity: 0.45 + Math.random() * 0.5
         };
     }
@@ -179,6 +210,37 @@
         context.restore();
     }
 
+    function drawSnowflake(context, flake) {
+        context.save();
+        context.globalAlpha = flake.opacity;
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = Math.max(0.7, flake.radius / 2.8);
+        context.lineCap = 'round';
+        context.shadowColor = 'rgba(255,255,255,0.65)';
+        context.shadowBlur = 3;
+        for (var branch = 0; branch < 6; branch++) {
+            var angle = flake.rotation + branch * Math.PI / 3;
+            var cos = Math.cos(angle);
+            var sin = Math.sin(angle);
+            var endX = flake.x + cos * flake.radius;
+            var endY = flake.y + sin * flake.radius;
+            context.beginPath();
+            context.moveTo(flake.x, flake.y);
+            context.lineTo(endX, endY);
+            context.stroke();
+            for (var side = -1; side <= 1; side += 2) {
+                var baseX = flake.x + cos * flake.radius * 0.58;
+                var baseY = flake.y + sin * flake.radius * 0.58;
+                var twigAngle = angle + side * Math.PI / 3;
+                context.beginPath();
+                context.moveTo(baseX, baseY);
+                context.lineTo(baseX + Math.cos(twigAngle) * flake.radius * 0.38, baseY + Math.sin(twigAngle) * flake.radius * 0.38);
+                context.stroke();
+            }
+        }
+        context.restore();
+    }
+
     function drawSnow(timestamp) {
         if (!snow.running) {
             return;
@@ -189,6 +251,7 @@
         context.clearRect(0, 0, snow.width, snow.height);
         snow.flakes.forEach(function (flake) {
             flake.phase += 0.008 * delta;
+            flake.rotation += flake.spin * delta;
             flake.y += flake.speedY * delta;
             flake.x += (flake.speedX + Math.sin(flake.phase) * flake.swing) * delta;
             if (flake.x < -20) {
@@ -203,15 +266,7 @@
                 }
                 Object.assign(flake, createFlake(false));
             }
-            context.save();
-            context.globalAlpha = flake.opacity;
-            context.fillStyle = '#ffffff';
-            context.shadowColor = 'rgba(255,255,255,0.65)';
-            context.shadowBlur = 3;
-            context.beginPath();
-            context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-            context.fill();
-            context.restore();
+            drawSnowflake(context, flake);
         });
         drawAccumulation();
         snow.frame = window.requestAnimationFrame(drawSnow);

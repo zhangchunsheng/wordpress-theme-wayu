@@ -30,11 +30,16 @@ License declared by the package: GPL-2.0
 Files and original metadata: models/haruto/**
 
 Chinese voice examples: voice/zh-CN/*.mp3
-These seven short Mandarin audio files were generated locally with the macOS
-Tingting zh-CN speech voice from Wayu's own Chinese UI text. They do not contain
-third-party character recordings or downloaded voice packs. They are examples
-only; sites should replace them with their own recordings or properly licensed
-audio if their use case requires different voice or redistribution terms.
+These seven short Mandarin audio files were generated with qwen3-tts-voice-design
+using an adult female Mandarin voice from Wayu's own Chinese UI text. They do
+not contain third-party character recordings or downloaded voice packs. They
+are examples only; sites should replace them with their own recordings or
+properly licensed audio if their use case requires different voice terms.
+
+Additional background music: assets/music/xuzhou-han-ambient.mp3,
+assets/music/fresh-morning.mp3, assets/music/warm-acoustic.mp3
+These instrumental tracks were generated with ace-step-1.5-turbo from original
+Wayu prompts. They are used for the optional random playlist.
 
 The files are bundled without source modifications so Wayu can serve the runtime
 and default model locally instead of relying on a third-party CDN. Live2D itself
