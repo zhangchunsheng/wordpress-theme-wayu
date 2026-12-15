@@ -371,6 +371,16 @@ body.wayu-menu-decor #menus li.menu-item > a {
   border: 0;
 }
 
+body.wayu-menu-decor #menus li.menu-item.current-menu-item > a,
+body.wayu-menu-decor #menus li.menu-item.menu-current > a,
+body.wayu-menu-decor #menus li.menu-item.current_page_item > a,
+body.wayu-menu-decor #menus li.menu-item.current-menu-parent > a,
+body.wayu-menu-decor #menus li.menu-item.current-page-ancestor > a,
+body.wayu-menu-decor #menus li.menu-item:hover > a,
+body.wayu-menu-decor #menus li.menu-item:focus-visible > a {
+  padding-left: 16px;
+}
+
 body.wayu-menu-decor #menus li.menu-item.current-menu-item > a::before,
 body.wayu-menu-decor #menus li.menu-item.menu-current > a::before,
 body.wayu-menu-decor #menus li.menu-item.current_page_item > a::before,
@@ -509,6 +519,15 @@ body.wayu-menu-decor #menus li.menu-item:focus-visible > a::before {
     gap: 10px;
     justify-content: flex-end;
     margin-top: 20px;
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
   }
 }
 

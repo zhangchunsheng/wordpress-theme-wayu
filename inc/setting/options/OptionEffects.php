@@ -13,6 +13,10 @@ class OptionEffects extends BaseOptionItem
             ['title' => '清新清晨', 'url' => $base . '/assets/music/fresh-morning.mp3', 'enable' => true],
             ['title' => '温暖原声', 'url' => $base . '/assets/music/warm-acoustic.mp3', 'enable' => true],
         ];
+        $saved_tracks = wy_get_option('effects_music_tracks');
+        if (!is_array($saved_tracks) || count($saved_tracks) === 0) {
+            $saved_tracks = $default_tracks;
+        }
         return [
             'key' => 'effects',
             'label' => __('页面效果', WAYU),
@@ -37,6 +41,7 @@ class OptionEffects extends BaseOptionItem
                     'label' => __('自定义音乐歌单', WAYU),
                     'type' => 'dynamic-list',
                     'sdt' => $default_tracks,
+                    'value' => $saved_tracks,
                     'draggable' => true,
                     'showRefId' => 'effects_music_open',
                     'dynamicModel' => [

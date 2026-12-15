@@ -111,7 +111,9 @@
         if (playToggle && music) {
             var playing = !music.paused && !music.ended;
             playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-            playToggle.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>' + (playing ? '暂停' : '播放');
+            playToggle.setAttribute('aria-label', playing ? '暂停' : '播放');
+            playToggle.title = playing ? '暂停' : '播放';
+            playToggle.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>';
         }
     }
 
@@ -144,6 +146,23 @@
         saveMusicPreferences();
         updateMusicSettingsUI();
         return true;
+    }
+
+    function changeMusicTrack(direction) {
+        var playlist = getPlaylist();
+        if (playlist.length <= 1) {
+            return;
+        }
+        var next = currentTrackIndex;
+        if (musicPreferences.mode === 'random') {
+            while (next === currentTrackIndex) {
+                next = Math.floor(Math.random() * playlist.length);
+            }
+        } else {
+            next = (next + direction + playlist.length) % playlist.length;
+        }
+        setMusicTrack(true, next);
+        playMusic();
     }
 
     function playMusic() {
@@ -194,7 +213,7 @@
             + '<label class="wayu-music-field" for="wayu-music-mode"><span>播放模式</span><select id="wayu-music-mode" class="form-select"><option value="random">随机播放</option><option value="order">顺序播放</option><option value="single">单曲循环</option></select></label>'
             + '<label class="wayu-music-loop"><input id="wayu-music-loop" type="checkbox"> 循环播放</label>'
             + '<label class="wayu-music-field" for="wayu-music-volume"><span>音量 <output id="wayu-music-volume-value" for="wayu-music-volume"></output></span><input id="wayu-music-volume" type="range" min="0" max="100" step="1"></label>'
-            + '<div class="wayu-music-settings-actions"><button type="button" id="wayu-music-play-toggle" class="btn btn-primary" aria-pressed="false"></button><button type="button" class="btn btn-outline-secondary" data-music-close>完成</button></div>'
+            + '<div class="wayu-music-settings-actions"><button type="button" id="wayu-music-prev" class="btn btn-icon" aria-label="上一首" title="上一首"><i class="fa-solid fa-backward" aria-hidden="true"></i></button><button type="button" id="wayu-music-play-toggle" class="btn btn-primary btn-icon" aria-pressed="false"></button><button type="button" id="wayu-music-next" class="btn btn-icon" aria-label="下一首" title="下一首"><i class="fa-solid fa-forward" aria-hidden="true"></i></button><button type="button" class="btn btn-outline-secondary" data-music-close>完成</button></div>'
             + '</div>';
         var trackSelect = dialog.querySelector('#wayu-music-track');
         playlist.forEach(function (track, index) {
@@ -223,6 +242,12 @@
             }
             saveMusicPreferences();
             updateMusicSettingsUI();
+        });
+        dialog.querySelector('#wayu-music-prev').addEventListener('click', function () {
+            changeMusicTrack(-1);
+        });
+        dialog.querySelector('#wayu-music-next').addEventListener('click', function () {
+            changeMusicTrack(1);
         });
         dialog.querySelector('#wayu-music-play-toggle').addEventListener('click', function () {
             if (music.paused || music.ended) {

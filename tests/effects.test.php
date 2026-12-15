@@ -162,6 +162,8 @@ effects_assert(strpos($script, 'function openMusicSettings()') !== false, 'Music
 effects_assert(strpos($script, "'random', 'order', 'single'") !== false, 'Music settings should support random, ordered and single-loop modes.');
 effects_assert(strpos($script, 'wayu_music_settings') !== false, 'Frontend music preferences should persist locally.');
 effects_assert(strpos($script, 'wayu-music-loop') !== false, 'Music settings should include an independent loop toggle.');
+effects_assert(strpos($script, 'wayu-music-prev') !== false && strpos($script, 'wayu-music-next') !== false, 'Music settings should include previous and next icon buttons.');
+effects_assert(strpos($script, 'function changeMusicTrack') !== false, 'Previous and next buttons should change tracks.');
 effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
 effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
 effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');
@@ -178,6 +180,7 @@ effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === fa
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
 effects_assert(strpos($style, 'current-menu-item') !== false && strpos($style, 'opacity: .3') !== false, 'Menu decoration should only appear for selected items with proper opacity.');
 effects_assert(strpos($style, 'width: 12px') !== false && strpos($style, 'z-index: 1') !== false, 'Selected menu decoration should be visible.');
+effects_assert(strpos($style, 'padding-left: 16px') !== false, 'Selected menu decoration should have space before the label.');
 effects_assert(strpos($style, 'border: 0') !== false, 'Menu decoration should use background images instead of borders.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
@@ -203,5 +206,13 @@ effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoratio
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
 effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 4, 'Default music tracks should be visible and enabled in settings.');
 effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 4, 'All built-in tracks should be selected by default.');
+$music_field = null;
+foreach ($fields['fields'] as $field) {
+    if ($field['id'] === 'effects_music_tracks') {
+        $music_field = $field;
+        break;
+    }
+}
+effects_assert(is_array($music_field) && count($music_field['value']) === 4, 'Existing installations should also display default tracks.');
 
 echo "Effects tests passed\n";
