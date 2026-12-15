@@ -130,6 +130,7 @@ $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
 effects_assert(strpos($style, 'han-border.svg') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
+effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
 $header = file_get_contents(__DIR__ . '/../header.php');
 effects_assert(strpos($header, 'wy_effects_body_class([])') !== false, 'Header should merge effect classes for cursor and Han decoration.');
 effects_assert(strpos($header, "implode(' ', \$wayu_effect_body_classes)") !== false, 'Header should output the merged effect classes.');

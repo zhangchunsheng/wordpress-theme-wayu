@@ -865,6 +865,41 @@ class Wayu {
         });
     }
 
+    applyEffectDecorations(palette) {
+        const decorations = this.data.params.effect_decorations || {};
+        const body = $('body');
+        body.toggleClass('wayu-han-decor', palette === 'han-xuzhou' && !!decorations.hanBorder);
+        if (decorations.menuOpen && decorations.menuPreset === 'theme') {
+            const menuMap = {
+                'default': 'fish',
+                'soft-green': 'leaf',
+                'light-pink': 'blossom',
+                'han-xuzhou': 'han-cloud'
+            };
+            const preset = menuMap[palette] || 'fish';
+            const url = decorations.menu ? decorations.menu[preset] : '';
+            if (url) {
+                $('.wayu-menu-decoration').attr('src', url);
+            }
+        }
+        $('#wayu-dynamic-cursor').remove();
+        if (decorations.cursorOpen && decorations.cursorPreset === 'theme') {
+            const cursorMap = {
+                'default': 'fish',
+                'soft-green': 'leaf',
+                'light-pink': 'blossom',
+                'han-xuzhou': 'han-seal'
+            };
+            const preset = cursorMap[palette] || 'fish';
+            const url = decorations.cursor ? decorations.cursor[preset] : '';
+            if (url) {
+                const style = $('<style id="wayu-dynamic-cursor"></style>');
+                style.text('body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' + encodeURI(url) + '"),auto}');
+                $('head').append(style);
+            }
+        }
+    }
+
     applyThemePalette(palette, persist = true) {
         const options = this.data.params.palette_options || {};
         if (!options[palette]) {
@@ -874,6 +909,7 @@ class Wayu {
         Object.keys(options).forEach((key) => body.removeClass('wayu-palette-' + key));
         body.addClass('wayu-palette-' + palette);
         document.documentElement.setAttribute('data-wayu-palette', palette);
+        this.applyEffectDecorations(palette);
         if (persist && this.data.params.palette_switch) {
             Cookies.set('wayu_palette', palette, {expires: 365});
         }

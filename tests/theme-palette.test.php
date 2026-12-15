@@ -77,5 +77,10 @@ $header = file_get_contents(__DIR__ . '/../header.php');
 palette_assert(strpos($header, 'wayu-palette-') !== false, 'Header should render the selected palette class.');
 $palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
 palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
+palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');
+palette_assert(strpos($script, 'applyEffectDecorations(palette)') !== false, 'Palette switching should update menu, cursor and border decorations.');
+palette_assert(strpos($script, "'han-xuzhou': 'han-cloud'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to cloud and seal decorations.');
+palette_assert(strpos($script, "toggleClass('wayu-han-decor'") !== false, 'Han border class should update with the selected palette.');
+palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 
 echo "Theme palette tests passed\n";

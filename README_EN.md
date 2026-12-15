@@ -39,7 +39,7 @@ The optional **Page Effects** panel includes a four-track random playlist, confi
 
 ## Color palettes
 
-Light mode now includes the default palette, a Soft Green palette inspired by warm off-white and olive tones, a Light Pink palette inspired by gray-pink surfaces and rose accents, and a Xuzhou Han Culture palette using Han-vermilion, ink black, bronze, and rice-paper tones with subtle decorative texture. Administrators can set the default light palette and allow visitors to choose from the frontend palette dialog. The selection persists for one year, works with PJAX navigation, and remains independent of the existing dark-mode palettes.
+Light mode now includes the default palette, a Soft Green palette inspired by warm off-white and olive tones, a Light Pink palette inspired by gray-pink surfaces and rose accents, and a Xuzhou Han Culture palette using Han-vermilion, ink black, bronze, and rice-paper tones with subtle decorative texture. Administrators can set the default light palette and allow visitors to choose from the frontend palette dialog. The selection persists for one year, works with PJAX navigation, and remains independent of the existing dark-mode palettes. When decoration presets follow the active palette, menu images, cursor icons, Han border images, and article card borders switch immediately without saving settings again.
 
 ## SEO and GEO
 
