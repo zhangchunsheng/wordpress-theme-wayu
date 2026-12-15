@@ -130,6 +130,9 @@ $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
 effects_assert(strpos($style, 'han-border.svg') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
+$header = file_get_contents(__DIR__ . '/../header.php');
+effects_assert(strpos($header, 'wy_effects_body_class([])') !== false, 'Header should merge effect classes for cursor and Han decoration.');
+effects_assert(strpos($header, "implode(' ', \$wayu_effect_body_classes)") !== false, 'Header should output the merged effect classes.');
 effects_assert(strpos($style, 'right: 24px') !== false && strpos($style, 'top: 90px') !== false && strpos($style, 'z-index: 100001') !== false, 'Effect controls should stay visible on the upper right without covering bottom controls.');
 effects_assert(strpos($style, '#wayu-snow-clear') !== false && strpos($style, 'top: 138px') !== false, 'Snow clear should be grouped below the music control without covering other buttons.');
 

@@ -23,8 +23,11 @@
         <?php echo wy_get_option('tj_code_header', ''); ?>
     <?php endif; ?>
 </head>
+<?php $wayu_effect_body_classes = wy_effects_body_class([]); ?>
 <body class="wayu-<?php echo esc_attr(wy_theme_mode()); ?> wayu-dark-palette-<?php echo esc_attr(wy_theme_dark_palette()); ?> wayu-palette-<?php echo esc_attr(wy_theme_light_palette());
-echo current_theme_supports('custom-background') ? ' custom-background' : ''; ?>">
+echo current_theme_supports('custom-background') ? ' custom-background' : '';
+echo !empty($wayu_effect_body_classes) ? ' ' . esc_attr(implode(' ', $wayu_effect_body_classes)) : '';
+?>">
 <div>
     <?php if (is_single()): ?>
         <div class="progress" id="page-read-progress">
