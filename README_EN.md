@@ -35,7 +35,7 @@ Back up your site and database first. GitHub's automatically generated `Source c
 
 ## Page effects
 
-The optional **Page Effects** panel includes a four-track random playlist, configurable entry animations, menu decoration and cursor presets, and a canvas snow effect with rotating six-branch snowflakes. Music supports custom audio URLs, volume, looping, autoplay, and a play/pause control. The Xuzhou Han Culture palette also includes original geometric border images, cloud menu decoration, and a Han seal cursor. Snow density, speed, mobile behavior, accumulation depth, and one-click clearing are configurable. Animations and snow respect reduced-motion preferences and are disabled by default.
+The optional **Page Effects** panel includes a four-track random playlist, configurable entry animations, menu decoration and cursor presets, and a canvas snow effect with rotating six-branch snowflakes. A frontend **Music Settings** dialog lets visitors choose tracks, random/ordered/single-loop modes, volume, and play/pause state with preferences stored locally. The Xuzhou Han Culture palette also includes original geometric border images, cloud menu decoration, and a Han seal cursor. Snowflake size (2–12px), density, speed, mobile behavior, accumulation depth, and one-click clearing are configurable. Animations and snow respect reduced-motion preferences and are disabled by default.
 
 ## Color palettes
 

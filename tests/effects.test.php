@@ -52,6 +52,7 @@ effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] ==
 effects_assert($config['music']['random'] === true && count($config['music']['playlist']) === 4, 'Music should include four tracks in random mode.');
 effects_assert($config['music']['playlist'][1]['url'] === 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'Playlist should include the Han ambience track.');
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
+effects_assert($config['snow']['size'] === 6, 'Snowflakes should use a larger configurable default size.');
 wy_effects_enqueue_assets();
 effects_assert(isset($scripts['wayu-effects']), 'Effects loader should be enqueued when enabled.');
 effects_assert(isset($inline_scripts['wayu-effects']['before']), 'Effects configuration should be inline JSON.');
@@ -60,6 +61,7 @@ ob_start();
 wy_effects_footer();
 $footer = ob_get_clean();
 effects_assert(strpos($footer, 'id="wayu-music-toggle"') !== false, 'Music control button is missing.');
+effects_assert(strpos($footer, '音乐设置') !== false && strpos($footer, 'aria-haspopup="dialog"') !== false, 'Music button should open the settings dialog.');
 effects_assert(strpos($footer, 'id="wayu-snow-clear"') !== false, 'Snow clear button is missing.');
 effects_assert(substr_count($footer, 'class="p-block wayu-effect-control"') === 2, 'Effect controls should use p-block styling.');
 
@@ -98,7 +100,7 @@ $sanitized = wy_effects_sanitize_options([
     'effects_music_url' => 'javascript:alert(1)',
     'effects_animation_type' => 'invalid', 'effects_menu_image_height' => 500,
     'effects_menu_image_position' => 'invalid', 'effects_snow_density' => 999,
-    'effects_snow_speed' => -1, 'effects_snow_max_depth' => 0,
+    'effects_snow_speed' => -1, 'effects_snow_max_depth' => 0, 'effects_snow_size' => 99,
 ]);
 effects_assert($sanitized['effects_music_open'] === false, 'Array input must not enable music.');
 effects_assert($sanitized['effects_music_volume'] === 1, 'Music volume should be clamped.');
@@ -108,6 +110,7 @@ effects_assert($sanitized['effects_menu_image_height'] === 100, 'Menu image heig
 effects_assert($sanitized['effects_menu_image_position'] === 'right', 'Invalid menu image position should use default.');
 effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should be capped.');
 effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
+effects_assert($sanitized['effects_snow_size'] === 12, 'Snowflake size should be clamped.');
 
 effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
@@ -122,12 +125,17 @@ effects_assert(strpos($release, 'assets/music') !== false, 'Release must include
 $script = file_get_contents(__DIR__ . '/../assets/js/effects.js');
 effects_assert(strpos($script, 'new Audio()') !== false && strpos($script, 'setMusicTrack(true)') !== false, 'Music should initialize a reusable playlist player.');
 effects_assert(strpos($script, 'setMusicTrack(false)') !== false && strpos($script, 'Math.random() * playlist.length') !== false, 'Music should rotate randomly when a track ends.');
+effects_assert(strpos($script, 'function openMusicSettings()') !== false, 'Music settings dialog should be available.');
+effects_assert(strpos($script, "'random', 'order', 'single'") !== false, 'Music settings should support random, ordered and single-loop modes.');
+effects_assert(strpos($script, 'wayu_music_settings') !== false, 'Frontend music preferences should persist locally.');
 effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
 effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
 effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');
 effects_assert(strpos($script, 'function drawSnowflake') !== false && strpos($script, 'flake.rotation') !== false, 'Snow should use rotating six-branch snowflakes instead of circles.');
+effects_assert(strpos($script, 'config.snow.size || 6') !== false, 'Snowflake size should be configurable and larger by default.');
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
+effects_assert(strpos($style, '.wayu-music-settings-dialog') !== false, 'Music settings dialog styles are missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
 effects_assert(strpos($style, 'han-border-motif.png') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
@@ -148,5 +156,6 @@ effects_assert($defaults['effects_snow_accumulate'] === true && $defaults['effec
 effects_assert($defaults['effects_music_random'] === true, 'Random playlist should be available by default when music is enabled.');
 effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effects_cursor_preset'] === 'theme', 'Decorations should follow the active palette by default.');
 effects_assert($defaults['effects_han_decor_open'] === true, 'Han border decoration should be available by default for the Han palette.');
+effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
 
 echo "Effects tests passed\n";

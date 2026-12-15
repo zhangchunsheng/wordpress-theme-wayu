@@ -191,6 +191,14 @@ class OptionEffects extends BaseOptionItem
                     'tips' => __('0.2–3 倍', WAYU),
                 ],
                 [
+                    'id' => 'effects_snow_size',
+                    'label' => __('雪花大小', WAYU),
+                    'type' => 'number',
+                    'sdt' => 6,
+                    'showRefId' => 'effects_snow_open',
+                    'tips' => __('2–12 px，默认 6px，数值越大雪花越明显', WAYU),
+                ],
+                [
                     'id' => 'effects_snow_accumulate',
                     'label' => __('屏幕底部累积积雪', WAYU),
                     'type' => 'switch',

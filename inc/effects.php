@@ -104,6 +104,7 @@ function wy_effects_config()
             'enabled' => wy_is_checked('effects_snow_open', false),
             'density' => wy_effects_number(wy_get_option('effects_snow_density', 80), 10, 300, 80),
             'speed' => wy_effects_number(wy_get_option('effects_snow_speed', 1), 0.2, 3, 1, true),
+            'size' => wy_effects_number(wy_get_option('effects_snow_size', 6), 2, 12, 6),
             'accumulate' => wy_is_checked('effects_snow_accumulate', true),
             'maxDepth' => wy_effects_number(wy_get_option('effects_snow_max_depth', 64), 10, 120, 64),
             'mobile' => wy_is_checked('effects_snow_mobile', false),
@@ -153,6 +154,7 @@ function wy_effects_sanitize_options($options, $old = null)
         'effects_menu_image_height' => [16, 100, 48, false],
         'effects_snow_density' => [10, 300, 80, false],
         'effects_snow_speed' => [0.2, 3, 1, true],
+        'effects_snow_size' => [2, 12, 6, false],
         'effects_snow_max_depth' => [10, 120, 64, false],
     ];
     foreach ($rules as $key => $rule) {
@@ -229,7 +231,7 @@ function wy_effects_footer()
 {
     $config = wy_effects_config();
     if ($config['music']['enabled'] && wy_is_checked('effects_music_button', true)) {
-        echo '<button type="button" id="wayu-music-toggle" class="p-block wayu-effect-control" aria-pressed="false" title="' . esc_attr__('播放背景音乐', WAYU) . '"><i class="fa-solid fa-music" aria-hidden="true"></i><span class="wayu-effect-control-label">' . esc_html__('播放音乐', WAYU) . '</span></button>';
+        echo '<button type="button" id="wayu-music-toggle" class="p-block wayu-effect-control" aria-haspopup="dialog" title="' . esc_attr__('背景音乐设置', WAYU) . '"><i class="fa-solid fa-gear" aria-hidden="true"></i><span class="wayu-effect-control-label">' . esc_html__('音乐设置', WAYU) . '</span></button>';
     }
     if ($config['snow']['enabled'] && $config['snow']['accumulate'] && wy_is_checked('effects_snow_clear', true)) {
         echo '<button type="button" id="wayu-snow-clear" class="p-block wayu-effect-control" title="' . esc_attr__('清除屏幕上的积雪', WAYU) . '"><i class="fa-solid fa-broom" aria-hidden="true"></i><span class="wayu-effect-control-label">' . esc_html__('清除积雪', WAYU) . '</span></button>';

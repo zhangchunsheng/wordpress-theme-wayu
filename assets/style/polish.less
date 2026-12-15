@@ -378,6 +378,82 @@ div {
   line-height: 1.2;
 }
 
+.wayu-music-dialog-open {
+  overflow: hidden;
+}
+
+.wayu-music-settings {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+
+  .wayu-music-settings-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(15 23 42 / 48%);
+    backdrop-filter: blur(3px);
+  }
+
+  .wayu-music-settings-dialog {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--wy-bg-box);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 24%);
+  }
+
+  .wayu-music-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+
+  .wayu-music-settings-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--wy-bg-box-content);
+    color: var(--wy-c-font);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .wayu-music-field {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 14px;
+
+    > span {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--wy-c-sub);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--wy-c-primary);
+    }
+  }
+
+  .wayu-music-settings-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+}
+
 #wayu-snow-canvas {
   position: fixed;
   inset: 0;
