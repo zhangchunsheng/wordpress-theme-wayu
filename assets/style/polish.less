@@ -153,35 +153,50 @@ body.wayu-han-decor {
       position: absolute;
       top: 6px;
       right: 6px;
-      z-index: 0;
-      width: clamp(24px, 8%, 56px);
+      z-index: 1;
+      width: auto;
+      max-width: 50%;
+      height: 50%;
       aspect-ratio: 1;
       background: url("../../img/decorations/generated/han-sachet.png") center / contain no-repeat;
-      opacity: .5;
+      opacity: .3;
       pointer-events: none;
     }
   }
 }
 
-body.wayu-border-han #menus li > a {
+body.wayu-border-han #menus li.menu-item > a {
+  position: relative;
   border-top: 0;
   border-right: 0;
   border-bottom: 0;
   border-left: 3px solid transparent;
-  border-image-source: var(--wy-menu-decoration-image);
-  border-image-slice: 16;
-  border-image-width: 3px;
-  border-image-repeat: round;
-  opacity: .5;
-  transition: opacity .2s ease, border-color .2s ease;
+  border-image-source: none;
+  opacity: 1;
+  transition: border-color .2s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--wy-menu-decoration-image) left center / cover no-repeat;
+    opacity: .35;
+    pointer-events: none;
+  }
 }
 
-body.wayu-border-han #menus li.menu-current > a,
-body.wayu-border-han #menus li:hover > a,
-body.wayu-border-han #menus li:focus-visible > a {
+body.wayu-border-han #menus li.menu-item.menu-current > a,
+body.wayu-border-han #menus li.menu-item:hover > a,
+body.wayu-border-han #menus li.menu-item:focus-visible > a {
   border-left-color: var(--wy-c-primary);
   font-weight: 600;
-  opacity: 1;
+
+  &::before {
+    opacity: .9;
+  }
 }
 
 body.wayu-border-solid {

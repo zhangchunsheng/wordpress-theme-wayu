@@ -148,11 +148,12 @@ effects_assert(strpos($script, 'config.snow.size || 6') !== false, 'Snowflake si
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '.wayu-music-settings-dialog') !== false, 'Music settings dialog styles are missing.');
-effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '#menus li > a') !== false, 'Snow or per-menu border styles are missing.');
+effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '#menus li.menu-item > a') !== false, 'Snow or per-menu border styles are missing.');
 effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
 effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-border-dashed') !== false, 'Border presets should include image and dashed styles.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
-effects_assert(strpos($style, 'border-left: 3px solid transparent') !== false && strpos($style, 'opacity: .5') !== false, 'Han menu should use a narrow left border and inactive opacity.');
+effects_assert(strpos($style, 'border-left: 3px solid transparent') !== false && strpos($style, 'opacity: .35') !== false, 'Han menu should use a narrow left decoration with inactive opacity.');
+effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
 $header = file_get_contents(__DIR__ . '/../header.php');

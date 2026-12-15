@@ -83,7 +83,7 @@ palette_assert(strpos($script, "'han-xuzhou': 'han-cloud'") !== false && strpos(
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 palette_assert(strpos($script, "--wy-border-image") !== false, 'Border images should update dynamically with the palette.');
-palette_assert(strpos($script, "$('#menus li > a').css('border-image-source'") !== false, 'Menu links should repaint border images when the theme changes.');
+palette_assert(strpos($script, "$('#menus li.menu-item > a').css('border-image-source'") !== false, 'Menu links should repaint border images when the theme changes.');
 palette_assert(strpos($script, "'default': 'none'") !== false, 'Follow-theme border should preserve the default appearance.');
 
 echo "Theme palette tests passed\n";

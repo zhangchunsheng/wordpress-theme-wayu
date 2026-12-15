@@ -172,7 +172,7 @@ class OptionEffects extends BaseOptionItem
                         ['label' => __('经典虚线', WAYU), 'value' => 'dashed'],
                         ['label' => __('自定义边框图片', WAYU), 'value' => 'custom'],
                     ],
-                    'tips' => __('跟随主题时，默认主题保留原边框，柔和绿为叶子，浅粉为樱花，徐州汉文化仅在区块右上角显示汉代香包装饰（约 50% 透明度）', WAYU),
+                    'tips' => __('跟随主题时，默认主题保留原边框，柔和绿为叶子，浅粉为樱花，徐州汉文化仅在区块右上角显示汉代香包装饰（高度为区块的 50%，约 30% 透明度）', WAYU),
                 ],
                 [
                     'id' => 'effects_border_image_url',
