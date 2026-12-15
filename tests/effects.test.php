@@ -62,6 +62,10 @@ $config = wy_effects_config();
 effects_assert(count($config['music']['playlist']) === 6, 'Custom music tracks should be appended to the built-in playlist.');
 effects_assert($config['music']['playlist'][4]['title'] === 'Track A' && $config['music']['playlist'][5]['title'] === 'Track D', 'Only enabled valid custom tracks should be included.');
 $options['effects_music_tracks'] = [];
+$options['effects_music_tracks'][] = ['title' => 'Duplicate', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'enable' => true];
+$config = wy_effects_config();
+effects_assert(count($config['music']['playlist']) === 4, 'Default tracks should not be duplicated in the playlist.');
+$options['effects_music_tracks'] = [];
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
 effects_assert($config['snow']['size'] === 6, 'Snowflakes should use a larger configurable default size.');
 wy_effects_enqueue_assets();
@@ -100,6 +104,7 @@ effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !
 effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !== false, 'Han culture palette should automatically use the seal cursor.');
 effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
 effects_assert(in_array('wayu-border-han', wy_effects_body_class([]), true), 'General border preset class should be enabled.');
+effects_assert(in_array('wayu-border-image', wy_effects_body_class([]), true), 'Image border preset should include the shared image class.');
 $palette = 'default';
 effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
 $palette = 'han-xuzhou';
@@ -172,6 +177,7 @@ $borderStyleStart = strpos($style, 'body.wayu-border-image');
 effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === false, 'Border decoration should exclude p-block containers.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
 effects_assert(strpos($style, 'current-menu-item') !== false && strpos($style, 'opacity: .3') !== false, 'Menu decoration should only appear for selected items with proper opacity.');
+effects_assert(strpos($style, 'width: 12px') !== false && strpos($style, 'z-index: 1') !== false, 'Selected menu decoration should be visible.');
 effects_assert(strpos($style, 'border: 0') !== false, 'Menu decoration should use background images instead of borders.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
@@ -195,6 +201,7 @@ effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effect
 effects_assert($defaults['effects_border_open'] === true, 'Border decoration should be available by default for the Han palette.');
 effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoration should follow the active theme by default.');
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
-effects_assert($defaults['effects_music_tracks'] === [], 'Custom music track list should default to empty.');
+effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 4, 'Default music tracks should be visible and enabled in settings.');
+effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 4, 'All built-in tracks should be selected by default.');
 
 echo "Effects tests passed\n";

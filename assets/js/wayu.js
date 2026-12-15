@@ -877,6 +877,9 @@ class Wayu {
         body.removeClass('wayu-han-decor');
         if (border.enabled && borderPreset) {
             body.addClass('wayu-border-' + borderPreset);
+            if (['han', 'leaf', 'blossom', 'custom'].includes(borderPreset)) {
+                body.addClass('wayu-border-image');
+            }
             if (borderPreset === 'han') {
                 body.addClass('wayu-han-decor');
             }

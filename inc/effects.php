@@ -156,6 +156,13 @@ function wy_effects_config()
             ];
         }
     }
+    $unique = [];
+    foreach ($playlist as $track) {
+        if (!isset($unique[$track['url']])) {
+            $unique[$track['url']] = $track;
+        }
+    }
+    $playlist = array_values($unique);
     $music_url = $playlist[0]['url'];
     return [
         'music' => [
@@ -279,6 +286,9 @@ function wy_effects_body_class($classes)
     if (wy_effects_border_open()) {
         $preset = wy_effects_border_preset();
         $classes[] = 'wayu-border-' . $preset;
+        if (in_array($preset, ['han', 'leaf', 'blossom', 'custom'], true)) {
+            $classes[] = 'wayu-border-image';
+        }
         if ($preset === 'han') {
             $classes[] = 'wayu-han-decor';
         }

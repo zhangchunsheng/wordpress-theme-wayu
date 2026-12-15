@@ -6,6 +6,13 @@ class OptionEffects extends BaseOptionItem
 {
     function get_fields(): array
     {
+        $base = wy_get_static_url();
+        $default_tracks = [
+            ['title' => '徐州味道', 'url' => $base . '/assets/music/' . rawurlencode('徐州味道.mp3'), 'enable' => true],
+            ['title' => '汉风雅韵', 'url' => $base . '/assets/music/xuzhou-han-ambient.mp3', 'enable' => true],
+            ['title' => '清新清晨', 'url' => $base . '/assets/music/fresh-morning.mp3', 'enable' => true],
+            ['title' => '温暖原声', 'url' => $base . '/assets/music/warm-acoustic.mp3', 'enable' => true],
+        ];
         return [
             'key' => 'effects',
             'label' => __('页面效果', WAYU),
@@ -29,7 +36,7 @@ class OptionEffects extends BaseOptionItem
                     'id' => 'effects_music_tracks',
                     'label' => __('自定义音乐歌单', WAYU),
                     'type' => 'dynamic-list',
-                    'sdt' => [],
+                    'sdt' => $default_tracks,
                     'draggable' => true,
                     'showRefId' => 'effects_music_open',
                     'dynamicModel' => [

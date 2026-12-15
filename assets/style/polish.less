@@ -372,6 +372,7 @@ body.wayu-menu-decor #menus li.menu-item > a {
 }
 
 body.wayu-menu-decor #menus li.menu-item.current-menu-item > a::before,
+body.wayu-menu-decor #menus li.menu-item.menu-current > a::before,
 body.wayu-menu-decor #menus li.menu-item.current_page_item > a::before,
 body.wayu-menu-decor #menus li.menu-item.current-menu-parent > a::before,
 body.wayu-menu-decor #menus li.menu-item.current-page-ancestor > a::before,
@@ -382,8 +383,9 @@ body.wayu-menu-decor #menus li.menu-item:focus-visible > a::before {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 4px;
-  background: var(--wy-menu-decoration-image) left center / cover no-repeat;
+  z-index: 1;
+  width: 12px;
+  background: var(--wy-menu-decoration-image) left center / auto 70% no-repeat;
   opacity: .3;
   pointer-events: none;
 }
