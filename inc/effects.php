@@ -27,20 +27,20 @@ function wy_effects_number($value, $min, $max, $default, $float = false)
 
 function wy_effects_decoration_presets($type)
 {
-    $base = wy_get_static_url() . '/assets/img/decorations/';
+    $base = wy_get_static_url() . '/assets/img/decorations/generated/';
     if ($type === 'menu') {
         return [
-            'han-cloud' => $base . 'han-cloud.svg',
-            'leaf' => $base . 'leaf.svg',
-            'blossom' => $base . 'blossom.svg',
-            'fish' => $base . 'fish.svg',
+            'han-cloud' => $base . 'han-menu-cloud.png',
+            'leaf' => $base . 'leaf-menu.png',
+            'blossom' => $base . 'blossom-menu.png',
+            'fish' => $base . 'wayu-fish-cursor.png',
         ];
     }
     return [
-        'han-seal' => $base . 'han-seal-32.png',
-        'fish' => $base . 'fish-32.png',
-        'leaf' => $base . 'leaf-32.png',
-        'blossom' => $base . 'blossom-32.png',
+        'han-seal' => $base . 'han-cursor-seal-32.png',
+        'fish' => $base . 'wayu-fish-cursor-32.png',
+        'leaf' => $base . 'leaf-menu-32.png',
+        'blossom' => $base . 'blossom-menu-32.png',
     ];
 }
 

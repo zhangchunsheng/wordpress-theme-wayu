@@ -41,6 +41,12 @@ assets/music/fresh-morning.mp3, assets/music/warm-acoustic.mp3
 These instrumental tracks were generated with ace-step-1.5-turbo from original
 Wayu prompts. They are used for the optional random playlist.
 
+Generated decoration images: assets/img/decorations/generated/**
+The menu, cursor, and Han border PNG assets were generated with
+qwen-image-2.1-turbo from original Wayu prompts. Background transparency was
+processed with utility-birefnet-remove-background. Images are resized for the
+theme. The original SVG decoration files are retained as fallback resources.
+
 The files are bundled without source modifications so Wayu can serve the runtime
 and default model locally instead of relying on a third-party CDN. Live2D itself
 is subject to the respective upstream terms and model/SDK licenses.

@@ -78,17 +78,17 @@ $menu_image = ob_get_clean();
 effects_assert(strpos($menu_image, 'wayu-menu-decoration-right') !== false, 'Menu decoration should use the configured position.');
 effects_assert(strpos($menu_image, '/images/menu.png') !== false && strpos($menu_image, 'height:48px') !== false, 'Menu decoration URL or size is incorrect.');
 $options['effects_menu_preset'] = 'han-cloud';
-effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-cloud.svg') !== false, 'Menu presets should support Han cloud decoration.');
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Menu presets should support Han cloud decoration.');
 $options['effects_cursor_preset'] = 'han-seal';
-effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-seal-32.png') !== false, 'Cursor presets should support the Han seal icon.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-cursor-seal-32.png') !== false, 'Cursor presets should support the Han seal icon.');
 $options['effects_menu_preset'] = 'theme';
 $options['effects_cursor_preset'] = 'theme';
 $palette = 'han-xuzhou';
-effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-cloud.svg') !== false, 'Han culture palette should automatically use the cloud menu image.');
-effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-seal-32.png') !== false, 'Han culture palette should automatically use the seal cursor.');
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Han culture palette should automatically use the cloud menu image.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-cursor-seal-32.png') !== false, 'Han culture palette should automatically use the seal cursor.');
 effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
 wy_effects_enqueue_assets();
-effects_assert(strpos(implode('', $inline_styles['wayu']), 'han-seal-32.png') !== false, 'Han cursor CSS should use the selected preset.');
+effects_assert(strpos(implode('', $inline_styles['wayu']), 'han-cursor-seal-32.png') !== false, 'Han cursor CSS should use the selected preset.');
 $options['effects_cursor_preset'] = 'custom';
 wy_effects_enqueue_assets();
 effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor.png') !== false, 'Custom cursor CSS should be registered.');
@@ -113,8 +113,8 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-cloud.svg', 'han-border.svg', 'han-seal-32.png', 'fish-32.png', 'leaf-32.png', 'blossom-32.png'] as $decoration) {
-    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/' . $decoration), 'Decoration resource is missing: ' . $decoration);
+foreach (['han-menu-cloud.png', 'han-border-motif.png', 'han-cursor-seal-32.png', 'wayu-fish-cursor-32.png', 'leaf-menu-32.png', 'blossom-menu-32.png'] as $decoration) {
+    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/' . $decoration), 'Decoration resource is missing: ' . $decoration);
 }
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
@@ -129,7 +129,7 @@ effects_assert(strpos($script, 'function drawSnowflake') !== false && strpos($sc
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
-effects_assert(strpos($style, 'han-border.svg') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
+effects_assert(strpos($style, 'han-border-motif.png') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
 $header = file_get_contents(__DIR__ . '/../header.php');
 effects_assert(strpos($header, 'wy_effects_body_class([])') !== false, 'Header should merge effect classes for cursor and Han decoration.');
