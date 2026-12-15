@@ -54,6 +54,7 @@
 
 - **柔和绿**：参考 [Soft Green](https://marketplace.visualstudio.com/items?itemName=lainbo.soft-green) 的米白背景与橄榄绿风格。
 - **浅粉**：参考 [Light Pink Theme](https://marketplace.visualstudio.com/items?itemName=mgwg.light-pink-theme) 的灰粉背景与玫粉风格，并调整文字对比度。
+- **徐州汉文化**：采用汉代常见的朱红、玄墨、米金与宣纸色，搭配低调纹理和边框细节。
 
 开启「允许用户选择主题配色」后，前台会显示调色板按钮，用户可即时切换并保存选择一年。配色选择独立于白天/暗黑模式，不影响管理员设置的深色方案，PJAX 导航后也会保留。
 

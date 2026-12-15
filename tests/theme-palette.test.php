@@ -22,9 +22,10 @@ require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
 require __DIR__ . '/../inc/setting/options/OptionGlobal.php';
 
 $palettes = wy_theme_palette_options();
-palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink'], 'Palette presets should include default, soft green and light pink.');
+palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink', 'han-xuzhou'], 'Palette presets should include default, soft green, light pink and Xuzhou Han culture.');
 palette_assert($palettes['soft-green']['color'] === '#577909', 'Soft green accent should use the reference-inspired olive color.');
 palette_assert($palettes['light-pink']['color'] === '#e17092', 'Light pink swatch should use the reference-inspired pink color.');
+palette_assert($palettes['han-xuzhou']['color'] === '#9e2b25', 'Xuzhou Han culture should use a Han-vermilion accent.');
 palette_assert(wy_theme_light_palette() === 'default', 'Default palette should preserve the original theme.');
 
 $_COOKIE['wayu_palette'] = 'soft-green';
@@ -62,6 +63,9 @@ palette_assert(strpos($style, 'body.wayu-palette-soft-green:not(.wayu-dark)') !=
 palette_assert(strpos($style, 'body.wayu-palette-light-pink:not(.wayu-dark)') !== false, 'Light pink should only override light mode variables.');
 palette_assert(strpos($style, '--wy-bg-body: #fffae8') !== false, 'Soft green should include the reference-inspired warm background.');
 palette_assert(strpos($style, '--wy-c-primary: #b63f68') !== false, 'Light pink should use a readable primary color.');
+palette_assert(strpos($style, 'body.wayu-palette-han-xuzhou:not(.wayu-dark)') !== false, 'Xuzhou Han culture should have a dedicated light palette.');
+palette_assert(strpos($style, '--wy-bg-body: #f5efe1') !== false, 'Xuzhou Han culture should use a rice-paper background.');
+palette_assert(strpos($style, 'repeating-linear-gradient') !== false, 'Xuzhou Han culture should include subtle decorative texture.');
 
 $script = file_get_contents(__DIR__ . '/../assets/js/wayu.js');
 palette_assert(strpos($script, 'themePaletteInit()') !== false, 'Palette picker should be implemented in the theme script.');

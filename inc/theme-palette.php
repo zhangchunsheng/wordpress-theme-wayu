@@ -15,6 +15,10 @@ function wy_theme_palette_options()
             'label' => __('浅粉', WAYU),
             'color' => '#e17092',
         ],
+        'han-xuzhou' => [
+            'label' => __('徐州汉文化', WAYU),
+            'color' => '#9e2b25',
+        ],
     ];
 }
 
