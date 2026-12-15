@@ -180,7 +180,7 @@ $borderStyleStart = strpos($style, 'body.wayu-border-image');
 effects_assert(strpos(substr($style, $borderStyleStart, 500), '.p-block') === false, 'Border decoration should exclude p-block containers.');
 effects_assert(strpos($style, 'han-sachet.png') !== false && strpos($style, 'background: url("../../img/decorations/generated/han-sachet.png")') !== false, 'Han decoration should use the sachet image.');
 effects_assert(strpos($style, '.wayu-menu-icon') !== false && strpos($style, 'object-fit: contain') !== false, 'Menu decoration should use an actual icon image.');
-effects_assert(strpos($style, 'opacity: .3') !== false, 'Menu icon should use the selected opacity.');
+effects_assert(strpos($style, 'width: 40px') !== false && strpos($style, 'height: 40px') !== false && strpos($style, 'opacity: 1') !== false, 'Menu icon should be larger and fully opaque.');
 effects_assert(strpos($style, 'border: 0') !== false, 'Menu decoration should use background images instead of borders.');
 effects_assert(strpos($style, 'height: 50%') !== false && strpos($style, 'opacity: .3') !== false, 'Han sachet should use block-height sizing and lower opacity.');
 effects_assert(strpos($style, 'border: 1px solid transparent') !== false, 'Han blocks should keep borders transparent.');
