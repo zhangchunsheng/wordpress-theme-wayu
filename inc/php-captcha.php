@@ -79,18 +79,28 @@ class CaptchaBuilder
         if(isset($config['fonts']) && empty($config['fonts']) === false){
             $this->fonts = $config['fonts'];
         }else {
-            $fontDir = __DIR__ . '/fonts/';
-            $scan_dir = scandir($fontDir);
-            if($scan_dir){
-                $this->fonts = array_filter(array_slice(scandir($fontDir), 2), function ($file) use ($fontDir) {
-                    return is_file($fontDir . $file) && strcasecmp(pathinfo($file, PATHINFO_EXTENSION), 'ttf') === 0;
-                });
-            }
-            if (empty($this->fonts) === false) {
-                foreach ($this->fonts as &$font) {
-                    $font = $fontDir . $font;
+            // 发布包字体位于 assets/fonts，先使用明确路径，避免初始化时扫描不存在的 inc/fonts。
+            $defaultFonts = [
+                WAYU_ABS_DIR . '/assets/fonts/G8321-Bold.ttf',
+                WAYU_ABS_DIR . '/assets/fonts/G8321-Light.ttf',
+            ];
+            $this->fonts = array_values(array_filter($defaultFonts, function ($font) {
+                return is_file($font) && is_readable($font);
+            }));
+            if (empty($this->fonts)) {
+                $fontDir = __DIR__ . '/fonts/';
+                if (is_dir($fontDir) && is_readable($fontDir)) {
+                    $scan_dir = @scandir($fontDir);
+                    if (is_array($scan_dir)) {
+                        $this->fonts = array_values(array_filter($scan_dir, function ($file) use ($fontDir) {
+                            return is_file($fontDir . $file) && strcasecmp(pathinfo($file, PATHINFO_EXTENSION), 'ttf') === 0;
+                        }));
+                        foreach ($this->fonts as &$font) {
+                            $font = $fontDir . $font;
+                        }
+                        unset($font);
+                    }
                 }
-                unset($font);
             }
         }
         $this->noiseLevel = $this->width*10 / $this->height;
@@ -115,7 +125,9 @@ class CaptchaBuilder
 
         if($this->isDrawLine){
             $square = $this->width * $this->height;
-            $effects = mt_rand($square/3000, $square/2000);
+            $minEffects = max(1, (int)ceil($square / 3000));
+            $maxEffects = max($minEffects, (int)floor($square / 2000));
+            $effects = mt_rand($minEffects, $maxEffects);
             for ($e = 0; $e < $effects; $e++) {
                 $this->drawLine($this->image, $this->width, $this->height);
             }
@@ -127,14 +139,14 @@ class CaptchaBuilder
 
         for ($i = 0; $i < $this->number; $i++) {
             $code[$i] = $this->characters[mt_rand(0, strlen($this->characters) - 1)];
-            $codeNX += mt_rand($this->fontSize * 1, $this->fontSize * 1.3);
+            $codeNX += mt_rand((int)$this->fontSize, (int)ceil($this->fontSize * 1.3));
 
             list($red, $green, $blue) = $this->getDeepColor();
             $color = imagecolorallocate($this->image, $red, $green, $blue);
             if($color === false){
                 $color = mt_rand(50,200);
             }
-            imagettftext($this->image, $this->fontSize, mt_rand(-40, 40), $codeNX, $this->fontSize * 1.2, $color, $this->textFont, $code[$i]);
+            imagettftext($this->image, $this->fontSize, mt_rand(-40, 40), (int)$codeNX, (int)round($this->fontSize * 1.2), $color, $this->textFont, $code[$i]);
         }
 
         $this->text = strtolower(implode('',$code));
@@ -162,7 +174,8 @@ class CaptchaBuilder
 
     public function destroy()
     {
-        @imagedestroy($this->image);
+        // PHP 8 起 GD 图像由垃圾回收器自动释放；避免 PHP 8.5 的 imagedestroy 弃用提示。
+        $this->image = null;
     }
     public function __destruct()
     {
@@ -182,14 +195,14 @@ class CaptchaBuilder
         $px = $py = 0;
 
         // 曲线前部分
-        $A = mt_rand(1, $this->height/2);                  // 振幅
-        $b = mt_rand(-$this->height/4, $this->height/4);   // Y轴方向偏移量
-        $f = mt_rand(-$this->height/4, $this->height/4);   // X轴方向偏移量
+        $A = mt_rand(1, (int)ceil($this->height/2));                  // 振幅
+        $b = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // Y轴方向偏移量
+        $f = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
         $T = mt_rand($this->height, $this->width*2);  // 周期
         $w = (2* M_PI)/$T;
 
         $px1 = 0;  // 曲线横坐标起始位置
-        $px2 = mt_rand($this->width/2, $this->width * 0.8);  // 曲线横坐标结束位置
+        $px2 = mt_rand((int)floor($this->width/2), (int)ceil($this->width * 0.8));  // 曲线横坐标结束位置
 
         $color = imagecolorallocate($this->image, mt_rand(1, 150), mt_rand(1, 150), mt_rand(1, 150));
 
@@ -198,15 +211,15 @@ class CaptchaBuilder
                 $py = $A * sin($w*$px + $f)+ $b + $this->height/2;  // y = Asin(ωx+φ) + b
                 $i = (int) ($this->fontSize/5);
                 while ($i > 0) {
-                    imagesetpixel($this->image, $px + $i , $py + $i, $color);  // 这里(while)循环画像素点比imagettftext和imagestring用字体大小一次画出（不用这while循环）性能要好很多
+                    imagesetpixel($this->image, (int)($px + $i), (int)round($py + $i), $color);  // 这里(while)循环画像素点比imagettftext和imagestring用字体大小一次画出（不用这while循环）性能要好很多
                     $i--;
                 }
             }
         }
 
         // 曲线后部分
-        $A = mt_rand(1, $this->height/2);                  // 振幅
-        $f = mt_rand(-$this->height/4, $this->height/4);   // X轴方向偏移量
+        $A = mt_rand(1, (int)ceil($this->height/2));                  // 振幅
+        $f = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
         $T = mt_rand($this->height, $this->width*2);  // 周期
         $w = (2* M_PI)/$T;
         $b = $py - $A * sin($w*$px + $f) - $this->height/2;
@@ -218,7 +231,7 @@ class CaptchaBuilder
                 $py = $A * sin($w*$px + $f)+ $b + $this->height/2;  // y = Asin(ωx+φ) + b
                 $i = (int) ($this->fontSize/5);
                 while ($i > 0) {
-                    imagesetpixel($this->image, $px + $i, $py + $i, $color);
+                    imagesetpixel($this->image, (int)($px + $i), (int)round($py + $i), $color);
                     $i--;
                 }
             }
@@ -234,15 +247,15 @@ class CaptchaBuilder
             $tcol = imagecolorallocate($image, mt_rand(100, 255), mt_rand(100, 255), mt_rand(100, 255));
         }
         if (mt_rand(0, 1)) { // Horizontal
-            $Xa   = mt_rand(0, $width/2);
-            $Ya   = mt_rand(0, $height);
-            $Xb   = mt_rand($width/2, $width);
-            $Yb   = mt_rand(0, $height);
+            $Xa   = mt_rand(0, (int)floor($width/2));
+            $Ya   = mt_rand(0, (int)$height);
+            $Xb   = mt_rand((int)ceil($width/2), (int)$width);
+            $Yb   = mt_rand(0, (int)$height);
         } else { // Vertical
             $Xa   = mt_rand(0, $width);
-            $Ya   = mt_rand(0, $height/2);
-            $Xb   = mt_rand(0, $width);
-            $Yb   = mt_rand($height/2, $height);
+            $Ya   = mt_rand(0, (int)floor($height/2));
+            $Xb   = mt_rand(0, (int)$width);
+            $Yb   = mt_rand((int)ceil($height/2), (int)$height);
         }
         imagesetthickness($image, mt_rand(1, 3));
         imageline($image, $Xa, $Ya, $Xb, $Yb, $tcol);
