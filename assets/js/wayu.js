@@ -902,9 +902,11 @@ class Wayu {
                 : (decorations.menu ? decorations.menu[preset] : '');
             if (url) {
                 document.documentElement.style.setProperty('--wy-menu-decoration-image', 'url("' + encodeURI(url) + '")');
+                $('#menus li > a').css('border-image-source', 'url("' + encodeURI(url) + '")');
             }
         } else {
             document.documentElement.style.removeProperty('--wy-menu-decoration-image');
+            $('#menus li > a').css('border-image-source', '');
         }
         $('#wayu-dynamic-cursor').remove();
         if (decorations.cursorOpen && decorations.cursorPreset === 'theme') {

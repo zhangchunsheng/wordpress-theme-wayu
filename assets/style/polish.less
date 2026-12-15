@@ -144,13 +144,44 @@ body.wayu-han-decor {
   #posts .post-item-block,
   .p-block,
   .widget {
+    position: relative;
     border: 1px solid transparent;
-    background-image: url("../../img/decorations/generated/han-corner.png");
-    background-repeat: no-repeat;
-    background-position: top right;
-    background-size: 96px 96px;
-    background-origin: padding-box;
+    background-image: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 0;
+      width: clamp(24px, 8%, 56px);
+      aspect-ratio: 1;
+      background: url("../../img/decorations/generated/han-sachet.png") center / contain no-repeat;
+      opacity: .5;
+      pointer-events: none;
+    }
   }
+}
+
+body.wayu-border-han #menus li > a {
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 3px solid transparent;
+  border-image-source: var(--wy-menu-decoration-image);
+  border-image-slice: 16;
+  border-image-width: 3px;
+  border-image-repeat: round;
+  opacity: .5;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+
+body.wayu-border-han #menus li.menu-current > a,
+body.wayu-border-han #menus li:hover > a,
+body.wayu-border-han #menus li:focus-visible > a {
+  border-left-color: var(--wy-c-primary);
+  font-weight: 600;
+  opacity: 1;
 }
 
 body.wayu-border-solid {
