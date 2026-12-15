@@ -868,7 +868,27 @@ class Wayu {
     applyEffectDecorations(palette) {
         const decorations = this.data.params.effect_decorations || {};
         const body = $('body');
-        body.toggleClass('wayu-han-decor', palette === 'han-xuzhou' && !!decorations.hanBorder);
+        const border = decorations.border || {};
+        const borderMap = {'default': 'none', 'soft-green': 'leaf', 'light-pink': 'blossom', 'han-xuzhou': 'han'};
+        const borderPreset = border.preset === 'theme' ? (borderMap[palette] || 'solid') : border.preset;
+        ['han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'].forEach((preset) => {
+            body.removeClass('wayu-border-' + preset);
+        });
+        body.removeClass('wayu-han-decor');
+        if (border.enabled && borderPreset) {
+            body.addClass('wayu-border-' + borderPreset);
+            if (borderPreset === 'han') {
+                body.addClass('wayu-han-decor');
+            }
+            const image = border.images && border.images[borderPreset]
+                ? border.images[borderPreset]
+                : (borderPreset === 'custom' ? border.image : '');
+            document.documentElement.style.setProperty('--wy-border-image', image ? 'url("' + encodeURI(image) + '")' : 'none');
+        } else {
+            document.documentElement.style.setProperty('--wy-border-image', 'none');
+        }
+        body.toggleClass('wayu-menu-decor', !!decorations.menuOpen);
+        document.documentElement.style.setProperty('--wy-menu-border-width', (decorations.menuBorderWidth || 4) + 'px');
         if (decorations.menuOpen && decorations.menuPreset === 'theme') {
             const menuMap = {
                 'default': 'fish',
@@ -877,10 +897,14 @@ class Wayu {
                 'han-xuzhou': 'han-cloud'
             };
             const preset = menuMap[palette] || 'fish';
-            const url = decorations.menu ? decorations.menu[preset] : '';
+            const url = decorations.menuBorders && decorations.menuBorders[palette]
+                ? decorations.menuBorders[palette]
+                : (decorations.menu ? decorations.menu[preset] : '');
             if (url) {
-                $('.wayu-menu-decoration').attr('src', url);
+                document.documentElement.style.setProperty('--wy-menu-decoration-image', 'url("' + encodeURI(url) + '")');
             }
+        } else {
+            document.documentElement.style.removeProperty('--wy-menu-decoration-image');
         }
         $('#wayu-dynamic-cursor').remove();
         if (decorations.cursorOpen && decorations.cursorPreset === 'theme') {
@@ -894,7 +918,7 @@ class Wayu {
             const url = decorations.cursor ? decorations.cursor[preset] : '';
             if (url) {
                 const style = $('<style id="wayu-dynamic-cursor"></style>');
-                style.text('body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' + encodeURI(url) + '"),auto}');
+                style.text('body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' + encodeURI(url) + '") 2 2,auto}');
                 $('head').append(style);
             }
         }

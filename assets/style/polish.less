@@ -124,17 +124,36 @@ body.wayu-palette-han-xuzhou:not(.wayu-dark) {
   }
 }
 
+body.wayu-border-image,
 body.wayu-han-decor.wayu-palette-han-xuzhou:not(.wayu-dark) {
   #posts .post-item,
   #posts .post-item-block,
   .p-block,
   .widget {
     border: 6px solid transparent;
-    border-image-source: url("../../img/decorations/generated/han-border-motif.png");
+    border-image-source: var(--wy-border-image, none);
     border-image-slice: 16;
     border-image-width: 6px;
     border-image-repeat: round;
     background-clip: padding-box;
+  }
+}
+
+body.wayu-border-solid {
+  #posts .post-item,
+  #posts .post-item-block,
+  .p-block,
+  .widget {
+    border: 2px solid var(--wy-c-primary);
+  }
+}
+
+body.wayu-border-dashed {
+  #posts .post-item,
+  #posts .post-item-block,
+  .p-block,
+  .widget {
+    border: 2px dashed var(--wy-c-primary);
   }
 }
 
@@ -325,24 +344,13 @@ div {
   }
 }
 
-.wayu-menu-decoration {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
-  pointer-events: none;
-  transform: translateY(-50%);
-  opacity: .9;
-
-  &.wayu-menu-decoration-left {
-    left: 12px;
-  }
-
-  &.wayu-menu-decoration-right {
-    right: 12px;
-  }
+body.wayu-menu-decor #menus li > a {
+  border: var(--wy-menu-border-width, 4px) solid transparent;
+  border-image-source: var(--wy-menu-decoration-image, none);
+  border-image-slice: 16;
+  border-image-width: var(--wy-menu-border-width, 4px);
+  border-image-repeat: round;
+  background-clip: padding-box;
 }
 
 .wayu-effect-control {
@@ -765,7 +773,6 @@ textarea,
 }
 
 @media (max-width: 767px) {
-  .wayu-menu-decoration,
   .wayu-snow-no-mobile #wayu-snow-clear {
     display: none;
   }

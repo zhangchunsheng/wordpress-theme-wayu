@@ -80,7 +80,9 @@ palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_opt
 palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');
 palette_assert(strpos($script, 'applyEffectDecorations(palette)') !== false, 'Palette switching should update menu, cursor and border decorations.');
 palette_assert(strpos($script, "'han-xuzhou': 'han-cloud'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to cloud and seal decorations.');
-palette_assert(strpos($script, "toggleClass('wayu-han-decor'") !== false, 'Han border class should update with the selected palette.');
+palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
+palette_assert(strpos($script, '--wy-border-image') !== false, 'Border images should update dynamically with the palette.');
+palette_assert(strpos($script, "'default': 'none'") !== false, 'Follow-theme border should preserve the default appearance.');
 
 echo "Theme palette tests passed\n";

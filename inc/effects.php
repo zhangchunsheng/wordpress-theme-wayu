@@ -37,10 +37,10 @@ function wy_effects_decoration_presets($type)
         ];
     }
     return [
-        'han-seal' => $base . 'han-cursor-seal-32.png',
-        'fish' => $base . 'wayu-fish-cursor-32.png',
-        'leaf' => $base . 'leaf-menu-32.png',
-        'blossom' => $base . 'blossom-menu-32.png',
+        'han-seal' => $base . 'cursor-han.png',
+        'fish' => $base . 'cursor-default.png',
+        'leaf' => $base . 'cursor-leaf.png',
+        'blossom' => $base . 'cursor-blossom.png',
     ];
 }
 
@@ -74,6 +74,55 @@ function wy_effects_decoration_url($type)
     }
     $presets = wy_effects_decoration_presets($type);
     return $presets[$preset] ?? '';
+}
+
+function wy_effects_border_open()
+{
+    return wy_is_checked('effects_border_open', wy_is_checked('effects_han_decor_open', true));
+}
+
+function wy_effects_border_preset_value()
+{
+    $preset = wy_get_option('effects_border_preset', 'theme');
+    $allowed = ['theme', 'han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'];
+    return in_array($preset, $allowed, true) ? $preset : 'theme';
+}
+
+function wy_effects_border_preset()
+{
+    $preset = wy_effects_border_preset_value();
+    if ($preset !== 'theme') {
+        return $preset;
+    }
+    $map = ['default' => 'none', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'han-xuzhou' => 'han'];
+    return $map[wy_theme_light_palette()] ?? 'solid';
+}
+
+function wy_effects_border_image_url()
+{
+    $preset = wy_effects_border_preset();
+    if ($preset === 'custom') {
+        return wy_effects_safe_asset_url(wy_get_option('effects_border_image_url'));
+    }
+    $images = [
+        'han' => 'han-border-motif.png',
+        'leaf' => 'leaf-menu.png',
+        'blossom' => 'blossom-menu.png',
+    ];
+    if (!isset($images[$preset])) {
+        return '';
+    }
+    return wy_get_static_url() . '/assets/img/decorations/generated/' . $images[$preset];
+}
+
+function wy_effects_menu_border_url()
+{
+    $preset = wy_effects_decoration_preset('menu');
+    $palette = wy_theme_light_palette();
+    if ($preset === 'han-cloud' || ($preset === 'theme' && $palette === 'han-xuzhou')) {
+        return wy_get_static_url() . '/assets/img/decorations/generated/han-border-motif.png';
+    }
+    return wy_effects_decoration_url('menu');
 }
 
 function wy_effects_config()
@@ -120,7 +169,7 @@ function wy_effects_sanitize_options($options, $old = null)
     }
     $switches = [
         'effects_music_open', 'effects_music_loop', 'effects_music_random', 'effects_music_autoplay', 'effects_music_button',
-        'effects_animation_open', 'effects_menu_image_open', 'effects_cursor_open', 'effects_han_decor_open',
+        'effects_animation_open', 'effects_menu_image_open', 'effects_cursor_open', 'effects_border_open',
         'effects_snow_open', 'effects_snow_accumulate', 'effects_snow_clear',
         'effects_snow_mobile', 'effects_respect_reduced_motion',
     ];
@@ -129,7 +178,7 @@ function wy_effects_sanitize_options($options, $old = null)
             $options[$key] = in_array($options[$key], [true, 1, '1', 'true', 'on'], true);
         }
     }
-    foreach (['effects_music_url', 'effects_menu_image_url', 'effects_cursor_url'] as $key) {
+    foreach (['effects_music_url', 'effects_menu_image_url', 'effects_cursor_url', 'effects_border_image_url'] as $key) {
         if (isset($options[$key])) {
             $options[$key] = wy_effects_safe_asset_url($options[$key]);
         }
@@ -146,12 +195,15 @@ function wy_effects_sanitize_options($options, $old = null)
             }
         }
     }
+    if (isset($options['effects_border_preset']) && !in_array($options['effects_border_preset'], ['theme', 'han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'], true)) {
+        $options['effects_border_preset'] = 'theme';
+    }
     if (isset($options['effects_menu_image_position']) && !in_array($options['effects_menu_image_position'], ['left', 'right'], true)) {
         $options['effects_menu_image_position'] = 'right';
     }
     $rules = [
         'effects_music_volume' => [0, 1, 0.5, true],
-        'effects_menu_image_height' => [16, 100, 48, false],
+        'effects_menu_border_width' => [1, 12, 4, false],
         'effects_snow_density' => [10, 300, 80, false],
         'effects_snow_speed' => [0.2, 3, 1, true],
         'effects_snow_size' => [2, 12, 6, false],
@@ -173,14 +225,21 @@ function wy_effects_body_class($classes)
         $animation = wy_get_option('effects_animation_type', 'fade-up');
         $classes[] = 'wayu-effects-' . (in_array($animation, ['fade-up', 'fade-side', 'zoom-in'], true) ? $animation : 'fade-up');
     }
+    if (wy_is_checked('effects_menu_image_open', false) && wy_effects_menu_border_url() !== '') {
+        $classes[] = 'wayu-menu-decor';
+    }
     if (wy_is_checked('effects_cursor_open', false) && wy_effects_decoration_url('cursor') !== '') {
         $classes[] = 'wayu-effects-custom-cursor';
     }
     if (!wy_is_checked('effects_snow_mobile', false)) {
         $classes[] = 'wayu-snow-no-mobile';
     }
-    if (wy_theme_light_palette() === 'han-xuzhou' && wy_is_checked('effects_han_decor_open', true)) {
-        $classes[] = 'wayu-han-decor';
+    if (wy_effects_border_open()) {
+        $preset = wy_effects_border_preset();
+        $classes[] = 'wayu-border-' . $preset;
+        if ($preset === 'han') {
+            $classes[] = 'wayu-han-decor';
+        }
     }
     return $classes;
 }
@@ -189,11 +248,26 @@ add_filter('body_class', 'wy_effects_body_class');
 
 function wy_effects_enqueue_assets()
 {
+    if (wy_effects_border_open()) {
+        $border_image = wy_effects_border_image_url();
+        if ($border_image !== '') {
+            $border_css = str_replace(['"', '\\'], ['%22', '%5C'], $border_image);
+            wp_add_inline_style('wayu', 'body{--wy-border-image:url("' . $border_css . '")}');
+        } else {
+            wp_add_inline_style('wayu', 'body{--wy-border-image:none}');
+        }
+    }
+    $menu = wy_effects_menu_border_url();
+    if (wy_is_checked('effects_menu_image_open', false) && $menu !== '') {
+        $menu_css = str_replace(['"', '\\'], ['%22', '%5C'], $menu);
+        $border_width = wy_effects_number(wy_get_option('effects_menu_border_width', 4), 1, 12, 4);
+        wp_add_inline_style('wayu', 'body.wayu-menu-decor{--wy-menu-decoration-image:url("' . $menu_css . '");--wy-menu-border-width:' . $border_width . 'px}');
+    }
     if (wy_is_checked('effects_cursor_open', false)) {
         $cursor = wy_effects_decoration_url('cursor');
         if ($cursor !== '') {
             $cursor_css = str_replace(['"', '\\'], ['%22', '%5C'], $cursor);
-            wp_add_inline_style('wayu', 'body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' . $cursor_css . '"),auto}');
+            wp_add_inline_style('wayu', 'body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' . $cursor_css . '") 2 2,auto}');
         }
     }
     $config = wy_effects_config();
@@ -215,16 +289,7 @@ add_action('wp_enqueue_scripts', 'wy_effects_enqueue_assets', 35);
 
 function wy_effects_menu_image()
 {
-    if (!wy_is_checked('effects_menu_image_open', false)) {
-        return;
-    }
-    $url = wy_effects_decoration_url('menu');
-    if ($url === '') {
-        return;
-    }
-    $height = wy_effects_number(wy_get_option('effects_menu_image_height', 48), 16, 100, 48);
-    $position = wy_get_option('effects_menu_image_position', 'right') === 'left' ? 'left' : 'right';
-    echo '<img class="wayu-menu-decoration wayu-menu-decoration-' . esc_attr($position) . '" src="' . esc_url($url) . '" alt="" aria-hidden="true" style="height:' . (int)$height . 'px">';
+    // 菜单装饰已改为每个菜单项的边框图片，不再输出右上角独立图片。
 }
 
 function wy_effects_footer()

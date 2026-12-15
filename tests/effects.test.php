@@ -74,23 +74,34 @@ $classes = wy_effects_body_class([]);
 effects_assert(in_array('wayu-effects-fade-up', $classes, true), 'Animation body class is missing.');
 effects_assert(in_array('wayu-effects-custom-cursor', $classes, true), 'Custom cursor body class is missing.');
 effects_assert(in_array('wayu-snow-no-mobile', $classes, true), 'Mobile snow fallback class is missing.');
-ob_start();
-wy_effects_menu_image();
-$menu_image = ob_get_clean();
-effects_assert(strpos($menu_image, 'wayu-menu-decoration-right') !== false, 'Menu decoration should use the configured position.');
-effects_assert(strpos($menu_image, '/images/menu.png') !== false && strpos($menu_image, 'height:48px') !== false, 'Menu decoration URL or size is incorrect.');
+effects_assert(in_array('wayu-menu-decor', $classes, true), 'Menu border class is missing.');
+wy_effects_enqueue_assets();
+effects_assert(strpos(implode('', $inline_styles['wayu']), '--wy-menu-decoration-image') !== false && strpos(implode('', $inline_styles['wayu']), '/images/menu.png') !== false, 'Menu border image should be registered as a CSS variable.');
+effects_assert(strpos(implode('', $inline_styles['wayu']), '--wy-menu-border-width:4px') !== false, 'Menu border width should be registered.');
 $options['effects_menu_preset'] = 'han-cloud';
 effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Menu presets should support Han cloud decoration.');
 $options['effects_cursor_preset'] = 'han-seal';
-effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-cursor-seal-32.png') !== false, 'Cursor presets should support the Han seal icon.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !== false, 'Cursor presets should support the Han seal icon.');
 $options['effects_menu_preset'] = 'theme';
 $options['effects_cursor_preset'] = 'theme';
 $palette = 'han-xuzhou';
 effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Han culture palette should automatically use the cloud menu image.');
-effects_assert(strpos(wy_effects_decoration_url('cursor'), 'han-cursor-seal-32.png') !== false, 'Han culture palette should automatically use the seal cursor.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !== false, 'Han culture palette should automatically use the seal cursor.');
 effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
+effects_assert(in_array('wayu-border-han', wy_effects_body_class([]), true), 'General border preset class should be enabled.');
+$palette = 'default';
+effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
+$palette = 'han-xuzhou';
+$options['effects_border_preset'] = 'leaf';
+effects_assert(wy_effects_border_preset() === 'leaf' && strpos(wy_effects_border_image_url(), 'leaf-menu.png') !== false, 'Border presets should support leaf decoration.');
+$options['effects_border_preset'] = 'blossom';
+effects_assert(wy_effects_border_preset() === 'blossom' && strpos(wy_effects_border_image_url(), 'blossom-menu.png') !== false, 'Border presets should support blossom decoration.');
+$options['effects_border_preset'] = 'theme';
+$palette = 'soft-green';
+effects_assert(wy_effects_border_preset() === 'leaf', 'Follow-theme border should select the leaf preset.');
+$palette = 'han-xuzhou';
 wy_effects_enqueue_assets();
-effects_assert(strpos(implode('', $inline_styles['wayu']), 'han-cursor-seal-32.png') !== false, 'Han cursor CSS should use the selected preset.');
+effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor-han.png') !== false, 'Han cursor CSS should use the selected preset.');
 $options['effects_cursor_preset'] = 'custom';
 wy_effects_enqueue_assets();
 effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor.png') !== false, 'Custom cursor CSS should be registered.');
@@ -98,7 +109,7 @@ effects_assert(strpos(implode('', $inline_styles['wayu']), 'cursor.png') !== fal
 $sanitized = wy_effects_sanitize_options([
     'effects_music_open' => ['true'], 'effects_music_volume' => 2,
     'effects_music_url' => 'javascript:alert(1)',
-    'effects_animation_type' => 'invalid', 'effects_menu_image_height' => 500,
+    'effects_animation_type' => 'invalid', 'effects_menu_border_width' => 99,
     'effects_menu_image_position' => 'invalid', 'effects_snow_density' => 999,
     'effects_snow_speed' => -1, 'effects_snow_max_depth' => 0, 'effects_snow_size' => 99,
 ]);
@@ -106,7 +117,7 @@ effects_assert($sanitized['effects_music_open'] === false, 'Array input must not
 effects_assert($sanitized['effects_music_volume'] === 1, 'Music volume should be clamped.');
 effects_assert($sanitized['effects_music_url'] === '', 'Unsafe music URLs must be rejected.');
 effects_assert($sanitized['effects_animation_type'] === 'fade-up', 'Invalid animation should use the default.');
-effects_assert($sanitized['effects_menu_image_height'] === 100, 'Menu image height should be clamped.');
+effects_assert($sanitized['effects_menu_border_width'] === 12, 'Menu border width should be clamped.');
 effects_assert($sanitized['effects_menu_image_position'] === 'right', 'Invalid menu image position should use default.');
 effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should be capped.');
 effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
@@ -116,7 +127,7 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud.png', 'han-border-motif.png', 'han-cursor-seal-32.png', 'wayu-fish-cursor-32.png', 'leaf-menu-32.png', 'blossom-menu-32.png'] as $decoration) {
+foreach (['han-menu-cloud.png', 'han-border-motif.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/' . $decoration), 'Decoration resource is missing: ' . $decoration);
 }
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
@@ -136,8 +147,9 @@ effects_assert(strpos($script, 'config.snow.size || 6') !== false, 'Snowflake si
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 effects_assert(strpos($style, '@keyframes wayu-effect-fade-up') !== false, 'Fade-up animation is missing.');
 effects_assert(strpos($style, '.wayu-music-settings-dialog') !== false, 'Music settings dialog styles are missing.');
-effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '.wayu-menu-decoration') !== false, 'Snow or menu image styles are missing.');
-effects_assert(strpos($style, 'han-border-motif.png') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
+effects_assert(strpos($style, '#wayu-snow-canvas') !== false && strpos($style, '#menus li > a') !== false, 'Snow or per-menu border styles are missing.');
+effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-han-decor') !== false, 'Han culture should include a real border image style.');
+effects_assert(strpos($style, 'body.wayu-border-image') !== false && strpos($style, 'body.wayu-border-dashed') !== false, 'Border presets should include image and dashed styles.');
 effects_assert(strpos($style, '#posts .post-item,') !== false && strpos($style, '#posts .post-item-block,') !== false, 'Han border should cover every article list item and card.');
 $header = file_get_contents(__DIR__ . '/../header.php');
 effects_assert(strpos($header, 'wy_effects_body_class([])') !== false, 'Header should merge effect classes for cursor and Han decoration.');
@@ -155,7 +167,8 @@ effects_assert($defaults['effects_animation_open'] === false, 'Animations must b
 effects_assert($defaults['effects_snow_accumulate'] === true && $defaults['effects_snow_clear'] === true, 'Accumulation and clearing should be available by default when snow is enabled.');
 effects_assert($defaults['effects_music_random'] === true, 'Random playlist should be available by default when music is enabled.');
 effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effects_cursor_preset'] === 'theme', 'Decorations should follow the active palette by default.');
-effects_assert($defaults['effects_han_decor_open'] === true, 'Han border decoration should be available by default for the Han palette.');
+effects_assert($defaults['effects_border_open'] === true, 'Border decoration should be available by default for the Han palette.');
+effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoration should follow the active theme by default.');
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
 
 echo "Effects tests passed\n";
