@@ -829,7 +829,34 @@ class Wayu {
         }
     }
 
+    preloadPaletteImages() {
+        if (this.data.instance.palettePreloadStarted) {
+            return;
+        }
+        this.data.instance.palettePreloadStarted = true;
+        const images = (this.data.params.effect_decorations || {}).preloadImages || [];
+        const load = () => {
+            images.forEach((url) => {
+                if (!url) {
+                    return;
+                }
+                const image = new Image();
+                image.decoding = 'async';
+                image.src = url;
+                if (typeof image.decode === 'function') {
+                    image.decode().catch(() => {});
+                }
+            });
+        };
+        if (window.requestIdleCallback) {
+            window.requestIdleCallback(load, {timeout: 1500});
+        } else {
+            window.setTimeout(load, 250);
+        }
+    }
+
     themePaletteInit() {
+        this.preloadPaletteImages();
         const options = this.data.params.palette_options || {};
         let palette = this.data.params.theme_palette || 'default';
         if (this.data.params.palette_switch && Cookies.get('wayu_palette')) {
@@ -932,7 +959,6 @@ class Wayu {
         } else {
             document.documentElement.style.removeProperty('--wy-menu-decoration-image');
         }
-        $('#wayu-dynamic-cursor').remove();
         if (decorations.cursorOpen && decorations.cursorPreset === 'theme') {
             const cursorMap = {
                 'default': 'fish',
@@ -943,10 +969,15 @@ class Wayu {
             const preset = cursorMap[palette] || 'fish';
             const url = decorations.cursor ? decorations.cursor[preset] : '';
             if (url) {
-                const style = $('<style id="wayu-dynamic-cursor"></style>');
+                let style = $('#wayu-dynamic-cursor');
+                if (!style.length) {
+                    style = $('<style id="wayu-dynamic-cursor"></style>');
+                    $('head').append(style);
+                }
                 style.text('body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' + encodeURI(url) + '") 2 2,auto}');
-                $('head').append(style);
             }
+        } else {
+            $('#wayu-dynamic-cursor').remove();
         }
     }
 
@@ -956,9 +987,12 @@ class Wayu {
             palette = 'default';
         }
         const body = $('body');
-        Object.keys(options).forEach((key) => body.removeClass('wayu-palette-' + key));
-        body.addClass('wayu-palette-' + palette);
-        document.documentElement.setAttribute('data-wayu-palette', palette);
+        const changed = document.documentElement.getAttribute('data-wayu-palette') !== palette;
+        if (changed) {
+            Object.keys(options).forEach((key) => body.removeClass('wayu-palette-' + key));
+            body.addClass('wayu-palette-' + palette);
+            document.documentElement.setAttribute('data-wayu-palette', palette);
+        }
         this.applyEffectDecorations(palette);
         if (persist && this.data.params.palette_switch) {
             Cookies.set('wayu_palette', palette, {expires: 365});

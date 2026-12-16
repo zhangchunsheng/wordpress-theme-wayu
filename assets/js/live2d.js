@@ -234,11 +234,18 @@
         initLive2d();
     }
 
+    function isLive2dControlInteraction(target) {
+        return target && typeof target.closest === 'function'
+            && target.closest('a, button, input, select, textarea, [role="button"], .themePalette, .wayu-theme-palette, .wayu-music-control-group, .wayu-music-settings');
+    }
+
     function scheduleLive2dInit() {
         if (config.lazyLoad) {
-            document.addEventListener('pointerdown', function () {
-                initLive2d();
-            }, {once: true});
+            document.addEventListener('pointerdown', function (event) {
+                if (!initialized && !isLive2dControlInteraction(event.target)) {
+                    initLive2d();
+                }
+            });
             return;
         }
         if (window.requestIdleCallback) {

@@ -79,7 +79,11 @@ palette_assert(strpos($header, 'fa fa-palette') !== false, 'Theme picker should 
 $palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
 palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
 palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');
+palette_assert(strpos($palette_metas, "'preloadImages' => wy_theme_palette_preload_images()") !== false, 'Decoration images should be preloaded after first paint.');
 palette_assert(strpos($script, 'applyEffectDecorations(palette)') !== false, 'Palette switching should update menu, cursor and border decorations.');
+palette_assert(strpos($script, 'preloadPaletteImages()') !== false && strpos($script, 'requestIdleCallback') !== false, 'Decoration images should preload during browser idle time.');
+palette_assert(strpos($script, 'const changed = document.documentElement.getAttribute') !== false, 'Global palette classes should only change when the palette changes.');
+palette_assert(strpos($script, "let style = $('#wayu-dynamic-cursor')") !== false, 'Cursor styles should be reused instead of recreated on every switch.');
 palette_assert(strpos($script, "'han-xuzhou': 'han-stone'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to stone and seal decorations.');
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');

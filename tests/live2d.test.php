@@ -177,6 +177,8 @@ live2d_assert(strpos($live2d_source, 'hitokoto: false') !== false, 'Third-party 
 live2d_assert(strpos($live2d_source, 'function live2dAvailable') !== false, 'Live2D should support home-only visibility.');
 live2d_assert(strpos($live2d_source, 'config.homeOnly') !== false, 'Home-only configuration should be exposed to the loader.');
 live2d_assert(strpos($live2d_source, 'config.lazyLoad') !== false, 'Lazy initialization should be exposed to the loader.');
+live2d_assert(strpos($live2d_source, 'isLive2dControlInteraction') !== false, 'Theme controls should not trigger Live2D initialization.');
+live2d_assert(strpos($live2d_source, '.themePalette, .wayu-theme-palette') !== false, 'Palette clicks should not load Live2D.');
 live2d_assert(strpos($live2d_source, 'new Audio(config.voiceMap[message])') !== false, 'Chinese voice should play the audio mapped to the visible text.');
 live2d_assert(strpos($live2d_source, "addEventListener('pointerdown'") !== false, 'Voice playback should retry after the first user interaction.');
 live2d_assert(strpos($live2d_source, 'audioPlayer.pause()') !== false, 'Previous voice playback should stop before navigation or replay.');

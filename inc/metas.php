@@ -27,6 +27,7 @@ $headMetas = [
     'palette_switch' => wy_is_checked('theme_palette_s', true),
     'palette_options' => wy_theme_palette_options(),
     'effect_decorations' => [
+        'preloadImages' => wy_theme_palette_preload_images(),
         'menuOpen' => wy_is_checked('effects_menu_image_open', false),
         'cursorOpen' => wy_is_checked('effects_cursor_open', false),
         'menuPreset' => wy_effects_decoration_preset('menu'),

@@ -48,6 +48,26 @@ function wy_sanitize_theme_palette_options($options, $old = null)
     return $options;
 }
 
+function wy_theme_palette_preload_images()
+{
+    $images = [];
+    if (wy_is_checked('effects_menu_image_open', false)) {
+        $images = array_merge($images, array_values(wy_effects_decoration_presets('menu')));
+    }
+    if (wy_is_checked('effects_cursor_open', false)) {
+        $images = array_merge($images, array_values(wy_effects_decoration_presets('cursor')));
+    }
+    if (wy_effects_border_open()) {
+        $images[] = wy_get_static_url() . '/assets/img/decorations/generated/han-sachet.png';
+        $image = wy_effects_border_image_url();
+        if ($image !== '') {
+            $images[] = $image;
+        }
+    }
+    $images = array_values(array_unique(array_filter($images)));
+    return $images;
+}
+
 function wy_theme_palette_icon($class = '')
 {
     $class = trim('wayu-icon wayu-icon-palette ' . $class);

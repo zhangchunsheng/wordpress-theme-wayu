@@ -105,4 +105,6 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 右上角的主题选择icon改回之前的样式
 菜单装饰的图片大小改为40px，减小图片大小，提高加载速度
 将新功能说明更新到wayu.luomor.com
+菜单装饰的图片已经很小了，为什么切换主题时还是很慢？
+为什么主题切换需要加载Live2D 资源？
 ```
