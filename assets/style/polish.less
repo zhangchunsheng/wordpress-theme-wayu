@@ -136,6 +136,49 @@ body.wayu-palette-han-xuzhou:not(.wayu-dark) {
   }
 }
 
+body.wayu-palette-luomo-xuzhou:not(.wayu-dark) {
+  --wy-c-primary: #a85d24;
+  --wy-c-font: #3f2d20;
+  --wy-c-sub: #806d59;
+  --wy-bg-body: #fff6e6;
+  --wy-bg-card: #fffdf6;
+  --wy-bg-box: #fffdf6;
+  --wy-bg-light: #fffaf0;
+  --wy-bg-grey: #f1e3cb;
+  --wy-c-input-bg: #f8ecd8;
+  --wy-bg-box-content: #f5e8d2;
+  --wy-c-border: #dfc39d;
+  --wy-bg-header: rgb(255 246 230 / 88%);
+  --wy-c-block-shadow: rgb(129 82 39 / 13%);
+  --bs-body-color: var(--wy-c-font);
+  --bs-body-color-rgb: 63, 45, 32;
+  --bs-body-bg: var(--wy-bg-body);
+  --bs-body-bg-rgb: 255, 246, 230;
+  --bs-emphasis-color: var(--wy-c-font);
+  --bs-emphasis-color-rgb: 63, 45, 32;
+  --bs-secondary-bg: var(--wy-bg-grey);
+  --bs-secondary-bg-rgb: 241, 227, 203;
+  --bs-tertiary-bg: var(--wy-bg-box-content);
+  --bs-tertiary-bg-rgb: 245, 232, 210;
+  --bs-primary: var(--wy-c-primary);
+  --bs-primary-rgb: 168, 93, 36;
+  --bs-link-color: var(--wy-c-primary);
+  --bs-link-hover-color: #7d4217;
+  --bs-border-color: var(--wy-c-border);
+  background-image: radial-gradient(circle at 12px 12px, rgb(184 107 50 / 3%) 0 1px, transparent 1.5px);
+  background-size: 28px 28px;
+
+  #header,
+  #header-box {
+    border-bottom-color: #d6ad73;
+  }
+
+  .p-block,
+  .widget {
+    border-color: #dfc39d;
+  }
+}
+
 body.wayu-border-image {
   #posts .post-item,
   #posts .post-item-block,
@@ -169,6 +212,32 @@ body.wayu-han-decor {
       height: 50%;
       aspect-ratio: 1;
       background: url("../../img/decorations/generated/han-sachet.png") center / contain no-repeat;
+      opacity: .3;
+      pointer-events: none;
+    }
+  }
+}
+
+body.wayu-border-luomo {
+  #posts .post-item,
+  #posts .post-item-block,
+  .widget {
+    position: relative;
+    border: 1px solid transparent;
+    border-image: none;
+    background-image: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 1;
+      width: auto;
+      max-width: 50%;
+      height: 50%;
+      aspect-ratio: 1;
+      background: url("../../img/decorations/generated/luomo-aozi.png") center / contain no-repeat;
       opacity: .3;
       pointer-events: none;
     }

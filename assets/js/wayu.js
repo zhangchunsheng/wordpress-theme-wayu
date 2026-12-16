@@ -911,12 +911,12 @@ class Wayu {
         const decorations = this.data.params.effect_decorations || {};
         const body = $('body');
         const border = decorations.border || {};
-        const borderMap = {'default': 'none', 'soft-green': 'leaf', 'light-pink': 'blossom', 'han-xuzhou': 'han'};
+        const borderMap = {'default': 'none', 'soft-green': 'leaf', 'light-pink': 'blossom', 'han-xuzhou': 'han', 'luomo-xuzhou': 'luomo'};
         const borderPreset = border.preset === 'theme' ? (borderMap[palette] || 'solid') : border.preset;
-        ['han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'].forEach((preset) => {
+        ['han', 'luomo', 'leaf', 'blossom', 'solid', 'dashed', 'custom'].forEach((preset) => {
             body.removeClass('wayu-border-' + preset);
         });
-        body.removeClass('wayu-han-decor');
+        body.removeClass('wayu-han-decor wayu-border-image');
         if (border.enabled && borderPreset) {
             body.addClass('wayu-border-' + borderPreset);
             if (['han', 'leaf', 'blossom', 'custom'].includes(borderPreset)) {
@@ -942,7 +942,8 @@ class Wayu {
                 'default': 'fish',
                 'soft-green': 'leaf',
                 'light-pink': 'blossom',
-                'han-xuzhou': 'han-stone'
+                'han-xuzhou': 'han-stone',
+                'luomo-xuzhou': 'luomo-rack'
             };
             const preset = menuMap[palette] || 'fish';
             const url = decorations.menuPreset === 'theme'
@@ -979,7 +980,8 @@ class Wayu {
                 'default': 'fish',
                 'soft-green': 'leaf',
                 'light-pink': 'blossom',
-                'han-xuzhou': 'han-seal'
+                'han-xuzhou': 'han-seal',
+                'luomo-xuzhou': 'luomo-wrap'
             };
             const preset = cursorMap[palette] || 'fish';
             const url = decorations.cursor ? decorations.cursor[preset] : '';

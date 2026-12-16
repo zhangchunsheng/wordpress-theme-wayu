@@ -34,6 +34,7 @@ function wy_effects_decoration_presets($type)
             'leaf' => $base . 'leaf-menu-40.png',
             'blossom' => $base . 'blossom-menu-40.png',
             'fish' => $base . 'wayu-fish-cursor-40.png',
+            'luomo-rack' => $base . 'luomo-guoqiangzi-40.png',
         ];
     }
     return [
@@ -41,6 +42,7 @@ function wy_effects_decoration_presets($type)
         'fish' => $base . 'cursor-default.png',
         'leaf' => $base . 'cursor-leaf.png',
         'blossom' => $base . 'cursor-blossom.png',
+        'luomo-wrap' => $base . 'cursor-luomo.png',
     ];
 }
 
@@ -65,10 +67,10 @@ function wy_effects_decoration_url($type)
     if ($preset === 'theme') {
         $palette = wy_theme_light_palette();
         if ($type === 'menu') {
-            $map = ['han-xuzhou' => 'han-cloud', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'default' => 'fish'];
+            $map = ['han-xuzhou' => 'han-cloud', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack', 'default' => 'fish'];
             $preset = $map[$palette] ?? 'fish';
         } else {
-            $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'default' => 'fish'];
+            $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-wrap', 'default' => 'fish'];
             $preset = $map[$palette] ?? 'fish';
         }
     }
@@ -84,7 +86,7 @@ function wy_effects_border_open()
 function wy_effects_border_preset_value()
 {
     $preset = wy_get_option('effects_border_preset', 'theme');
-    $allowed = ['theme', 'han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'];
+    $allowed = ['theme', 'han', 'luomo', 'leaf', 'blossom', 'solid', 'dashed', 'custom'];
     return in_array($preset, $allowed, true) ? $preset : 'theme';
 }
 
@@ -94,7 +96,7 @@ function wy_effects_border_preset()
     if ($preset !== 'theme') {
         return $preset;
     }
-    $map = ['default' => 'none', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'han-xuzhou' => 'han'];
+    $map = ['default' => 'none', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'han-xuzhou' => 'han', 'luomo-xuzhou' => 'luomo'];
     return $map[wy_theme_light_palette()] ?? 'solid';
 }
 
@@ -106,6 +108,7 @@ function wy_effects_border_image_url()
     }
     $images = [
         'han' => 'han-stone.png',
+        'luomo' => 'luomo-aozi.png',
         'leaf' => 'leaf-menu.png',
         'blossom' => 'blossom-menu.png',
     ];
@@ -239,7 +242,7 @@ function wy_effects_sanitize_options($options, $old = null)
             }
         }
     }
-    if (isset($options['effects_border_preset']) && !in_array($options['effects_border_preset'], ['theme', 'han', 'leaf', 'blossom', 'solid', 'dashed', 'custom'], true)) {
+    if (isset($options['effects_border_preset']) && !in_array($options['effects_border_preset'], ['theme', 'han', 'luomo', 'leaf', 'blossom', 'solid', 'dashed', 'custom'], true)) {
         $options['effects_border_preset'] = 'theme';
     }
     if (isset($options['effects_menu_image_position']) && !in_array($options['effects_menu_image_position'], ['left', 'right'], true)) {
@@ -366,7 +369,7 @@ function wy_effects_menu_icon_url()
         if ($palette === 'han-xuzhou') {
             return wy_get_static_url() . '/assets/img/decorations/generated/small/han-stone-40.png';
         }
-        $map = ['default' => 'fish', 'soft-green' => 'leaf', 'light-pink' => 'blossom'];
+        $map = ['default' => 'fish', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack'];
         $preset = $map[$palette] ?? 'fish';
     }
     if ($preset === 'custom') {

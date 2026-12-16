@@ -19,6 +19,10 @@ function wy_theme_palette_options()
             'label' => __('徐州汉文化', WAYU),
             'color' => '#9e2b25',
         ],
+        'luomo-xuzhou' => [
+            'label' => __('烙馍主题', WAYU),
+            'color' => '#b86b32',
+        ],
     ];
 }
 
@@ -59,6 +63,7 @@ function wy_theme_palette_preload_images()
     }
     if (wy_effects_border_open()) {
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/han-sachet.png';
+        $images[] = wy_get_static_url() . '/assets/img/decorations/generated/luomo-aozi.png';
         $image = wy_effects_border_image_url();
         if ($image !== '') {
             $images[] = $image;

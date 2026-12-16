@@ -55,6 +55,8 @@ processed with utility-birefnet-remove-background. Images are resized for the
 theme. The original SVG decoration files are retained as fallback resources.
 Arrow cursors in generated/small use an upper-left pointer tip and lower-right
 tail, with a 2 2 CSS hotspot for natural clicking.
+Luomo guoqiangzi, aozi, and wrap-cursor SVG decorations are original vector
+drawings created for Wayu and rasterized locally to transparent PNG files.
 
 The files are bundled without source modifications so Wayu can serve the runtime
 and default model locally instead of relying on a third-party CDN. Live2D itself

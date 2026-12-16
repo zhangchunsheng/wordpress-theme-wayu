@@ -22,10 +22,11 @@ require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
 require __DIR__ . '/../inc/setting/options/OptionGlobal.php';
 
 $palettes = wy_theme_palette_options();
-palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink', 'han-xuzhou'], 'Palette presets should include default, soft green, light pink and Xuzhou Han culture.');
+palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink', 'han-xuzhou', 'luomo-xuzhou'], 'Palette presets should include default, soft green, light pink, Xuzhou Han culture and luomo.');
 palette_assert($palettes['soft-green']['color'] === '#577909', 'Soft green accent should use the reference-inspired olive color.');
 palette_assert($palettes['light-pink']['color'] === '#e17092', 'Light pink swatch should use the reference-inspired pink color.');
 palette_assert($palettes['han-xuzhou']['color'] === '#9e2b25', 'Xuzhou Han culture should use a Han-vermilion accent.');
+palette_assert($palettes['luomo-xuzhou']['color'] === '#b86b32', 'Luomo palette should use a warm baked-wheat accent.');
 palette_assert(wy_theme_light_palette() === 'default', 'Default palette should preserve the original theme.');
 
 $_COOKIE['wayu_palette'] = 'soft-green';
@@ -66,6 +67,9 @@ palette_assert(strpos($style, '--wy-c-primary: #b63f68') !== false, 'Light pink 
 palette_assert(strpos($style, 'body.wayu-palette-han-xuzhou:not(.wayu-dark)') !== false, 'Xuzhou Han culture should have a dedicated light palette.');
 palette_assert(strpos($style, '--wy-bg-body: #f5efe1') !== false, 'Xuzhou Han culture should use a rice-paper background.');
 palette_assert(strpos($style, 'repeating-linear-gradient') !== false, 'Xuzhou Han culture should include subtle decorative texture.');
+palette_assert(strpos($style, 'body.wayu-palette-luomo-xuzhou:not(.wayu-dark)') !== false, 'Luomo should have a dedicated warm light palette.');
+palette_assert(strpos($style, 'body.wayu-border-luomo') !== false && strpos($style, 'luomo-aozi.png') !== false, 'Luomo blocks should use the aozi decoration.');
+palette_assert(strpos($style, 'top: 6px') !== false && strpos($style, 'right: 6px') !== false, 'Luomo aozi should stay at the top-right corner.');
 
 $script = file_get_contents(__DIR__ . '/../assets/js/wayu.js');
 palette_assert(strpos($script, 'themePaletteInit()') !== false, 'Palette picker should be implemented in the theme script.');
@@ -87,6 +91,8 @@ palette_assert(strpos($script, 'preloadPaletteImages()') !== false && strpos($sc
 palette_assert(strpos($script, 'const changed = document.documentElement.getAttribute') !== false, 'Global palette classes should only change when the palette changes.');
 palette_assert(strpos($script, "let style = $('#wayu-dynamic-cursor')") !== false, 'Cursor styles should be reused instead of recreated on every switch.');
 palette_assert(strpos($script, "'han-xuzhou': 'han-stone'") !== false && strpos($script, "'han-xuzhou': 'han-seal'") !== false, 'Han palette should map to stone and seal decorations.');
+palette_assert(strpos($script, "'luomo-xuzhou': 'luomo-rack'") !== false && strpos($script, "'luomo-xuzhou': 'luomo-wrap'") !== false, 'Luomo palette should map to rack and wrap cursor decorations.');
+palette_assert(strpos($script, "'luomo-xuzhou': 'luomo'") !== false, 'Luomo palette should switch to the aozi border decoration.');
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 palette_assert(strpos($script, '--wy-border-image') !== false, 'Border images should update dynamically with the palette.');

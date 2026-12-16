@@ -150,6 +150,13 @@ effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !==
 effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
 effects_assert(in_array('wayu-border-han', wy_effects_body_class([]), true), 'General border preset class should be enabled.');
 effects_assert(in_array('wayu-border-image', wy_effects_body_class([]), true), 'Image border preset should include the shared image class.');
+$palette = 'luomo-xuzhou';
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'luomo-guoqiangzi-40.png') !== false, 'Luomo palette should automatically use the guoqiangzi menu icon.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-luomo.png') !== false, 'Luomo palette should automatically use the wrap cursor.');
+effects_assert(wy_effects_border_preset() === 'luomo', 'Luomo palette should automatically use the aozi border preset.');
+effects_assert(strpos(wy_effects_border_image_url(), 'luomo-aozi.png') !== false, 'Luomo border should use the aozi image.');
+effects_assert(in_array('wayu-border-luomo', wy_effects_body_class([]), true), 'Luomo border class should be enabled.');
+effects_assert(strpos(wy_effects_menu_icon_html(), 'luomo-guoqiangzi-40.png') !== false, 'Luomo first-paint menu should include its icon directly.');
 $palette = 'default';
 effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
 $palette = 'han-xuzhou';
@@ -189,21 +196,25 @@ effects_assert($sanitized['effects_snow_density'] === 300, 'Snow density should 
 effects_assert($sanitized['effects_snow_speed'] === 0.2 && $sanitized['effects_snow_max_depth'] === 10, 'Snow speed and depth should be clamped.');
 effects_assert($sanitized['effects_snow_size'] === 12, 'Snowflake size should be clamped.');
 effects_assert(count($sanitized['effects_music_tracks']) === 2 && $sanitized['effects_music_tracks'][0]['title'] === 'A' && $sanitized['effects_music_tracks'][1]['enable'] === false, 'Music track input should be sanitized and retain enabled states.');
+effects_assert(wy_effects_sanitize_options(['effects_border_preset' => 'luomo'])['effects_border_preset'] === 'luomo', 'Luomo border preset should survive settings sanitization.');
 
 effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food', 'xuzhou-han-culture', 'xuzhou-city-life', 'xuzhou-feast'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png'] as $decoration) {
+foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
 }
-foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
+foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Arrow cursor resource is missing: ' . $decoration);
 }
 foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $cursor) {
     $svg = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/' . $cursor . '.svg');
     effects_assert(strpos($svg, 'M6 2 6 25') !== false && strpos($svg, 'stroke-linejoin="round"') !== false, 'Cursor should use an upper-left arrow shape, not a square icon.');
 }
+$luomoCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/cursor-luomo.svg');
+effects_assert(strpos($luomoCursor, 'M2 1 5 24') !== false, 'Luomo wrap cursor should point from upper-left to lower-right.');
+effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/luomo-aozi.png'), 'Luomo aozi image is missing.');
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
 effects_assert(strpos($release, 'assets/music') !== false, 'Release must include music assets.');
