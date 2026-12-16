@@ -64,11 +64,30 @@
         }
     }
 
+    function isMusicAvailable() {
+        return !config.music.homeOnly || (window.wayu_metas && window.wayu_metas.music_is_home);
+    }
+
+    function updateMusicAvailability() {
+        var group = document.querySelector('.wayu-music-control-group');
+        var available = isMusicAvailable();
+        if (group) {
+            group.style.display = available ? '' : 'none';
+        }
+        if (!available && music) {
+            music.pause();
+        }
+        return available;
+    }
+
     function musicButton() {
         return document.getElementById('wayu-music-toggle');
     }
 
     function updateMusicButton() {
+        if (!updateMusicAvailability()) {
+            return;
+        }
         var button = musicButton();
         if (!button) {
             return;
@@ -206,6 +225,9 @@
     }
 
     function openMusicSettings() {
+        if (!isMusicAvailable()) {
+            return;
+        }
         closeMusicSettings();
         var playlist = getPlaylist();
         var dialog = document.createElement('div');
@@ -547,7 +569,7 @@
 
     document.addEventListener('wayu:page-change', function () {
         updateMusicButton();
-        if (config.music && config.music.enabled && config.music.autoplay) {
+        if (config.music && config.music.enabled && config.music.autoplay && isMusicAvailable()) {
             playMusic();
         }
         stopSnow(true);

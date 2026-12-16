@@ -125,6 +125,14 @@ function wy_effects_menu_border_url()
     return wy_effects_decoration_url('menu');
 }
 
+function wy_effects_music_enabled()
+{
+    if (!wy_is_checked('effects_music_open', false)) {
+        return false;
+    }
+    return !wy_is_checked('effects_music_home_only', false) || is_home() || is_front_page();
+}
+
 function wy_effects_config()
 {
     $custom_music_url = wy_effects_safe_asset_url(wy_get_option('effects_music_url'));
@@ -176,7 +184,8 @@ function wy_effects_config()
     $music_url = $playlist[0]['url'] ?? '';
     return [
         'music' => [
-            'enabled' => wy_is_checked('effects_music_open', false),
+            'enabled' => wy_effects_music_enabled(),
+            'homeOnly' => wy_is_checked('effects_music_home_only', false),
             'url' => $music_url,
             'volume' => wy_effects_number(wy_get_option('effects_music_volume', 0.5), 0, 1, 0.5, true),
             'loop' => wy_is_checked('effects_music_loop', true),
@@ -203,7 +212,7 @@ function wy_effects_sanitize_options($options, $old = null)
         return $options;
     }
     $switches = [
-        'effects_music_open', 'effects_music_loop', 'effects_music_random', 'effects_music_autoplay', 'effects_music_button',
+        'effects_music_open', 'effects_music_loop', 'effects_music_random', 'effects_music_autoplay', 'effects_music_button', 'effects_music_home_only',
         'effects_animation_open', 'effects_menu_image_open', 'effects_cursor_open', 'effects_border_open',
         'effects_snow_open', 'effects_snow_accumulate', 'effects_snow_clear',
         'effects_snow_mobile', 'effects_respect_reduced_motion',

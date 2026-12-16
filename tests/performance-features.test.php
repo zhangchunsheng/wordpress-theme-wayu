@@ -37,7 +37,7 @@ performance_assert(strpos($init, "['wayu-effects', 'wayu-live2d', 'wayu-live2d-e
 performance_assert(strpos($init, 'defer data-no-instant src') !== false, 'Deferred scripts should retain PJAX marker.');
 
 $effects = file_get_contents(__DIR__ . '/../assets/js/effects.js');
-performance_assert(strpos($effects, "config.music.autoplay) {\n            playMusic();") !== false, 'Music should resume after PJAX navigation.');
+performance_assert(strpos($effects, 'config.music.autoplay && isMusicAvailable()') !== false, 'Music should resume after PJAX navigation when home-only mode allows it.');
 $live2d = file_get_contents(__DIR__ . '/../assets/js/live2d.js');
 performance_assert(strpos($live2d, 'requestIdleCallback') !== false, 'Live2D should initialize during browser idle time.');
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');

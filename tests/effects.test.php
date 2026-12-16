@@ -3,6 +3,7 @@
 define('WAYU', 'wayu');
 define('WAYU_CUR_VER_STR', 'test');
 $options = [];
+$home = false;
 $palette = 'default';
 $scripts = [];
 $inline_scripts = [];
@@ -30,8 +31,10 @@ function add_action(...$args) {}
 function add_filter(...$args) {}
 function wy_get_static_url() { return 'https://example.test/wp-content/themes/wayu'; }
 function wy_get_option($key, $default = null) { global $options; return $options[$key] ?? $default; }
-function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return in_array($value, [true, 1, '1', 'true', 'on'], true); }
+function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return !in_array($value, [false, 0, '0', 'false', '', null], true); }
 function wy_theme_light_palette() { global $palette; return $palette; }
+function is_home() { global $home; return $home; }
+function is_front_page() { global $home; return $home; }
 function wp_enqueue_script($handle, $src, $deps = [], $version = null, $footer = false) { global $scripts; $scripts[$handle] = compact('src', 'deps', 'version', 'footer'); }
 function wp_add_inline_script($handle, $code, $position = 'after') { global $inline_scripts; $inline_scripts[$handle][$position] = $code; }
 function wp_add_inline_style($handle, $code) { global $inline_styles; $inline_styles[$handle][] = $code; }
@@ -42,6 +45,14 @@ require __DIR__ . '/../inc/setting/options/OptionEffects.php';
 
 $config = wy_effects_config();
 effects_assert($config['music']['enabled'] === false && $config['snow']['enabled'] === false, 'Music and snow must be disabled by default.');
+$options['effects_music_home_only'] = true;
+$options['effects_music_open'] = true;
+effects_assert(wy_effects_music_enabled() === false, 'Home-only music should be disabled on non-home pages.');
+$home = true;
+effects_assert(wy_effects_music_enabled() === true, 'Home-only music should remain enabled on the homepage.');
+$home = false;
+unset($options['effects_music_home_only']);
+$options['effects_music_open'] = false;
 wy_effects_enqueue_assets();
 effects_assert($scripts === [], 'No effect script should load while music and snow are disabled.');
 
@@ -224,6 +235,7 @@ effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effect
 effects_assert($defaults['effects_border_open'] === true, 'Border decoration should be available by default for the Han palette.');
 effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoration should follow the active theme by default.');
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
+effects_assert($defaults['effects_music_home_only'] === false, 'Home-only playback should be disabled by default.');
 effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 8, 'Default music tracks should be visible and enabled in settings.');
 effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 8, 'All built-in tracks should be selected by default.');
 effects_assert(strpos(file_get_contents(__DIR__ . '/../inc/setting/options/OptionEffects.php'), "'id' => 'effects_music_url'") === false, 'Legacy single music URL field should be removed from settings.');
