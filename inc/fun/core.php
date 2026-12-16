@@ -1007,7 +1007,7 @@ function wy_get_main_menu($mobile = false)
         $out .= '<li><a class="search-modal-btn" data-bs-toggle="tooltip" title="' . esc_attr__('搜索', WAYU) . '" href="javascript:void(0)"><i class="fa fa-search"></i></a></li>';
     }
     $out .= '</ul>';
-    return $out;
+    return wy_effects_menu_icons($out);
 }
 
 //获取菜单对象数据

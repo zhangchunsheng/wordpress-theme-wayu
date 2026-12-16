@@ -358,6 +358,61 @@ function wy_effects_enqueue_assets()
 
 add_action('wp_enqueue_scripts', 'wy_effects_enqueue_assets', 35);
 
+function wy_effects_menu_icon_url()
+{
+    $preset = wy_effects_decoration_preset('menu');
+    if ($preset === 'theme') {
+        $palette = wy_theme_light_palette();
+        if ($palette === 'han-xuzhou') {
+            return wy_get_static_url() . '/assets/img/decorations/generated/small/han-stone-40.png';
+        }
+        $map = ['default' => 'fish', 'soft-green' => 'leaf', 'light-pink' => 'blossom'];
+        $preset = $map[$palette] ?? 'fish';
+    }
+    if ($preset === 'custom') {
+        return wy_effects_decoration_url('menu');
+    }
+    $presets = wy_effects_decoration_presets('menu');
+    return $presets[$preset] ?? '';
+}
+
+function wy_effects_menu_icon_html()
+{
+    $url = wy_effects_menu_icon_url();
+    if ($url === '') {
+        return '';
+    }
+    return '<img class="wayu-menu-icon" src="' . esc_url($url) . '" alt="" aria-hidden="true" width="40" height="40" loading="eager" decoding="async" fetchpriority="high">';
+}
+
+function wy_effects_menu_preload()
+{
+    if (!wy_is_checked('effects_menu_image_open', false)) {
+        return;
+    }
+    $url = wy_effects_menu_icon_url();
+    if ($url !== '') {
+        echo '<link rel="preload" as="image" href="' . esc_url($url) . '" fetchpriority="high">' . "\n";
+    }
+}
+
+add_action('wp_head', 'wy_effects_menu_preload', 1);
+
+function wy_effects_menu_icons($menu_html)
+{
+    if (!wy_is_checked('effects_menu_image_open', false)) {
+        return $menu_html;
+    }
+    return preg_replace_callback(
+        '/(<li\b[^>]*class=([\'"])[^\'"]*\b(?:current-menu-item|current_page_item|menu-current)\b[^\'"]*\2[^>]*>\s*<a\b[^>]*>)/i',
+        function ($matches) {
+            return $matches[1] . wy_effects_menu_icon_html();
+        },
+        $menu_html,
+        1
+    );
+}
+
 function wy_effects_menu_image()
 {
     // 菜单装饰已改为每个菜单项的边框图片，不再输出右上角独立图片。
