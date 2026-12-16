@@ -27,13 +27,13 @@ function wy_effects_number($value, $min, $max, $default, $float = false)
 
 function wy_effects_decoration_presets($type)
 {
-    $base = wy_get_static_url() . '/assets/img/decorations/generated/';
+    $base = wy_get_static_url() . '/assets/img/decorations/generated/small/';
     if ($type === 'menu') {
         return [
-            'han-cloud' => $base . 'han-menu-cloud.png',
-            'leaf' => $base . 'leaf-menu.png',
-            'blossom' => $base . 'blossom-menu.png',
-            'fish' => $base . 'wayu-fish-cursor.png',
+            'han-cloud' => $base . 'han-menu-cloud-40.png',
+            'leaf' => $base . 'leaf-menu-40.png',
+            'blossom' => $base . 'blossom-menu-40.png',
+            'fish' => $base . 'wayu-fish-cursor-40.png',
         ];
     }
     return [
@@ -120,7 +120,7 @@ function wy_effects_menu_border_url()
     $preset = wy_effects_decoration_preset('menu');
     $palette = wy_theme_light_palette();
     if ($preset === 'han-cloud' || ($preset === 'theme' && $palette === 'han-xuzhou')) {
-        return wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png';
+        return wy_get_static_url() . '/assets/img/decorations/generated/small/han-stone-40.png';
     }
     return wy_effects_decoration_url('menu');
 }

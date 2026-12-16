@@ -103,4 +103,6 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 3.右上角的主题选择icon为什么显示很慢？
 图片尽量使用懒加载
 右上角的主题选择icon改回之前的样式
+菜单装饰的图片大小改为40px，减小图片大小，提高加载速度
+将新功能说明更新到wayu.luomor.com
 ```

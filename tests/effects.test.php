@@ -126,13 +126,13 @@ wy_effects_enqueue_assets();
 effects_assert(strpos(implode('', $inline_styles['wayu']), '--wy-menu-decoration-image') !== false && strpos(implode('', $inline_styles['wayu']), '/images/menu.png') !== false, 'Menu border image should be registered as a CSS variable.');
 effects_assert(strpos(implode('', $inline_styles['wayu']), '--wy-menu-border-width:4px') !== false, 'Menu border width should be registered.');
 $options['effects_menu_preset'] = 'han-cloud';
-effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Menu presets should support Han cloud decoration.');
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud-40.png') !== false, 'Menu presets should support Han cloud decoration.');
 $options['effects_cursor_preset'] = 'han-seal';
 effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !== false, 'Cursor presets should support the Han seal icon.');
 $options['effects_menu_preset'] = 'theme';
 $options['effects_cursor_preset'] = 'theme';
 $palette = 'han-xuzhou';
-effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud.png') !== false, 'Han culture palette should automatically use the cloud menu image.');
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'han-menu-cloud-40.png') !== false, 'Han culture palette should automatically use the cloud menu image.');
 effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-han.png') !== false, 'Han culture palette should automatically use the seal cursor.');
 effects_assert(in_array('wayu-han-decor', wy_effects_body_class([]), true), 'Han culture border class should be enabled.');
 effects_assert(in_array('wayu-border-han', wy_effects_body_class([]), true), 'General border preset class should be enabled.');
@@ -181,7 +181,10 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food', 'xuzhou-han-culture', 'xuzhou-city-life', 'xuzhou-feast'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud.png', 'han-stone.png', 'han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
+foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png'] as $decoration) {
+    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
+}
+foreach (['han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/' . $decoration), 'Decoration resource is missing: ' . $decoration);
 }
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
