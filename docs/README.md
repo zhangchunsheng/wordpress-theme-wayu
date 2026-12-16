@@ -111,4 +111,6 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 第一次打开页面时，菜单装饰还是显示很慢，切换时速度可以接受
 点击主题切换等也不要开启背景音乐，同live2d
 优化图片验证码
+1.登录状态选择汉文化主题，退出登录后主题变成了默认主题
+2.图片验证码和前面的输入框高度不一致，优化一下样式
 ```

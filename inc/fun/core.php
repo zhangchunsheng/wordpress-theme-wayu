@@ -710,7 +710,7 @@ function wy_register_captcha_form()
                 <input type="text" name="register_captcha" id="register_captcha" class="input"
                        maxlength="4" autocomplete="off" style="flex:1" />
                 <img style="cursor:pointer;height:30px"
-                     src="<?php echo esc_url(wy_captcha_url('register', 100, 30)) ?>"
+                     src="<?php echo esc_url(wy_captcha_url('register', 100, 42)) ?>"
                      onclick="this.src=this.src.replace(/&t=\d+/,'')+'&t='+Date.now()"
                      alt="<?php esc_attr_e('验证码', WAYU) ?>" />
             </span>

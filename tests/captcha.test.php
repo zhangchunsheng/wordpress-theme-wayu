@@ -66,6 +66,10 @@ $source = file_get_contents(WAYU_ABS_DIR . '/inc/php-captcha.php');
 captcha_assert(strpos($source, 'mt_rand(') === false, 'Captcha generation should use CSPRNG instead of mt_rand.');
 captcha_assert(strpos($source, 'random_int(') !== false, 'Captcha generation should use random_int.');
 captcha_assert(strpos($source, 'self::randomInt(-18, 18)') !== false, 'Captcha rotation should be limited for readability.');
+$commentTemplate = file_get_contents(WAYU_ABS_DIR . '/comments.php');
+captcha_assert(strpos($commentTemplate, "wy_captcha_url('comment', 100, 42)") !== false, 'Comment captcha should match the input height.');
+$style = file_get_contents(WAYU_ABS_DIR . '/assets/style/style.less');
+captcha_assert(strpos($style, 'height: 42px') !== false && strpos($style, 'object-fit: contain') !== false, 'Captcha image should align with the input height without distortion.');
 
 restore_error_handler();
 echo "Captcha tests passed\n";

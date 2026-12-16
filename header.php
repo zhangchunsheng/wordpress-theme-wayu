@@ -13,7 +13,14 @@
             }
             document.documentElement.setAttribute('data-bs-theme', theme);
             var paletteMatch = document.cookie.match(/(?:^|;\s*)wayu_palette=([^;]*)/);
-            var palette = paletteMatch ? decodeURIComponent(paletteMatch[1]) : '<?php echo esc_js(wy_theme_light_palette()); ?>';
+            var storedPalette = '';
+            try {
+                storedPalette = window.localStorage.getItem('wayu_palette') || '';
+            } catch (error) {
+                storedPalette = '';
+            }
+            var palette = paletteMatch ? decodeURIComponent(paletteMatch[1]) : (storedPalette || '<?php echo esc_js(wy_theme_light_palette()); ?>');
+            window.wayuInitialPalette = palette;
             document.documentElement.setAttribute('data-wayu-palette', palette);
         })();
     </script>
@@ -28,6 +35,11 @@
 echo current_theme_supports('custom-background') ? ' custom-background' : '';
 echo !empty($wayu_effect_body_classes) ? ' ' . esc_attr(implode(' ', $wayu_effect_body_classes)) : '';
 ?>">
+<script>
+    if (window.wayuInitialPalette) {
+        document.body.className = document.body.className.replace(/wayu-palette-[\w-]+/g, '').trim() + ' wayu-palette-' + window.wayuInitialPalette;
+    }
+</script>
 <div>
     <?php if (is_single()): ?>
         <div class="progress" id="page-read-progress">

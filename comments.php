@@ -78,7 +78,7 @@
                                         </div>
                                         <div class="col-4 col-sm-5 pr15" id="comment-captcha-box">
                                             <img class="comment-captcha captcha"
-                                                 src="<?php echo wy_captcha_url('comment', 100, 28) ?>"
+                                                 src="<?php echo wy_captcha_url('comment', 100, 42) ?>"
                                                  alt="<?php _e('验证码', WAYU) ?>">
                                         </div>
                                     </div>

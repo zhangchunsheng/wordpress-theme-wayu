@@ -2415,10 +2415,24 @@ a:hover {
   animation-fill-mode: none !important;
 }
 
-.comment-captcha {
+.comment-captcha,
+.captcha {
   cursor: pointer;
-  height: 28px;
-  width: 100px;
+  display: block;
+  box-sizing: border-box;
+  height: 42px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--wy-c-border);
+  border-radius: 8px;
+  background: var(--wy-c-input-bg);
+}
+
+#comment-captcha-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .post-poster {

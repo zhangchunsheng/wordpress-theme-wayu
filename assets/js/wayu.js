@@ -855,13 +855,28 @@ class Wayu {
         }
     }
 
+    getSavedPalette() {
+        const options = this.data.params.palette_options || {};
+        if (this.data.params.palette_switch) {
+            const cookiePalette = Cookies.get('wayu_palette');
+            if (cookiePalette && options[cookiePalette]) {
+                return cookiePalette;
+            }
+            try {
+                const storedPalette = window.localStorage.getItem('wayu_palette');
+                if (storedPalette && options[storedPalette]) {
+                    return storedPalette;
+                }
+            } catch (error) {
+                // Storage may be unavailable in private browsing.
+            }
+        }
+        return this.data.params.theme_palette || 'default';
+    }
+
     themePaletteInit() {
         this.preloadPaletteImages();
-        const options = this.data.params.palette_options || {};
-        let palette = this.data.params.theme_palette || 'default';
-        if (this.data.params.palette_switch && Cookies.get('wayu_palette')) {
-            palette = Cookies.get('wayu_palette');
-        }
+        const palette = this.getSavedPalette();
         this.applyThemePalette(palette, false);
         if (!this.data.params.palette_switch || this.data.instance.themePaletteEvents) {
             return;
@@ -996,6 +1011,11 @@ class Wayu {
         this.applyEffectDecorations(palette);
         if (persist && this.data.params.palette_switch) {
             Cookies.set('wayu_palette', palette, {expires: 365});
+            try {
+                window.localStorage.setItem('wayu_palette', palette);
+            } catch (error) {
+                // Cookie fallback remains available when storage is blocked.
+            }
         }
         $('.wayu-theme-option').attr('aria-pressed', 'false');
         $('.wayu-theme-option[data-palette="' + palette + '"]').attr('aria-pressed', 'true');

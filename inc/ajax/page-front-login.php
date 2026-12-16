@@ -216,7 +216,7 @@ function wy_front_login_page_callback()
                                        id="_front_login_vd">
                             </div>
                             <div class="col-4 col-sm-5 pr15">
-                                <img class="captcha lazy" data-src="<?php echo wy_captcha_url('login', 100, 28) ?>"
+                                <img class="captcha lazy" data-src="<?php echo wy_captcha_url('login', 100, 42) ?>"
                                      alt="<?php esc_attr_e('验证码', WAYU); ?>">
                             </div>
                         </div>
@@ -277,7 +277,7 @@ function wy_front_login_page_callback()
                             </div>
                             <div class="col-4 col-sm-5 pr15">
                                 <img class="captcha lazy"
-                                     data-src="<?php echo wy_captcha_url('register', 100, 28) ?>"
+                                     data-src="<?php echo wy_captcha_url('register', 100, 42) ?>"
                                      alt="<?php esc_attr_e('验证码', WAYU); ?>">
                             </div>
                         </div>
@@ -316,7 +316,7 @@ function wy_front_login_page_callback()
                             </div>
                             <div class="col-4 col-sm-5 pr15">
                                 <img class="captcha lazy"
-                                     data-src="<?php echo wy_captcha_url('forget-password', 100, 28) ?>"
+                                     data-src="<?php echo wy_captcha_url('forget-password', 100, 42) ?>"
                                      alt="<?php esc_attr_e('验证码', WAYU); ?>">
                             </div>
                         </div>
