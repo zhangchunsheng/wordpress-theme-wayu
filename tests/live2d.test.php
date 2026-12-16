@@ -3,6 +3,7 @@
 define('WAYU', 'wayu');
 define('WAYU_CUR_VER_STR', 'test');
 $options = [];
+$home = false;
 $enqueued = [];
 $inline = [];
 
@@ -24,6 +25,8 @@ function wp_json_encode($data, $flags = 0) { return json_encode($data, $flags); 
 function wy_get_static_url() { return 'https://example.test/wp-content/themes/wayu'; }
 function wy_get_option($key, $default = null) { global $options; return $options[$key] ?? $default; }
 function wy_is_checked($key, $default = false) { global $options; $value = $options[$key] ?? $default; return in_array($value, [true, 1, '1', 'true', 'on'], true); }
+function is_home() { global $home; return $home; }
+function is_front_page() { global $home; return $home; }
 function wp_enqueue_script($handle, $src, $deps = [], $version = null, $footer = false) { global $enqueued; $enqueued[$handle] = compact('src', 'deps', 'version', 'footer'); }
 function wp_add_inline_script($handle, $code, $position = 'after') { global $inline; $inline[$handle][$position] = $code; }
 
@@ -32,6 +35,14 @@ require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
 require __DIR__ . '/../inc/setting/options/OptionLive2d.php';
 
 live2d_assert(wy_live2d_config() === [], 'Live2D must be disabled by default.');
+$options['live2d_open'] = true;
+$options['live2d_home_only'] = true;
+live2d_assert(wy_live2d_config() === [], 'Home-only Live2D should be disabled on non-home pages.');
+$home = true;
+live2d_assert(wy_live2d_config() !== [], 'Home-only Live2D should be enabled on the homepage.');
+$home = false;
+unset($options['live2d_home_only']);
+$options['live2d_open'] = false;
 wy_live2d_enqueue_assets();
 live2d_assert($enqueued === [], 'No scripts should be enqueued while Live2D is disabled.');
 
@@ -145,6 +156,7 @@ foreach ($fields['fields'] as $field) {
     $defaults[$field['id']] = $field['sdt'] ?? null;
 }
 live2d_assert($defaults['live2d_open'] === false, 'Live2D settings must be opt-in.');
+live2d_assert($defaults['live2d_home_only'] === false, 'Home-only Live2D should be disabled by default.');
 live2d_assert($defaults['live2d_mobile_show'] === false, 'Mobile Live2D must be opt-in.');
 live2d_assert($defaults['live2d_dialog'] === true, 'Chinese dialog should default to enabled.');
 live2d_assert($defaults['live2d_model'] === 'shizuku', 'Model selector should default to Shizuku.');
@@ -160,6 +172,8 @@ live2d_assert(strpos($live2d_source, "on('create-dialog'") !== false, 'Chinese l
 live2d_assert(strpos($live2d_source, "on('tap', showTapMessage)") !== false, 'Chinese tap messages should use the runtime tap event.');
 live2d_assert(strpos($live2d_source, 'dialog.innerText = message') !== false, 'Dialog content must be written as plain text.');
 live2d_assert(strpos($live2d_source, 'hitokoto: false') !== false, 'Third-party hitokoto requests must remain disabled.');
+live2d_assert(strpos($live2d_source, 'function live2dAvailable') !== false, 'Live2D should support home-only visibility.');
+live2d_assert(strpos($live2d_source, 'config.homeOnly') !== false, 'Home-only configuration should be exposed to the loader.');
 live2d_assert(strpos($live2d_source, 'new Audio(config.voiceMap[message])') !== false, 'Chinese voice should play the audio mapped to the visible text.');
 live2d_assert(strpos($live2d_source, "addEventListener('pointerdown'") !== false, 'Voice playback should retry after the first user interaction.');
 live2d_assert(strpos($live2d_source, 'audioPlayer.pause()') !== false, 'Previous voice playback should stop before navigation or replay.');

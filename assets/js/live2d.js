@@ -52,6 +52,10 @@
         return config.respectReducedMotion && motionQuery && motionQuery.matches;
     }
 
+    function live2dAvailable() {
+        return !config.homeOnly || (window.wayu_metas && window.wayu_metas.music_is_home);
+    }
+
     function widgetElement() {
         return document.getElementById('wayu-live2d-widget');
     }
@@ -62,7 +66,7 @@
             return;
         }
         var hiddenOnMobile = !config.mobileShow && window.innerWidth < 768;
-        widget.style.display = hiddenOnMobile || reducedMotionEnabled() ? 'none' : '';
+        widget.style.display = hiddenOnMobile || reducedMotionEnabled() || !live2dAvailable() ? 'none' : '';
     }
 
     function applyWidgetAttributes() {
@@ -173,7 +177,7 @@
     }
 
     function initLive2d() {
-        if (initialized || reducedMotionEnabled() || !config.modelJsonPath) {
+        if (initialized || reducedMotionEnabled() || !config.modelJsonPath || !live2dAvailable()) {
             return;
         }
         if (!config.mobileShow && window.innerWidth < 768) {
@@ -254,6 +258,10 @@
             audioPlayer.pause();
         }
         pendingVoice = '';
+        if (!live2dAvailable()) {
+            updateVisibility();
+            return;
+        }
         if (!widgetElement()) {
             initialized = false;
         }

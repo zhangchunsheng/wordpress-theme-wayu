@@ -121,9 +121,15 @@ function wy_live2d_custom_voice_map($value)
     return $map;
 }
 
+function wy_live2d_enabled()
+{
+    return wy_is_checked('live2d_open', false)
+        && (!wy_is_checked('live2d_home_only', false) || is_home() || is_front_page());
+}
+
 function wy_live2d_config()
 {
-    if (!wy_is_checked('live2d_open', false)) {
+    if (!wy_live2d_enabled()) {
         return [];
     }
     $selected_model = wy_live2d_selected_model();
@@ -141,6 +147,7 @@ function wy_live2d_config()
     return [
         'model' => $selected_model,
         'modelJsonPath' => $model_url,
+        'homeOnly' => wy_is_checked('live2d_home_only', false),
         'position' => wy_get_option('live2d_position', 'right') === 'left' ? 'left' : 'right',
         'width' => wy_live2d_number(wy_get_option('live2d_width', 200), 80, 500, 200),
         'height' => wy_live2d_number(wy_get_option('live2d_height', 400), 120, 800, 400),
@@ -169,7 +176,7 @@ function wy_live2d_sanitize_options($options, $old = null)
     if (!is_array($options)) {
         return $options;
     }
-    foreach (['live2d_open', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_mute_model_audio', 'live2d_respect_reduced_motion'] as $key) {
+    foreach (['live2d_open', 'live2d_home_only', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_mute_model_audio', 'live2d_respect_reduced_motion'] as $key) {
         if (array_key_exists($key, $options)) {
             $options[$key] = in_array($options[$key], [true, 1, '1', 'true', 'on'], true);
         }

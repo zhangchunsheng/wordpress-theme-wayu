@@ -19,6 +19,14 @@ class OptionLive2d extends BaseOptionItem
                     'tips' => __('默认使用随主题打包的 Shizuku 模型，无需第三方 CDN；启用后才加载前台资源', WAYU),
                 ],
                 [
+                    'id' => 'live2d_home_only',
+                    'label' => __('仅首页显示 Live2D', WAYU),
+                    'type' => 'switch',
+                    'sdt' => false,
+                    'showRefId' => 'live2d_open',
+                    'tips' => __('开启后，非首页不加载模型、引擎和中文语音，返回首页时恢复；关闭则全站显示', WAYU),
+                ],
+                [
                     'id' => 'live2d_model',
                     'label' => __('选择模型', WAYU),
                     'type' => 'select',
