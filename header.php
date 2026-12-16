@@ -60,7 +60,7 @@ echo !empty($wayu_effect_body_classes) ? ' ' . esc_attr(implode(' ', $wayu_effec
                 <div class="mobile-menus d-block d-lg-none p-1 wayu-text">
                     <i class="fa fa-bars t-md me-2 mobile-menu-s"></i>
                     <?php if (wy_is_checked('theme_palette_s', true)): ?>
-                        <?php echo wy_theme_palette_icon('themePalette t-md me-2'); ?>
+                        <i class="fa fa-palette themePalette t-md me-2" role="button" tabindex="0" title="<?php esc_attr_e('选择主题配色', WAYU) ?>"></i>
                     <?php endif; ?>
                     <?php if (wy_is_checked('theme_mode_s')): ?>
                         <i class="fa fa-<?php echo((wy_theme_mode() === 'auto' ? 'circle-half-stroke' : (wy_theme_light() ? 'sun' : 'moon'))); ?> colorMode t-md me-2"></i>

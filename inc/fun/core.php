@@ -494,6 +494,49 @@ function wy_get_img_thumbnail_src($src, $width, $height, $args = array())
     return WAYU_ABS_URI . "/timthumb.php?w={$width}&h={$height}&a=c&zc=1&q=90&src=" . $src;
 }
 
+function wy_lazyload_images($html)
+{
+    $parts = preg_split('/(<script\b[^>]*>.*?<\/script>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+    foreach ($parts as $index => $part) {
+        if ($index % 2 === 1) {
+            continue;
+        }
+        $parts[$index] = preg_replace_callback('/<img\b([^>]*)>/i', function ($matches) {
+            $attributes = $matches[1];
+            if (preg_match('/\bdata-no-lazy\b/i', $attributes)
+                || preg_match('/\bid=["\'](?:logo|logo-light|logo-dark)["\']/i', $attributes)
+                || preg_match('/\bsrc=["\']data:image\//i', $attributes)) {
+                return $matches[0];
+            }
+            $extra = '';
+            if (!preg_match('/\bloading\s*=/i', $attributes)) {
+                $extra .= ' loading="lazy"';
+            }
+            if (!preg_match('/\bdecoding\s*=/i', $attributes)) {
+                $extra .= ' decoding="async"';
+            }
+            return '<img' . $attributes . $extra . '>';
+        }, $part);
+    }
+    return implode('', $parts);
+}
+
+function wy_lazyload_images_start()
+{
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || !wy_is_checked('basic_img_lazy_z')) {
+        return;
+    }
+    ob_start();
+    register_shutdown_function(function () {
+        $html = ob_get_clean();
+        if ($html !== false) {
+            echo wy_lazyload_images($html);
+        }
+    });
+}
+
+add_action('template_redirect', 'wy_lazyload_images_start', 0);
+
 //获取文章样式是否是卡片式
 function wy_post_style_list()
 {
@@ -953,7 +996,7 @@ function wy_get_main_menu($mobile = false)
     }
     if (!$mobile) {
         if (wy_is_checked('theme_palette_s', true)) {
-            $out .= '<li><a class="themePalette" data-bs-toggle="tooltip" title="' . esc_attr__('选择主题配色', WAYU) . '" href="javascript:void(0)">' . wy_theme_palette_icon() . '</a></li>';
+            $out .= '<li><a class="themePalette" data-bs-toggle="tooltip" title="' . esc_attr__('选择主题配色', WAYU) . '" href="javascript:void(0)"><i class="fa fa-palette"></i></a></li>';
         }
         if (wy_is_checked('theme_mode_s')) {
             $out .= '<li><a class="colorMode" data-bs-toggle="tooltip" title="' . esc_attr__('模式切换', WAYU) . '" href="javascript:void(0)"><i class="fa fa-' . ((wy_theme_mode() === 'auto' ? 'circle-half-stroke' : (wy_theme_light() ? 'sun' : 'moon'))) . '"></i></a></li>';

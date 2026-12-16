@@ -101,4 +101,6 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 }
 2.详情页关闭了背景音乐，live2d还是很慢
 3.右上角的主题选择icon为什么显示很慢？
+图片尽量使用懒加载
+右上角的主题选择icon改回之前的样式
 ```

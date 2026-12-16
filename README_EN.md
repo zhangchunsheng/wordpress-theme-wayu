@@ -31,7 +31,7 @@ Back up your site and database first. GitHub's automatically generated `Source c
 - Page templates, shortcodes, widgets, ad slots, links, and announcements.
 - Captcha, custom SMTP, frontend login/registration/password recovery.
 - ChatGPT, AI painting, DPlayer, Twemoji, and a Gutenberg alert block.
-- Vue 3 + Naive UI settings, caching, custom colors, and online theme updates. Non-critical effects use deferred loading, Live2D initializes after the first interaction by default, and the palette picker uses inline SVG icons to avoid icon-font delays.
+- Vue 3 + Naive UI settings, caching, custom colors, and online theme updates. Non-critical effects use deferred loading, Live2D initializes after the first interaction by default, and the palette picker uses the original Font Awesome icon.
 
 ## Page effects
 

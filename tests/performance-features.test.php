@@ -15,12 +15,12 @@ $options = ['basic_img_lazy_s' => true, 'basic_img_lazy_z' => true];
 function wy_is_checked($key, $default = false) { global $options; return $options[$key] ?? $default; }
 function wy_get_option($key, $default = '') { return ''; }
 function wy_get_static_url() { return 'https://example.test/assets'; }
-function wy_get_img_thumbnail_src($src, $width, $height) { return $src; }
 function add_filter(...$args) {}
+function add_action(...$args) {}
 
 $source = file_get_contents(__DIR__ . '/../inc/fun/core.php');
 $start = strpos($source, 'function wy_get_lazy_pl_img');
-$end = strpos($source, 'function wy_get_img_thumbnail_src', $start);
+$end = strpos($source, '//获取文章样式是否是卡片式', $start);
 eval(substr($source, $start, $end - $start));
 
 $info = wy_get_lazy_img_info('https://example.test/image.jpg', 'thumb');
@@ -31,6 +31,13 @@ $html = wy_content_img_lazy('<p><img src="https://example.test/a.jpg" alt="A"><i
 performance_assert(strpos($html, 'loading="lazy"') !== false, 'Content images should be lazy-loaded.');
 performance_assert(strpos($html, 'decoding="async"') !== false, 'Content images should use async decoding.');
 performance_assert(substr_count($html, 'loading="eager"') === 1, 'Existing loading attributes should be preserved.');
+
+$all_images = wy_lazyload_images('<img src="a.jpg"><img src="b.jpg" loading="eager"><img id="logo-light" src="logo.png"><img src="data:image/png;base64,abc"><script>var image = "<img src=\\"hidden.jpg\\">";</script>');
+performance_assert(strpos($all_images, 'loading="lazy"') !== false, 'Template images should be lazy-loaded globally.');
+performance_assert(strpos($all_images, 'decoding="async"') !== false, 'Template images should use async decoding globally.');
+performance_assert(strpos($all_images, 'loading="eager"') !== false, 'Eager images should remain eager.');
+performance_assert(strpos($all_images, 'id="logo-light" src="logo.png"') !== false, 'Logo should not be lazy-loaded.');
+performance_assert(strpos($all_images, '"hidden.jpg\""') === false, 'Script image strings must not be modified.');
 
 $init = file_get_contents(__DIR__ . '/../inc/init.php');
 performance_assert(strpos($init, "['wayu-effects', 'wayu-live2d', 'wayu-live2d-engine']") !== false, 'Heavy effect scripts should be deferred.');
