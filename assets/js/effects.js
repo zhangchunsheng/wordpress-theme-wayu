@@ -547,6 +547,9 @@
 
     document.addEventListener('wayu:page-change', function () {
         updateMusicButton();
+        if (config.music && config.music.enabled && config.music.autoplay) {
+            playMusic();
+        }
         stopSnow(true);
         startSnow();
     });

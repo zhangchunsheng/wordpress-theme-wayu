@@ -909,3 +909,10 @@ textarea,
     transition-duration: .01ms !important;
   }
 }
+
+// 侧边栏仅保留基础边框，不套用菜单、图片或主题装饰边框。
+#sidebar .widget,
+#sidebar .p-block {
+  border: 1px solid var(--wy-c-border);
+  border-image: none;
+}

@@ -443,6 +443,7 @@ function wy_get_lazy_img_info($origin, $class = '', $width = null, $height = nul
     } else {
         $out = "src='" . wy_get_lazy_pl_img() . "' ";
         $out .= "class='lazy " . $class . "' ";
+        $out .= "loading='lazy' decoding='async' ";
         if ($thumbnail) {
             $out .= "data-src='" . wy_get_img_thumbnail_src($origin, $width, $height) . "'";
         } else {
@@ -454,7 +455,17 @@ function wy_get_lazy_img_info($origin, $class = '', $width = null, $height = nul
 
 function wy_content_img_lazy($content)
 {
-    return preg_replace('/<img(.+)src=[\'"]([^\'"]+)[\'"](.*)>/i', "<img\$1data-src=\"\$2\" data-lazy=\"true\" src=\"" . wy_get_lazy_pl_img() . "\"\$3/>", $content);
+    return preg_replace_callback('/<img([^>]+)src=[\'"]([^\'"]+)[\'"]([^>]*)>/i', function ($matches) {
+        $attributes = $matches[1] . $matches[3];
+        $extra = '';
+        if (stripos($attributes, 'loading=') === false) {
+            $extra .= ' loading="lazy"';
+        }
+        if (stripos($attributes, 'decoding=') === false) {
+            $extra .= ' decoding="async"';
+        }
+        return "<img{$matches[1]}data-src=\"{$matches[2]}\" data-lazy=\"true\" src=\"" . wy_get_lazy_pl_img() . "\"{$matches[3]}$extra/>";
+    }, $content);
 }
 
 if (wy_is_checked('basic_img_lazy_z')) {

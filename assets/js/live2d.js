@@ -230,10 +230,18 @@
         initLive2d();
     }
 
+    function scheduleLive2dInit() {
+        if (window.requestIdleCallback) {
+            window.requestIdleCallback(boot, {timeout: 1200});
+        } else {
+            window.setTimeout(boot, 500);
+        }
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot, {once: true});
+        document.addEventListener('DOMContentLoaded', scheduleLive2dInit, {once: true});
     } else {
-        boot();
+        scheduleLive2dInit();
     }
 
     window.addEventListener('resize', function () {

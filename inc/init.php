@@ -340,6 +340,10 @@ add_filter('script_loader_tag', 'wy_assets_scr_handle', 10, 3);
 add_filter('style_loader_tag', 'wy_assets_href_handle', 10, 3);
 function wy_assets_scr_handle($tag, $handle, $source)
 {
+    if (in_array($handle, ['wayu-effects', 'wayu-live2d', 'wayu-live2d-engine'], true)) {
+        $tag = str_replace(' src', ' defer data-no-instant src', $tag);
+        return $tag;
+    }
     if (strpos($handle, 'wayu') === 0 && strpos($source,'instant=true')===false)
     {
         $tag = str_replace(' src', ' data-no-instant src', $tag);
