@@ -12,6 +12,10 @@ class OptionEffects extends BaseOptionItem
             ['title' => '汉风雅韵', 'url' => $base . '/assets/music/xuzhou-han-ambient.mp3', 'enable' => true],
             ['title' => '清新清晨', 'url' => $base . '/assets/music/fresh-morning.mp3', 'enable' => true],
             ['title' => '温暖原声', 'url' => $base . '/assets/music/warm-acoustic.mp3', 'enable' => true],
+            ['title' => '烙馍卷起徐州香', 'url' => $base . '/assets/music/xuzhou-food.mp3', 'enable' => true],
+            ['title' => '汉风穿过户部山', 'url' => $base . '/assets/music/xuzhou-han-culture.mp3', 'enable' => true],
+            ['title' => '云龙湖畔的日子', 'url' => $base . '/assets/music/xuzhou-city-life.mp3', 'enable' => true],
+            ['title' => '大席飘香', 'url' => $base . '/assets/music/xuzhou-feast.mp3', 'enable' => true],
         ];
         $saved_tracks = wy_get_option('effects_music_tracks');
         if (!is_array($saved_tracks) || count($saved_tracks) === 0) {

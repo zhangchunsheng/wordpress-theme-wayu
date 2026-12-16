@@ -41,6 +41,13 @@ assets/music/fresh-morning.mp3, assets/music/warm-acoustic.mp3
 These instrumental tracks were generated with ace-step-1.5-turbo from original
 Wayu prompts. They are used for the optional random playlist.
 
+Additional Xuzhou songs: assets/music/xuzhou-food.mp3,
+assets/music/xuzhou-han-culture.mp3, assets/music/xuzhou-city-life.mp3,
+assets/music/xuzhou-feast.mp3
+These songs use original Wayu lyrics about Xuzhou food, Han culture, landmarks,
+folk arts, and local feasts. Composition and vocal audio were generated with
+yue2-3b, then converted to MP3 for the playlist.
+
 Generated decoration images: assets/img/decorations/generated/**
 The menu, cursor, and Han border PNG assets were generated with
 qwen-image-2.1-turbo from original Wayu prompts. Background transparency was

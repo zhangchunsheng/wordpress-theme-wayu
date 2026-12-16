@@ -129,16 +129,20 @@ function wy_effects_config()
 {
     $custom_music_url = wy_effects_safe_asset_url(wy_get_option('effects_music_url'));
     $base = wy_get_static_url();
+    $custom_tracks = wy_get_option('effects_music_tracks', []);
     $playlist = [
         ['title' => '徐州味道', 'url' => $base . '/assets/music/' . rawurlencode('徐州味道.mp3')],
         ['title' => '汉风雅韵', 'url' => $base . '/assets/music/xuzhou-han-ambient.mp3'],
         ['title' => '清新清晨', 'url' => $base . '/assets/music/fresh-morning.mp3'],
         ['title' => '温暖原声', 'url' => $base . '/assets/music/warm-acoustic.mp3'],
+        ['title' => '烙馍卷起徐州香', 'url' => $base . '/assets/music/xuzhou-food.mp3'],
+        ['title' => '汉风穿过户部山', 'url' => $base . '/assets/music/xuzhou-han-culture.mp3'],
+        ['title' => '云龙湖畔的日子', 'url' => $base . '/assets/music/xuzhou-city-life.mp3'],
+        ['title' => '大席飘香', 'url' => $base . '/assets/music/xuzhou-feast.mp3'],
     ];
     if ($custom_music_url !== '') {
         $playlist[] = ['title' => __('自定义音乐', WAYU), 'url' => $custom_music_url];
     }
-    $custom_tracks = wy_get_option('effects_music_tracks', []);
     if (is_array($custom_tracks)) {
         foreach ($custom_tracks as $track) {
             if (!is_array($track)) {
@@ -146,7 +150,13 @@ function wy_effects_config()
             }
             $enabled = !isset($track['enable']) || in_array($track['enable'], [true, 1, '1', 'true', 'on'], true);
             $url = wy_effects_safe_asset_url($track['url'] ?? '');
-            if (!$enabled || $url === '') {
+            if ($url === '') {
+                continue;
+            }
+            if (!$enabled) {
+                $playlist = array_values(array_filter($playlist, function ($item) use ($url) {
+                    return $item['url'] !== $url;
+                }));
                 continue;
             }
             $title = isset($track['title']) && is_scalar($track['title']) ? sanitize_text_field($track['title']) : '';
@@ -163,7 +173,7 @@ function wy_effects_config()
         }
     }
     $playlist = array_values($unique);
-    $music_url = $playlist[0]['url'];
+    $music_url = $playlist[0]['url'] ?? '';
     return [
         'music' => [
             'enabled' => wy_is_checked('effects_music_open', false),

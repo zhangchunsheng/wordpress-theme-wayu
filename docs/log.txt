@@ -308,3 +308,7 @@ Error: Process completed with exit code 1.
 
 2026/12/15 15:07:34 [error] 369990#369990: *949151 FastCGI sent in stderr: "PHP message: PHP Warning:  scandir(/mnt/luomor/git/luomor-web/wordpress/wp-content/themes/wayu/inc/fonts/): Failed to open directory: 没有那个文件
 或目录 in /mnt/luomor/git/luomor-web/wordpress/wp-content/themes/wayu/inc/php-captcha.php on line 83; PHP message: PHP Warning:  scandir(): (errno 13): 权限不够 in /mnt/luomor/git/luomor-web/wordpress/wp-content/themes/wayu/inc/php-captcha.php on line 83" while reading response header from upstream, client: 47.236.199.247, server: luomor.com, request: "GET /wp-admin/admin-ajax.php?action=wy_captcha&type=comment&w=100&h=28 HTTP/2.0", upstream: "fastcgi://127.0.0.1:9000", host: "www.luomor.com", referrer: "https://www.luomor.com/blog/2026/09/02/%E7%9C%8B%E6%87%82ai%E7%9A%84%E5%8F%8A%E6%A0%BC%E7%BA%BF%EF%BC%9A%E4%B8%80%E6%96%87%E8%AF%BB%E6%87%82%E7%BB%8F%E5%85%B8%E7%9A%84%E5%9B%BE%E7%81%B5%E6%B5%8B%E8%AF%95/"
+
+∷ API Error: 400 Your model id does not exist, recognized as other:k3.1. Please set model id as `k3`,
+  `k3.1-pro` or `k3.1-pro-highspeed`.
+  

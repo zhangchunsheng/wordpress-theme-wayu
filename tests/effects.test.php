@@ -50,8 +50,9 @@ $options['effects_snow_open'] = true;
 $config = wy_effects_config();
 effects_assert(strpos($config['music']['url'], rawurlencode('徐州味道.mp3')) !== false, 'Bundled music filename should be URL encoded.');
 effects_assert($config['music']['volume'] === 0.5 && $config['music']['loop'] === true, 'Music defaults are incorrect.');
-effects_assert($config['music']['random'] === true && count($config['music']['playlist']) === 4, 'Music should include four tracks in random mode.');
+effects_assert($config['music']['random'] === true && count($config['music']['playlist']) === 8, 'Music should include eight tracks in random mode.');
 effects_assert($config['music']['playlist'][1]['url'] === 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'Playlist should include the Han ambience track.');
+effects_assert($config['music']['playlist'][4]['title'] === '烙馍卷起徐州香' && $config['music']['playlist'][7]['title'] === '大席飘香', 'New Xuzhou songs should be enabled in the default playlist.');
 $options['effects_music_tracks'] = [
     ['title' => 'Track A', 'url' => '/music/a.mp3', 'enable' => true],
     ['title' => 'Bad URL', 'url' => 'javascript:alert(1)', 'enable' => true],
@@ -59,12 +60,31 @@ $options['effects_music_tracks'] = [
     ['title' => 'Track D', 'url' => 'https://example.test/d.mp3', 'enable' => true],
 ];
 $config = wy_effects_config();
-effects_assert(count($config['music']['playlist']) === 6, 'Custom music tracks should be appended to the built-in playlist.');
-effects_assert($config['music']['playlist'][4]['title'] === 'Track A' && $config['music']['playlist'][5]['title'] === 'Track D', 'Only enabled valid custom tracks should be included.');
+effects_assert(count($config['music']['playlist']) === 10, 'Custom music tracks should be appended to the built-in playlist.');
+effects_assert($config['music']['playlist'][8]['title'] === 'Track A' && $config['music']['playlist'][9]['title'] === 'Track D', 'Only enabled valid custom tracks should be included.');
 $options['effects_music_tracks'] = [];
 $options['effects_music_tracks'][] = ['title' => 'Duplicate', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'enable' => true];
 $config = wy_effects_config();
-effects_assert(count($config['music']['playlist']) === 4, 'Default tracks should not be duplicated in the playlist.');
+effects_assert(count($config['music']['playlist']) === 8, 'Default tracks should not be duplicated in the playlist.');
+$options['effects_music_tracks'] = [];
+$options['effects_music_tracks'] = [
+    ['title' => '徐州味道', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/' . rawurlencode('徐州味道.mp3'), 'enable' => false],
+    ['title' => 'Track D', 'url' => 'https://example.test/d.mp3', 'enable' => true],
+];
+$config = wy_effects_config();
+effects_assert(count($config['music']['playlist']) === 8 && $config['music']['playlist'][7]['title'] === 'Track D', 'Disabled built-in tracks must not override the dynamic playlist.');
+$options['effects_music_tracks'] = [
+    ['title' => '徐州味道', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/' . rawurlencode('徐州味道.mp3'), 'enable' => false],
+    ['title' => '汉风雅韵', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-ambient.mp3', 'enable' => false],
+    ['title' => '清新清晨', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/fresh-morning.mp3', 'enable' => false],
+    ['title' => '温暖原声', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/warm-acoustic.mp3', 'enable' => false],
+    ['title' => '烙馍卷起徐州香', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-food.mp3', 'enable' => false],
+    ['title' => '汉风穿过户部山', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-han-culture.mp3', 'enable' => false],
+    ['title' => '云龙湖畔的日子', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-city-life.mp3', 'enable' => false],
+    ['title' => '大席飘香', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/xuzhou-feast.mp3', 'enable' => false],
+];
+$config = wy_effects_config();
+effects_assert($config['music']['playlist'] === [] && $config['music']['url'] === '', 'Disabling every track should produce an empty playlist.');
 $options['effects_music_tracks'] = [];
 effects_assert($config['snow']['density'] === 80 && $config['snow']['maxDepth'] === 64, 'Snow defaults are incorrect.');
 effects_assert($config['snow']['size'] === 6, 'Snowflakes should use a larger configurable default size.');
@@ -147,7 +167,7 @@ effects_assert($sanitized['effects_snow_size'] === 12, 'Snowflake size should be
 effects_assert(count($sanitized['effects_music_tracks']) === 2 && $sanitized['effects_music_tracks'][0]['title'] === 'A' && $sanitized['effects_music_tracks'][1]['enable'] === false, 'Music track input should be sanitized and retain enabled states.');
 
 effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesize(__DIR__ . '/../assets/music/徐州味道.mp3') > 1000000, 'Bundled music file is missing or empty.');
-foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic'] as $track) {
+foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food', 'xuzhou-han-culture', 'xuzhou-city-life', 'xuzhou-feast'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
 foreach (['han-menu-cloud.png', 'han-stone.png', 'han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
@@ -204,8 +224,8 @@ effects_assert($defaults['effects_menu_preset'] === 'theme' && $defaults['effect
 effects_assert($defaults['effects_border_open'] === true, 'Border decoration should be available by default for the Han palette.');
 effects_assert($defaults['effects_border_preset'] === 'theme', 'Border decoration should follow the active theme by default.');
 effects_assert($defaults['effects_snow_size'] === 6, 'Snowflake size should default to 6px.');
-effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 4, 'Default music tracks should be visible and enabled in settings.');
-effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 4, 'All built-in tracks should be selected by default.');
+effects_assert(is_array($defaults['effects_music_tracks']) && count($defaults['effects_music_tracks']) === 8, 'Default music tracks should be visible and enabled in settings.');
+effects_assert(count(array_filter($defaults['effects_music_tracks'], function ($track) { return $track['enable']; })) === 8, 'All built-in tracks should be selected by default.');
 effects_assert(strpos(file_get_contents(__DIR__ . '/../inc/setting/options/OptionEffects.php'), "'id' => 'effects_music_url'") === false, 'Legacy single music URL field should be removed from settings.');
 
 $music_field = null;
@@ -215,6 +235,6 @@ foreach ($fields['fields'] as $field) {
         break;
     }
 }
-effects_assert(is_array($music_field) && count($music_field['value']) === 4, 'Existing installations should also display default tracks.');
+effects_assert(is_array($music_field) && count($music_field['value']) === 8, 'Existing installations should also display default tracks.');
 
 echo "Effects tests passed\n";
