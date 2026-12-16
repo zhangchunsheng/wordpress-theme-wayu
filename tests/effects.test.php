@@ -212,6 +212,7 @@ effects_assert(strpos($script, 'wayu_music_settings') !== false, 'Frontend music
 effects_assert(strpos($script, 'wayu-music-loop') !== false, 'Music settings should include an independent loop toggle.');
 effects_assert(strpos($script, 'wayu-music-prev') !== false && strpos($script, 'wayu-music-next') !== false, 'Music settings should include previous and next icon buttons.');
 effects_assert(strpos($script, 'function changeMusicTrack') !== false, 'Previous and next buttons should change tracks.');
+effects_assert(strpos($script, 'isMusicControlInteraction') !== false, 'Theme and control clicks should not autoplay music.');
 effects_assert(strpos($script, 'function clearSnow()') !== false && strpos($script, 'snow.depth = 0') !== false, 'Snow clear should reset accumulated depth.');
 effects_assert(strpos($script, 'snow.flakes = snow.flakes.map') !== false, 'Snow clear should respawn flakes above the viewport instead of instantly rebuilding snow.');
 effects_assert(strpos($script, 'requestAnimationFrame') !== false && strpos($script, 'prefers-reduced-motion') !== false, 'Snow should animate and respect reduced motion.');

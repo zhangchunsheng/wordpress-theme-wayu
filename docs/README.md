@@ -109,4 +109,5 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 为什么主题切换需要加载Live2D 资源？
 #live2d改为右下角提供召唤蛙鱼按钮，点击后加载live2d资源
 第一次打开页面时，菜单装饰还是显示很慢，切换时速度可以接受
+点击主题切换等也不要开启背景音乐，同live2d
 ```

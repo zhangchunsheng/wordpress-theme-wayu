@@ -4,6 +4,7 @@
     var config = window.WAYU_EFFECTS_CONFIG || {};
     var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var music = null;
+    var autoplayStarted = false;
     var currentTrackIndex = -1;
     var snow = {
         canvas: null,
@@ -78,6 +79,11 @@
             music.pause();
         }
         return available;
+    }
+
+    function isMusicControlInteraction(target) {
+        return target && typeof target.closest === 'function'
+            && target.closest('a, button, input, select, textarea, [role="button"], .themePalette, .wayu-theme-palette, .wayu-music-control-group, .wayu-music-settings');
     }
 
     function musicButton() {
@@ -197,6 +203,7 @@
             return;
         }
         var playback = music.play();
+        autoplayStarted = true;
         if (playback && typeof playback.catch === 'function') {
             playback.catch(function () {
                 updateMusicSettingsUI();
@@ -318,10 +325,10 @@
         });
         if (config.music.autoplay) {
             document.addEventListener('pointerdown', function (event) {
-                if (!event.target.closest('#wayu-music-toggle')) {
+                if (!autoplayStarted && !isMusicControlInteraction(event.target)) {
                     playMusic();
                 }
-            }, {once: true});
+            });
         }
         updateMusicButton();
     }
