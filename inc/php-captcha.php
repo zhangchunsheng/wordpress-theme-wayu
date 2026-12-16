@@ -61,17 +61,15 @@ class CaptchaBuilder
 
     public function __construct()
     {
-        setlocale(LC_ALL, 'zh_CN.UTF-8');
-
         $this->initialize([]);
     }
 
     public function initialize(array $config){
 
-        isset($config['width']) && $this->width = $config['width'] ;
-        $this->height = isset($config['height']) ? $config['height'] : 40;
-        $this->number = isset($config['number']) ? $config['number'] : 4;
-        $this->fontSize = intval($this->width / floatval($this->number*1.5));
+        $this->width = isset($config['width']) ? (int)$config['width'] : $this->width;
+        $this->height = isset($config['height']) ? (int)$config['height'] : 40;
+        $this->number = isset($config['number']) ? (int)$config['number'] : 4;
+        $this->fontSize = max(8, intval($this->width / floatval($this->number * 1.5)));
         isset($config['line']) && $this->isDrawLine = boolval($config['line']);
         isset($config['curve']) && $this->isDrawCurve = boolval($config['curve']);
         isset($config['noise']) && $this->isDrawNoise = boolval($config['noise']);
@@ -103,12 +101,12 @@ class CaptchaBuilder
                 }
             }
         }
-        $this->noiseLevel = $this->width*10 / $this->height;
+        $this->noiseLevel = max(1, (int)ceil(($this->width * $this->height) / 2200));
     }
 
     public function create()
     {
-        $this->image = imagecreate($this->width, $this->height);
+        $this->image = imagecreatetruecolor($this->width, $this->height);
 
         list($red, $green, $blue) = $this->getLightColor();
 
@@ -119,7 +117,7 @@ class CaptchaBuilder
             throw new \Exception(__('字体不存在', WAYU));
         }
 
-        $this->textFont = $this->fonts[array_rand($this->fonts)];
+        $this->textFont = $this->fonts[self::randomInt(0, count($this->fonts) - 1)];
 
         $this->isDrawNoise && $this->drawNoise();
 
@@ -127,26 +125,31 @@ class CaptchaBuilder
             $square = $this->width * $this->height;
             $minEffects = max(1, (int)ceil($square / 3000));
             $maxEffects = max($minEffects, (int)floor($square / 2000));
-            $effects = mt_rand($minEffects, $maxEffects);
+            $effects = self::randomInt($minEffects, $maxEffects);
             for ($e = 0; $e < $effects; $e++) {
                 $this->drawLine($this->image, $this->width, $this->height);
             }
         }
         $this->isDrawCurve && $this->drawSineLine();
 
-        $codeNX = 0; // 验证码第N个字符的左边距
+        $codeNX = max(2, (int)round($this->fontSize * 0.35));
         $code = [];
 
         for ($i = 0; $i < $this->number; $i++) {
-            $code[$i] = $this->characters[mt_rand(0, strlen($this->characters) - 1)];
-            $codeNX += mt_rand((int)$this->fontSize, (int)ceil($this->fontSize * 1.3));
-
+            $code[$i] = $this->characters[self::randomInt(0, strlen($this->characters) - 1)];
             list($red, $green, $blue) = $this->getDeepColor();
             $color = imagecolorallocate($this->image, $red, $green, $blue);
-            if($color === false){
-                $color = mt_rand(50,200);
-            }
-            imagettftext($this->image, $this->fontSize, mt_rand(-40, 40), (int)$codeNX, (int)round($this->fontSize * 1.2), $color, $this->textFont, $code[$i]);
+            imagettftext(
+                $this->image,
+                $this->fontSize,
+                self::randomInt(-18, 18),
+                $codeNX,
+                (int)round(($this->height + $this->fontSize) / 2),
+                $color,
+                $this->textFont,
+                $code[$i]
+            );
+            $codeNX += (int)ceil($this->fontSize * 1.15);
         }
 
         $this->text = strtolower(implode('',$code));
@@ -164,6 +167,7 @@ class CaptchaBuilder
         header('Cache-Control: post-check=0, pre-check=0', false);
         header('Pragma: no-cache');
         header("content-type: image/png");
+        header('X-Content-Type-Options: nosniff');
         imagepng($this->image,null,$quality);
     }
 
@@ -195,16 +199,16 @@ class CaptchaBuilder
         $px = $py = 0;
 
         // 曲线前部分
-        $A = mt_rand(1, (int)ceil($this->height/2));                  // 振幅
-        $b = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // Y轴方向偏移量
-        $f = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
-        $T = mt_rand($this->height, $this->width*2);  // 周期
+        $A = self::randomInt(1, (int)ceil($this->height/2));                  // 振幅
+        $b = self::randomInt((int)floor(-$this->height/4), (int)ceil($this->height/4));   // Y轴方向偏移量
+        $f = self::randomInt((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
+        $T = self::randomInt($this->height, $this->width*2);  // 周期
         $w = (2* M_PI)/$T;
 
         $px1 = 0;  // 曲线横坐标起始位置
-        $px2 = mt_rand((int)floor($this->width/2), (int)ceil($this->width * 0.8));  // 曲线横坐标结束位置
+        $px2 = self::randomInt((int)floor($this->width/2), (int)ceil($this->width * 0.8));  // 曲线横坐标结束位置
 
-        $color = imagecolorallocate($this->image, mt_rand(1, 150), mt_rand(1, 150), mt_rand(1, 150));
+        $color = imagecolorallocate($this->image, self::randomInt(160, 205), self::randomInt(160, 205), self::randomInt(160, 205));
 
         for ($px=$px1; $px<=$px2; $px = $px + 1) {
             if ($w!=0) {
@@ -218,9 +222,9 @@ class CaptchaBuilder
         }
 
         // 曲线后部分
-        $A = mt_rand(1, (int)ceil($this->height/2));                  // 振幅
-        $f = mt_rand((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
-        $T = mt_rand($this->height, $this->width*2);  // 周期
+        $A = self::randomInt(1, (int)ceil($this->height/2));                  // 振幅
+        $f = self::randomInt((int)floor(-$this->height/4), (int)ceil($this->height/4));   // X轴方向偏移量
+        $T = self::randomInt($this->height, $this->width*2);  // 周期
         $w = (2* M_PI)/$T;
         $b = $py - $A * sin($w*$px + $f) - $this->height/2;
         $px1 = $px2;
@@ -244,20 +248,20 @@ class CaptchaBuilder
     protected function drawLine($image, $width, $height, $tcol = null)
     {
         if ($tcol === null) {
-            $tcol = imagecolorallocate($image, mt_rand(100, 255), mt_rand(100, 255), mt_rand(100, 255));
+            $tcol = imagecolorallocate($image, self::randomInt(100, 255), self::randomInt(100, 255), self::randomInt(100, 255));
         }
-        if (mt_rand(0, 1)) { // Horizontal
-            $Xa   = mt_rand(0, (int)floor($width/2));
-            $Ya   = mt_rand(0, (int)$height);
-            $Xb   = mt_rand((int)ceil($width/2), (int)$width);
-            $Yb   = mt_rand(0, (int)$height);
+        if (self::randomInt(0, 1)) { // Horizontal
+            $Xa   = self::randomInt(0, (int)floor($width/2));
+            $Ya   = self::randomInt(0, (int)$height);
+            $Xb   = self::randomInt((int)ceil($width/2), (int)$width);
+            $Yb   = self::randomInt(0, (int)$height);
         } else { // Vertical
-            $Xa   = mt_rand(0, $width);
-            $Ya   = mt_rand(0, (int)floor($height/2));
-            $Xb   = mt_rand(0, (int)$width);
-            $Yb   = mt_rand((int)ceil($height/2), (int)$height);
+            $Xa   = self::randomInt(0, $width);
+            $Ya   = self::randomInt(0, (int)floor($height/2));
+            $Xb   = self::randomInt(0, (int)$width);
+            $Yb   = self::randomInt((int)ceil($height/2), (int)$height);
         }
-        imagesetthickness($image, mt_rand(1, 3));
+        imagesetthickness($image, self::randomInt(1, 3));
         imageline($image, $Xa, $Ya, $Xb, $Yb, $tcol);
     }
 
@@ -275,7 +279,7 @@ class CaptchaBuilder
             $noiseColor = imagecolorallocate($this->image, $red,$green,$blue);
             for($j = 0; $j < 5; $j++) {
                 // 绘杂点
-                imagestring($this->image, 5, mt_rand(-10, $this->width),  mt_rand(-10, $this->height), $codeSet[mt_rand(0, 29)], $noiseColor);
+                imagestring($this->image, 5, self::randomInt(-10, $this->width),  self::randomInt(-10, $this->height), $codeSet[self::randomInt(0, 29)], $noiseColor);
             }
         }
     }
@@ -286,9 +290,9 @@ class CaptchaBuilder
      */
     private function getLightColor()
     {
-        $colors[0] = 200 + mt_rand(1,55);
-        $colors[1] = 200 + mt_rand(1,55);
-        $colors[2]= 200 + mt_rand(1,55);
+        $colors[0] = 230 + self::randomInt(0, 25);
+        $colors[1] = 230 + self::randomInt(0, 25);
+        $colors[2] = 230 + self::randomInt(0, 25);
 
         return $colors;
     }
@@ -299,13 +303,13 @@ class CaptchaBuilder
      */
     private function getRandColor()
     {
-        $red = mt_rand(1,254);
-        $green = mt_rand(1,254);
+        $red = self::randomInt(20, 105);
+        $green = self::randomInt(20, 105);
 
-        if($red + $green > 400){
-            $blue = 0;
+        if($red + $green > 150){
+            $blue = self::randomInt(20, 90);
         }else{
-            $blue = 400 -$green - $red;
+            $blue = self::randomInt(60, 130) - min(40, $green + $red);
         }
         return [$red,$green,$blue];
     }
@@ -316,13 +320,21 @@ class CaptchaBuilder
      */
     private function getDeepColor()
     {
-        list($red,$green,$blue) = $this->getRandColor();
-        $increase  = 30 + mt_rand(1,254);
+        return $this->getRandColor();
+    }
 
-        $red = abs(min(255,abs($red - $increase)));
-        $green = abs(min(255,abs($green - $increase)));
-        $blue = abs(min(255,abs($blue - $increase)));
-
-        return [$red,$green,$blue];
+    /**
+     * 使用 CSPRNG 生成随机整数，避免验证码字符可预测。
+     */
+    private static function randomInt($min, $max): int
+    {
+        $min = (int)ceil($min);
+        $max = (int)floor($max);
+        if ($max < $min) {
+            $tmp = $min;
+            $min = $max;
+            $max = $tmp;
+        }
+        return random_int($min, $max);
     }
 }
