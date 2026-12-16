@@ -43,5 +43,6 @@ performance_assert(strpos($live2d, 'requestIdleCallback') !== false, 'Live2D sho
 $style = file_get_contents(__DIR__ . '/../assets/style/polish.less');
 performance_assert(strpos($style, '#sidebar .widget') !== false && strpos($style, '#sidebar .p-block') !== false, 'Sidebar should be excluded from decorative borders.');
 performance_assert(strpos($style, 'border-image: none') !== false, 'Sidebar should disable decorative border images.');
+performance_assert(strpos($style, 'content: none') !== false && strpos($style, 'background-image: none') !== false, 'Sidebar should disable sachet pseudo-element decoration.');
 
 echo "Performance and music navigation tests passed\n";

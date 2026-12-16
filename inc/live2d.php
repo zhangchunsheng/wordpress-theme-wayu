@@ -148,6 +148,7 @@ function wy_live2d_config()
         'model' => $selected_model,
         'modelJsonPath' => $model_url,
         'homeOnly' => wy_is_checked('live2d_home_only', false),
+        'lazyLoad' => wy_is_checked('live2d_lazy_load', true),
         'position' => wy_get_option('live2d_position', 'right') === 'left' ? 'left' : 'right',
         'width' => wy_live2d_number(wy_get_option('live2d_width', 200), 80, 500, 200),
         'height' => wy_live2d_number(wy_get_option('live2d_height', 400), 120, 800, 400),
@@ -176,7 +177,7 @@ function wy_live2d_sanitize_options($options, $old = null)
     if (!is_array($options)) {
         return $options;
     }
-    foreach (['live2d_open', 'live2d_home_only', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_mute_model_audio', 'live2d_respect_reduced_motion'] as $key) {
+    foreach (['live2d_open', 'live2d_home_only', 'live2d_lazy_load', 'live2d_mobile_show', 'live2d_dialog', 'live2d_voice_open', 'live2d_mute_model_audio', 'live2d_respect_reduced_motion'] as $key) {
         if (array_key_exists($key, $options)) {
             $options[$key] = in_array($options[$key], [true, 1, '1', 'true', 'on'], true);
         }

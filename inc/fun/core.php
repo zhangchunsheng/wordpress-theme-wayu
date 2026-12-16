@@ -953,7 +953,7 @@ function wy_get_main_menu($mobile = false)
     }
     if (!$mobile) {
         if (wy_is_checked('theme_palette_s', true)) {
-            $out .= '<li><a class="themePalette" data-bs-toggle="tooltip" title="' . esc_attr__('选择主题配色', WAYU) . '" href="javascript:void(0)"><i class="fa fa-palette"></i></a></li>';
+            $out .= '<li><a class="themePalette" data-bs-toggle="tooltip" title="' . esc_attr__('选择主题配色', WAYU) . '" href="javascript:void(0)">' . wy_theme_palette_icon() . '</a></li>';
         }
         if (wy_is_checked('theme_mode_s')) {
             $out .= '<li><a class="colorMode" data-bs-toggle="tooltip" title="' . esc_attr__('模式切换', WAYU) . '" href="javascript:void(0)"><i class="fa fa-' . ((wy_theme_mode() === 'auto' ? 'circle-half-stroke' : (wy_theme_light() ? 'sun' : 'moon'))) . '"></i></a></li>';

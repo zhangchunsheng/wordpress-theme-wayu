@@ -51,6 +51,7 @@ $config = wy_live2d_config();
 live2d_assert($config['modelJsonPath'] === 'https://example.test/wp-content/themes/wayu/assets/libs/live2d/models/shizuku/shizuku.model.json', 'The default model should use local theme assets.');
 live2d_assert($config['position'] === 'right' && $config['width'] === 200 && $config['height'] === 400, 'Default display configuration is incorrect.');
 live2d_assert($config['mobileShow'] === false && $config['respectReducedMotion'] === true, 'Mobile and reduced-motion defaults are incorrect.');
+live2d_assert($config['lazyLoad'] === true, 'Live2D should defer heavy initialization until user interaction by default.');
 live2d_assert($config['dialog'] === true, 'Chinese dialog should be enabled by default when Live2D is enabled.');
 live2d_assert(in_array('你好呀，我是蛙鱼，欢迎来到我的博客！', $config['welcomeMessages'], true), 'Default Chinese welcome messages are missing.');
 live2d_assert(in_array('嘻嘻，再点我就要害羞啦！', $config['tapMessages'], true), 'Default Chinese tap messages are missing.');
@@ -157,6 +158,7 @@ foreach ($fields['fields'] as $field) {
 }
 live2d_assert($defaults['live2d_open'] === false, 'Live2D settings must be opt-in.');
 live2d_assert($defaults['live2d_home_only'] === false, 'Home-only Live2D should be disabled by default.');
+live2d_assert($defaults['live2d_lazy_load'] === true, 'Live2D lazy loading should default to interaction-based initialization.');
 live2d_assert($defaults['live2d_mobile_show'] === false, 'Mobile Live2D must be opt-in.');
 live2d_assert($defaults['live2d_dialog'] === true, 'Chinese dialog should default to enabled.');
 live2d_assert($defaults['live2d_model'] === 'shizuku', 'Model selector should default to Shizuku.');
@@ -174,6 +176,7 @@ live2d_assert(strpos($live2d_source, 'dialog.innerText = message') !== false, 'D
 live2d_assert(strpos($live2d_source, 'hitokoto: false') !== false, 'Third-party hitokoto requests must remain disabled.');
 live2d_assert(strpos($live2d_source, 'function live2dAvailable') !== false, 'Live2D should support home-only visibility.');
 live2d_assert(strpos($live2d_source, 'config.homeOnly') !== false, 'Home-only configuration should be exposed to the loader.');
+live2d_assert(strpos($live2d_source, 'config.lazyLoad') !== false, 'Lazy initialization should be exposed to the loader.');
 live2d_assert(strpos($live2d_source, 'new Audio(config.voiceMap[message])') !== false, 'Chinese voice should play the audio mapped to the visible text.');
 live2d_assert(strpos($live2d_source, "addEventListener('pointerdown'") !== false, 'Voice playback should retry after the first user interaction.');
 live2d_assert(strpos($live2d_source, 'audioPlayer.pause()') !== false, 'Previous voice playback should stop before navigation or replay.');

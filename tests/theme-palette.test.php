@@ -75,6 +75,8 @@ palette_assert(strpos($script, 'aria-pressed') !== false, 'Palette options shoul
 
 $header = file_get_contents(__DIR__ . '/../header.php');
 palette_assert(strpos($header, 'wayu-palette-') !== false, 'Header should render the selected palette class.');
+palette_assert(strpos($header, 'wy_theme_palette_icon') !== false, 'Theme picker should use an inline SVG icon.');
+palette_assert(strpos($header, 'fa fa-palette') === false, 'Theme picker should not depend on the icon font.');
 $palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
 palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
 palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');

@@ -27,6 +27,14 @@ class OptionLive2d extends BaseOptionItem
                     'tips' => __('开启后，非首页不加载模型、引擎和中文语音，返回首页时恢复；关闭则全站显示', WAYU),
                 ],
                 [
+                    'id' => 'live2d_lazy_load',
+                    'label' => __('用户交互后加载（推荐）', WAYU),
+                    'type' => 'switch',
+                    'sdt' => true,
+                    'showRefId' => 'live2d_open',
+                    'tips' => __('开启后，首次点击或触摸页面时才初始化 Live2D，可显著减少详情页首屏加载耗时；关闭则按常规方式初始化', WAYU),
+                ],
+                [
                     'id' => 'live2d_model',
                     'label' => __('选择模型', WAYU),
                     'type' => 'select',

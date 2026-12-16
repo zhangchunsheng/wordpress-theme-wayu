@@ -94,4 +94,11 @@ live2d使用中文模型，中文语音，除了用户手动输入模型地址�
 3.div id="sidebar"下面的内容不使用边框装饰
 除了主页，其它页面可关闭背景音乐
 除了主页，其它页面可关闭live2d
+1.详情页的siderbar内容还是有边框装饰，https://www.luomor.com/blog/2026/12/16/%e4%b8%80%e5%9f%8e%e4%b8%a4%e6%b1%89%ef%bc%8c%e6%bb%a1%e5%9f%8e%e7%83%9f%e7%81%ab%ef%bd%9c%e6%9d%a5%e5%be%90%e5%b7%9e%ef%bc%8c%e8%b5%b4%e4%b8%80%e5%9c%ba%e6%b1%89%e9%a3%8e%e4%b8%8e%e9%9d%9e%e9%81%97/
+div class="widget widget_block"
+body.wayu-border-han #posts .post-item::after, body.wayu-han-decor #posts .post-item::after, body.wayu-border-han #posts .post-item-block::after, body.wayu-han-decor #posts .post-item-block::after, body.wayu-border-han .widget::after, body.wayu-han-decor .widget::after {
+background: url(../../img/decorations/generated/han-sachet.png) center center / contain no-repeat;
+}
+2.详情页关闭了背景音乐，live2d还是很慢
+3.右上角的主题选择icon为什么显示很慢？
 ```

@@ -235,6 +235,12 @@
     }
 
     function scheduleLive2dInit() {
+        if (config.lazyLoad) {
+            document.addEventListener('pointerdown', function () {
+                initLive2d();
+            }, {once: true});
+            return;
+        }
         if (window.requestIdleCallback) {
             window.requestIdleCallback(boot, {timeout: 1200});
         } else {

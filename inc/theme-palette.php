@@ -48,4 +48,10 @@ function wy_sanitize_theme_palette_options($options, $old = null)
     return $options;
 }
 
+function wy_theme_palette_icon($class = '')
+{
+    $class = trim('wayu-icon wayu-icon-palette ' . $class);
+    return '<svg class="' . esc_attr($class) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.2-.9 1.6-2-.5-.9-.1-1.9.9-2.1 1.1-.2 2.2-.5 3.1-1.2A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14" cy="7.5" r="1.2"/><circle cx="16.5" cy="11" r="1.2"/></svg>';
+}
+
 add_filter('wy_sanitize_theme_options', 'wy_sanitize_theme_palette_options', 10, 2);

@@ -9,6 +9,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.wayu-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 body.wayu-palette-soft-green:not(.wayu-dark) {
   --wy-c-primary: #577909;
   --wy-c-font: #3e4b53;
@@ -915,4 +927,11 @@ textarea,
 #sidebar .p-block {
   border: 1px solid var(--wy-c-border);
   border-image: none;
+  background-image: none;
+
+  &::after,
+  &::before {
+    content: none !important;
+    display: none !important;
+  }
 }
