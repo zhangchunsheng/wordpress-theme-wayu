@@ -18,8 +18,14 @@ class OptionEffects extends BaseOptionItem
             ['title' => '大席飘香', 'url' => $base . '/assets/music/xuzhou-feast.mp3', 'enable' => true],
         ];
         $saved_tracks = wy_get_option('effects_music_tracks');
-        if (!is_array($saved_tracks) || count($saved_tracks) === 0) {
-            $saved_tracks = $default_tracks;
+        if (!is_array($saved_tracks)) {
+            $saved_tracks = [];
+        }
+        $saved_urls = array_column($saved_tracks, 'url');
+        foreach ($default_tracks as $track) {
+            if (!in_array($track['url'], $saved_urls, true)) {
+                $saved_tracks[] = $track;
+            }
         }
         return [
             'key' => 'effects',

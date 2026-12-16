@@ -236,5 +236,21 @@ foreach ($fields['fields'] as $field) {
     }
 }
 effects_assert(is_array($music_field) && count($music_field['value']) === 8, 'Existing installations should also display default tracks.');
+$options['effects_music_tracks'] = [
+    ['title' => 'Custom song', 'url' => '/custom.mp3', 'enable' => true],
+    ['title' => '徐州味道', 'url' => 'https://example.test/wp-content/themes/wayu/assets/music/' . rawurlencode('徐州味道.mp3'), 'enable' => false],
+];
+$fields = (new \Wayu\Theme\setting\options\OptionEffects())->get_fields();
+$music_field = null;
+foreach ($fields['fields'] as $field) {
+    if ($field['id'] === 'effects_music_tracks') {
+        $music_field = $field;
+        break;
+    }
+}
+effects_assert(is_array($music_field) && count($music_field['value']) === 9, 'Existing custom tracks and missing built-in tracks should be merged.');
+effects_assert($music_field['value'][1]['enable'] === false, 'Existing disabled state should be preserved when merging default tracks.');
+effects_assert($music_field['value'][8]['title'] === '大席飘香', 'New Xuzhou songs should be appended to the admin playlist.');
+$options['effects_music_tracks'] = [];
 
 echo "Effects tests passed\n";
