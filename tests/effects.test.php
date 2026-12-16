@@ -197,8 +197,12 @@ foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food',
 foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
 }
-foreach (['han-corner.png', 'han-sachet.png', 'cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
-    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/' . $decoration), 'Decoration resource is missing: ' . $decoration);
+foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png'] as $decoration) {
+    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Arrow cursor resource is missing: ' . $decoration);
+}
+foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $cursor) {
+    $svg = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/' . $cursor . '.svg');
+    effects_assert(strpos($svg, 'M6 2 6 25') !== false && strpos($svg, 'stroke-linejoin="round"') !== false, 'Cursor should use an upper-left arrow shape, not a square icon.');
 }
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
