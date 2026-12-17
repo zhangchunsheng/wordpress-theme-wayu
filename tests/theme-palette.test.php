@@ -49,6 +49,10 @@ palette_assert(wy_sanitize_theme_palette_options(['theme_light_palette' => ['sof
 $options['theme_light_palette'] = 'soft-green';
 $_COOKIE['wayu_palette'] = 'invalid';
 palette_assert(wy_theme_light_palette() === 'soft-green', 'Invalid cookie should fall back to the administrator palette.');
+$options['theme_light_palette'] = 'han-xuzhou';
+unset($_COOKIE['wayu_palette']);
+palette_assert(wy_theme_default_palette() === 'han-xuzhou', 'The administrator default palette should be read independently.');
+palette_assert(wy_theme_light_palette() === 'han-xuzhou', 'A visitor without a saved choice should use the Han administrator default.');
 
 $fields = (new \Wayu\Theme\setting\options\OptionGlobal())->get_fields();
 $defaults = [];
@@ -82,10 +86,14 @@ palette_assert(strpos($header, 'wayu-palette-') !== false, 'Header should render
 palette_assert(strpos($header, 'fa fa-palette') !== false, 'Theme picker should use the original Font Awesome palette icon.');
 $palette_metas = file_get_contents(__DIR__ . '/../inc/metas.php');
 palette_assert(strpos($palette_metas, "'palette_options' => wy_theme_palette_options()") !== false, 'Palette options should be exposed to the frontend.');
+palette_assert(strpos($palette_metas, "'default_palette' => wy_theme_default_palette()") !== false, 'Administrator default should be exposed separately from the resolved palette.');
 palette_assert(strpos($palette_metas, "'effect_decorations'") !== false, 'Decoration presets should be exposed for live palette switching.');
 palette_assert(strpos($palette_metas, "'preloadImages' => wy_theme_palette_preload_images()") !== false, 'Decoration images should be preloaded after first paint.');
 palette_assert(strpos($script, 'getSavedPalette()') !== false, 'Palette preference should support persistent storage fallback.');
 palette_assert(strpos($script, "localStorage.setItem('wayu_palette', palette)") !== false, 'Palette preference should persist across logout.');
+palette_assert(strpos($script, "localStorage.setItem('wayu_palette_user_selected', '1')") !== false, 'Explicit user choices should be distinguished from stale defaults.');
+palette_assert(strpos($script, "selected || storedPalette !== 'default'") !== false, 'A stale default storage value must not override the administrator palette.');
+palette_assert(strpos($header, 'wy_theme_default_palette()') !== false, 'First paint should use the administrator default when no choice exists.');
 palette_assert(strpos($header, "localStorage.getItem('wayu_palette')") !== false, 'First paint should restore the saved palette when cookies are cleared.');
 palette_assert(strpos($script, 'preloadPaletteImages()') !== false && strpos($script, 'requestIdleCallback') !== false, 'Decoration images should preload during browser idle time.');
 palette_assert(strpos($script, 'const changed = document.documentElement.getAttribute') !== false, 'Global palette classes should only change when the palette changes.');

@@ -13,13 +13,18 @@
             }
             document.documentElement.setAttribute('data-bs-theme', theme);
             var paletteMatch = document.cookie.match(/(?:^|;\s*)wayu_palette=([^;]*)/);
+            var defaultPalette = '<?php echo esc_js(wy_theme_default_palette()); ?>';
+            var paletteSwitch = <?php echo wy_is_checked('theme_palette_s', true) ? 'true' : 'false'; ?>;
             var storedPalette = '';
+            var storedPaletteSelected = false;
             try {
                 storedPalette = window.localStorage.getItem('wayu_palette') || '';
+                storedPaletteSelected = window.localStorage.getItem('wayu_palette_user_selected') === '1';
             } catch (error) {
                 storedPalette = '';
             }
-            var palette = paletteMatch ? decodeURIComponent(paletteMatch[1]) : (storedPalette || '<?php echo esc_js(wy_theme_light_palette()); ?>');
+            var storedPaletteIsChoice = storedPalette && (storedPaletteSelected || storedPalette !== 'default');
+            var palette = !paletteSwitch ? defaultPalette : (paletteMatch ? decodeURIComponent(paletteMatch[1]) : (storedPaletteIsChoice ? storedPalette : defaultPalette));
             window.wayuInitialPalette = palette;
             document.documentElement.setAttribute('data-wayu-palette', palette);
         })();

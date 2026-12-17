@@ -26,12 +26,15 @@ function wy_theme_palette_options()
     ];
 }
 
-function wy_theme_light_palette()
+function wy_theme_default_palette()
 {
     $default = wy_get_option('theme_light_palette', 'default');
-    if (!is_string($default) || !array_key_exists($default, wy_theme_palette_options())) {
-        $default = 'default';
-    }
+    return is_string($default) && array_key_exists($default, wy_theme_palette_options()) ? $default : 'default';
+}
+
+function wy_theme_light_palette()
+{
+    $default = wy_theme_default_palette();
     $palette = wy_is_checked('theme_palette_s', true) && isset($_COOKIE['wayu_palette'])
         ? $_COOKIE['wayu_palette']
         : $default;

@@ -23,6 +23,7 @@ $headMetas = [
     'theme_mode' => wy_theme_mode(),
     'mode_switch' => wy_is_checked('theme_mode_s'),
     'theme_palette' => wy_theme_light_palette(),
+    'default_palette' => wy_theme_default_palette(),
     'music_is_home' => is_home() || is_front_page(),
     'palette_switch' => wy_is_checked('theme_palette_s', true),
     'palette_options' => wy_theme_palette_options(),

@@ -857,6 +857,7 @@ class Wayu {
 
     getSavedPalette() {
         const options = this.data.params.palette_options || {};
+        const defaultPalette = this.data.params.default_palette || this.data.params.theme_palette || 'default';
         if (this.data.params.palette_switch) {
             const cookiePalette = Cookies.get('wayu_palette');
             if (cookiePalette && options[cookiePalette]) {
@@ -864,14 +865,15 @@ class Wayu {
             }
             try {
                 const storedPalette = window.localStorage.getItem('wayu_palette');
-                if (storedPalette && options[storedPalette]) {
+                const selected = window.localStorage.getItem('wayu_palette_user_selected') === '1';
+                if (storedPalette && options[storedPalette] && (selected || storedPalette !== 'default')) {
                     return storedPalette;
                 }
             } catch (error) {
                 // Storage may be unavailable in private browsing.
             }
         }
-        return this.data.params.theme_palette || 'default';
+        return defaultPalette;
     }
 
     themePaletteInit() {
@@ -1015,6 +1017,7 @@ class Wayu {
             Cookies.set('wayu_palette', palette, {expires: 365});
             try {
                 window.localStorage.setItem('wayu_palette', palette);
+                window.localStorage.setItem('wayu_palette_user_selected', '1');
             } catch (error) {
                 // Cookie fallback remains available when storage is blocked.
             }
