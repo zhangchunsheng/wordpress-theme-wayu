@@ -722,7 +722,8 @@ class Wayu {
             window.hljs.configure({ignoreUnescapedHTML: true})
             $(bodyEl).find("pre").each((index, block) => {
                 const el = $(block);
-                const codeChildClass = el.children("code") ? el.children("code").attr("class") : undefined;
+                const codeElement = el.children("code").get(0) || block;
+                const codeChildClass = codeElement.getAttribute("class") || "";
                 if (codeChildClass) {
                     if (codeChildClass.indexOf("katex") !== -1 || codeChildClass.indexOf("latex") !== -1 || codeChildClass.indexOf("flowchart") !== -1
                         || codeChildClass.indexOf("flow") !== -1 || codeChildClass.indexOf("seq") !== -1 || codeChildClass.indexOf("math") !== -1) {
@@ -731,21 +732,40 @@ class Wayu {
                 }
                 if (!el.attr("id")) {
                     const itemId = "hljs-item-" + index;
+                    const languageMatch = codeChildClass.match(/(?:^|\s)language-([\w#+-]+)/i);
+                    let languageName = languageMatch ? languageMatch[1] : '';
+                    if (!languageName || languageName.toLowerCase() === 'default') {
+                        const source = codeElement.textContent.trim();
+                        if (/^<[a-z!]/i.test(source)) {
+                            languageName = 'html';
+                        } else if (/(?:^|\s)(?:async\s+function|function\s+[\w$]+|const\s+[\w$]+|let\s+[\w$]+|console\.)/.test(source)) {
+                            languageName = 'javascript';
+                        }
+                        if (languageName) {
+                            codeElement.classList.add('language-' + languageName);
+                        }
+                    }
+                    const languageLabel = languageName && languageName.toLowerCase() !== 'default'
+                        ? languageName.slice(0, 24).toUpperCase()
+                        : 'CODE';
                     el.attr("id", itemId);
-                    // 工具栏：红绿灯 + 自动换行按钮 + 复制按钮
+                    // 工具栏：红绿灯 + 语言 + 自动换行按钮 + 复制按钮
                     el.before(`<div class='wy-code-tools' data-pre-id='${itemId}'>
-                        <div class='dot'><i></i><i></i><i></i></div>
+                        <div class='meta'>
+                            <div class='dot' aria-hidden='true'><i></i><i></i><i></i></div>
+                            <span class='wy-code-language'>${languageLabel}</span>
+                        </div>
                         <div class='actions'>
-                            <div class='wy-code-action wy-code-wrap' data-target='${itemId}' title='${this.t('切换自动换行')}'>
-                                <i class='fa fa-align-left'></i>
-                            </div>
-                            <div class='wy-code-action wy-code-copy' data-clipboard-target='#${itemId}' title='${this.t('复制代码')}'>
-                                <i class='fa fa-copy'></i>
-                            </div>
+                            <button type='button' class='wy-code-action wy-code-wrap' data-target='${itemId}' title='${this.t('切换自动换行')}' aria-label='${this.t('切换自动换行')}'>
+                                <i class='fa fa-align-left' aria-hidden='true'></i>
+                            </button>
+                            <button type='button' class='wy-code-action wy-code-copy' data-clipboard-target='#${itemId}' title='${this.t('复制代码')}' aria-label='${this.t('复制代码')}'>
+                                <i class='fa fa-copy' aria-hidden='true'></i>
+                            </button>
                         </div>
                     </div>`);
-                    window.hljs.highlightBlock(block);
-                    window.hljs.lineNumbersBlock(block);
+                    window.hljs.highlightBlock(codeElement);
+                    window.hljs.lineNumbersBlock(codeElement, {singleLine: true});
                 }
             });
             if (fullChange) {
@@ -780,11 +800,11 @@ class Wayu {
                     if (preEl.hasClass("wy-code-wrapped")) {
                         preEl.removeClass("wy-code-wrapped");
                         icon.removeClass("fa-align-justify").addClass("fa-align-left");
-                        btn.attr("title", this.t('切换自动换行'));
+                        btn.attr("title", this.t('切换自动换行')).attr("aria-label", this.t('切换自动换行'));
                     } else {
                         preEl.addClass("wy-code-wrapped");
                         icon.removeClass("fa-align-left").addClass("fa-align-justify");
-                        btn.attr("title", this.t('取消自动换行'));
+                        btn.attr("title", this.t('取消自动换行')).attr("aria-label", this.t('取消自动换行'));
                     }
                 });
             }
