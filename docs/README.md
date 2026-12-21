@@ -121,4 +121,6 @@ background: url(../../img/decorations/generated/han-sachet.png) center center / 
 theme_light_palette设置了徐州汉文化，但是在用户未选择主题时，默认使用的是默认主题，而不是徐州汉文化主题，删除缓存后可以了
 https://www.luomor.com/blog/2026/12/05/wordpress-%e5%b5%8c%e5%85%a5%e5%a4%a9%e6%b0%94%e7%bd%91-iframe%ef%bc%9a%e5%9b%ba%e5%ae%9a%e5%9f%8e%e5%b8%82%e5%8f%82%e6%95%b0%e5%a4%b1%e6%95%88-js-%e8%87%aa%e5%8a%a8%e8%8e%b7%e5%8f%96%e8%ae%bf/
 优化代码显示
+https://www.luomor.com/llms.txt
+404
 ```

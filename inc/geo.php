@@ -379,6 +379,14 @@ function wy_geo_flush_rewrite_rules()
     flush_rewrite_rules();
 }
 
+function wy_geo_ensure_rewrite_rules()
+{
+    $rules = get_option('rewrite_rules');
+    if (is_array($rules) && !array_key_exists('^llms\.txt$', $rules)) {
+        wy_geo_flush_rewrite_rules();
+    }
+}
+
 function wy_geo_flush_rewrite_on_option_update()
 {
     $enabled = wy_geo_is_enabled() && wy_is_checked('geo_llms_open', false);
@@ -390,6 +398,7 @@ function wy_geo_flush_rewrite_on_option_update()
 }
 
 add_action('init', 'wy_geo_add_rewrite_rule');
+add_action('init', 'wy_geo_ensure_rewrite_rules', 20);
 add_filter('query_vars', 'wy_geo_query_vars');
 add_action('after_switch_theme', 'wy_geo_flush_rewrite_rules');
 add_action('wy_option_updated', 'wy_geo_flush_rewrite_on_option_update');

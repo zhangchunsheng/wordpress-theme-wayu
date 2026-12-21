@@ -73,6 +73,16 @@
 - 可分别配置 AI 训练爬虫和 AI 搜索/用户触发爬虫，默认遵循现有 robots 规则。
 - 开启 `llms.txt` 后，通过 `https://你的站点/llms.txt` 提供站点简介和有限数量的公开文章链接。该功能为实验性能力，不保证被 AI 平台采用。
 
+`llms.txt` 需同时开启「GEO生成式优化」和「启用 llms.txt」。若 Nginx 将 `.txt` 作为静态文件并直接返回 404，请在对应站点的 `server` 中添加以下规则，再执行 `nginx -t` 并重载：
+
+```nginx
+location = /llms.txt {
+    rewrite ^ /index.php?wayu_llms=1 last;
+}
+```
+
+该规则直接进入 WordPress 查询入口，无需依赖固定链接重写缓存。主题也会检测并修复被其它插件移除的 `llms.txt` WordPress 重写规则。
+
 GEO 不调用在线 AI 服务，不生成虚构内容；摘要和引用需要人工维护。
 
 ## Live2D 看板娘

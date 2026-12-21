@@ -88,7 +88,7 @@ class OptionGeo extends BaseOptionItem
                     'type' => 'switch',
                     'sdt' => false,
                     'showRefId' => 'geo_open',
-                    'tips' => __('通过 /llms.txt 提供站点简介、核心主题和有限数量的公开文章链接，不镜像全文', WAYU),
+                    'tips' => __('需先开启 GEO 生成式优化。通过 /llms.txt 提供站点简介、核心主题和有限数量的公开文章链接，不镜像全文；若 Nginx 直接返回 404，请添加 location = /llms.txt { rewrite ^ /index.php?wayu_llms=1 last; } 并重载 Nginx', WAYU),
                 ],
                 [
                     'id' => 'geo_llms_description',

@@ -106,7 +106,7 @@ function is_post_type_archive() { return false; }
 function get_search_query($escaped = true) { global $WP; return $WP['search']; }
 function get_posts($args) { global $WP; $WP['llms_query'] = $args; return $WP['posts']; }
 function add_rewrite_rule(...$args) {}
-function flush_rewrite_rules() {}
+function flush_rewrite_rules() { global $WP; $WP['flush_rewrite'] = ($WP['flush_rewrite'] ?? 0) + 1; }
 function get_404_template() { return '404.php'; }
 
 require __DIR__ . '/../inc/seo.php';
@@ -213,6 +213,12 @@ seo_geo_assert(strpos($llms, '# Example Site') !== false, 'llms.txt should ident
 seo_geo_assert(strpos($llms, 'https://example.test/posts/example/') !== false, 'llms.txt should include public content.');
 seo_geo_assert(substr_count($llms, 'https://example.test/posts/example/') === 1, 'Private and password posts must be excluded from llms.txt.');
 seo_geo_assert($WP['llms_query']['posts_per_page'] === 20, 'llms query must honor the configured upper bound.');
+$WP['options']['rewrite_rules'] = [];
+wy_geo_ensure_rewrite_rules();
+seo_geo_assert(($WP['flush_rewrite'] ?? 0) === 1, 'A missing llms rewrite rule should be restored once.');
+$WP['options']['rewrite_rules'] = ['^llms\.txt$' => 'index.php?wayu_llms=1'];
+wy_geo_ensure_rewrite_rules();
+seo_geo_assert(($WP['flush_rewrite'] ?? 0) === 1, 'Existing llms rewrite rules must not be flushed on every request.');
 
 $fields = (new \Wayu\Theme\setting\options\OptionGeo())->get_fields();
 $defaults = [];
@@ -220,6 +226,7 @@ foreach ($fields['fields'] as $field) {
     $defaults[$field['id']] = $field['sdt'] ?? null;
 }
 seo_geo_assert($defaults['geo_open'] === false && $defaults['geo_llms_open'] === false, 'GEO and llms.txt must be opt-in.');
+seo_geo_assert(strpos(json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'rewrite ^ /index.php?wayu_llms=1 last;') !== false, 'llms settings should document the Nginx direct query rule.');
 
 $header = file_get_contents(__DIR__ . '/../header.php');
 $init = file_get_contents(__DIR__ . '/../inc/init.php');
