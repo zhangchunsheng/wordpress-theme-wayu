@@ -130,7 +130,7 @@ copy_required() {
 copy_required \
     404.php author.php category.php comments.php date.php error.php footer.php \
     fun-custom.php functions.php header.php index.php page.php search.php sidebar.php \
-    single.php tag.php timthumb.php style.css screenshot.png README.md LICENSE \
+    single.php tag.php timthumb.php style.css screenshot.png README.md LICENSE .gitignore \
     ad inc pages templates
 
 # This legacy template has no runtime reference and is intentionally not shipped.
@@ -252,6 +252,7 @@ while IFS= read -r -d '' debug_bar_dir; do
 done < <(find "$package_dir/$puc_base/Puc" -type d -name DebugBar -print0)
 
 required_release_paths=(
+    .gitignore
     README.md
     style.css
     functions.php

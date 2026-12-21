@@ -95,4 +95,8 @@ assert_same(null, wy_filter_update_package($malformed_update), 'Malformed packag
 assert_same(2, count($GLOBALS['puc_api_errors']), 'Malformed package metadata should emit a PUC API error.');
 unlink($error_log);
 
+$release_script = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
+assert_same(true, strpos($release_script, 'README.md LICENSE .gitignore') !== false, 'Release staging must explicitly include .gitignore.');
+assert_same(true, strpos($release_script, "required_release_paths=(\n    .gitignore\n") !== false, 'Release verification must require .gitignore in the ZIP.');
+
 echo "update package tests passed\n";

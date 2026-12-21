@@ -123,4 +123,5 @@ https://www.luomor.com/blog/2026/12/05/wordpress-%e5%b5%8c%e5%85%a5%e5%a4%a9%e6%
 优化代码显示
 https://www.luomor.com/llms.txt
 404
+.gitignore没有打包到zip
 ```
