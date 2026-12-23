@@ -124,4 +124,9 @@ https://www.luomor.com/blog/2026/12/05/wordpress-%e5%b5%8c%e5%85%a5%e5%a4%a9%e6%
 https://www.luomor.com/llms.txt
 404
 .gitignore没有打包到zip
+github action不需要执行roundabout
+PHP Warning:  file_get_contents(/home/runner/work/wordpress-theme-wayu/wordpress-theme-wayu/tests/../.claude/skills/roundabout-api/SKILL.md): failed to open stream: No such file or directory in /home/runner/work/wordpress-theme-wayu/wordpress-theme-wayu/tests/roundabout-skill.test.php on line 13
+PHP Warning:  file_get_contents(/home/runner/work/wordpress-theme-wayu/wordpress-theme-wayu/tests/../.claude/skills/roundabout-api/references/api.md): failed to open stream: No such file or directory in /home/runner/work/wordpress-theme-wayu/wordpress-theme-wayu/tests/roundabout-skill.test.php on line 14
+Roundabout skill needs valid frontmatter.
+Error: Process completed with exit code 1.
 ```
