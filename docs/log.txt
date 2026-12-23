@@ -312,3 +312,4 @@ Error: Process completed with exit code 1.
 ∷ API Error: 400 Your model id does not exist, recognized as other:k3.1. Please set model id as `k3`,
   `k3.1-pro` or `k3.1-pro-highspeed`.
   
+2026/12/23 14:28:28 [error] 544167#544167: *446180 FastCGI sent in stderr: "PHP message: PHP Warning:  Undefined array key "s" in /mnt/luomor/git/luomor-web/wordpress/wp-content/themes/wayu/functions.php on line 487" while reading response header from upstream, client: 180.123.144.228, server: luomor.com, request: "GET /search/Rosetta+%E5%8D%B8%E8%BD%BD/ HTTP/2.0", upstream: "fastcgi://127.0.0.1:9000", host: "www.luomor.com"

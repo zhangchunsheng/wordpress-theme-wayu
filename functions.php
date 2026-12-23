@@ -484,7 +484,7 @@ function wy_breadcrumbs()
             $out .= '<li class="breadcrumb-item active " aria-current="page">' . __('文章列表', WAYU) . '</li>';
         }
     } else if (is_search()) {
-        $out .= '<li class="breadcrumb-item active " aria-current="page">' . (esc_html($_GET['s'])) . '</li>';
+        $out .= '<li class="breadcrumb-item active " aria-current="page">' . esc_html(get_search_query(false)) . '</li>';
         $out .= '<li class="breadcrumb-item active " aria-current="page">' . __('搜索结果', WAYU) . '</li>';
     } else if (is_author()) {
         $out .= '<li class="breadcrumb-item active " aria-current="page">' . get_the_author_meta('nickname') . '</li>';
