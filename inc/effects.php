@@ -36,6 +36,7 @@ function wy_effects_decoration_presets($type)
             'fish' => $base . 'wayu-fish-cursor-40.png',
             'luomo-rack' => $base . 'luomo-guoqiangzi-40.png',
             'china-papercut' => $base . 'china-papercut-40.png',
+            'new-year-firecrackers' => $base . 'new-year-firecrackers-40.png',
         ];
     }
     if ($type === 'cursor-pointer') {
@@ -46,6 +47,7 @@ function wy_effects_decoration_presets($type)
             'blossom' => $base . 'cursor-hand-blossom.png',
             'luomo-wrap' => $base . 'cursor-hand-luomo.png',
             'china-brush' => $base . 'cursor-hand-china.png',
+            'new-year-couplet' => $base . 'cursor-hand-new-year.png',
         ];
     }
     return [
@@ -55,6 +57,7 @@ function wy_effects_decoration_presets($type)
         'blossom' => $base . 'cursor-blossom.png',
         'luomo-wrap' => $base . 'cursor-luomo.png',
         'china-brush' => $base . 'cursor-china-brush.png',
+        'new-year-couplet' => $base . 'cursor-new-year-couplet.png',
     ];
 }
 
@@ -79,10 +82,10 @@ function wy_effects_decoration_url($type)
     if ($preset === 'theme') {
         $palette = wy_theme_light_palette();
         if ($type === 'menu') {
-            $map = ['han-xuzhou' => 'han-cloud', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack', 'china-red' => 'china-papercut', 'default' => 'fish'];
+            $map = ['han-xuzhou' => 'han-cloud', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack', 'china-red' => 'china-papercut', 'new-year' => 'new-year-firecrackers', 'default' => 'fish'];
             $preset = $map[$palette] ?? 'fish';
         } else {
-            $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-wrap', 'china-red' => 'china-brush', 'default' => 'fish'];
+            $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-wrap', 'china-red' => 'china-brush', 'new-year' => 'new-year-couplet', 'default' => 'fish'];
             $preset = $map[$palette] ?? 'fish';
         }
     }
@@ -94,7 +97,7 @@ function wy_effects_cursor_pointer_url()
 {
     $preset = wy_effects_decoration_preset('cursor');
     if ($preset === 'theme') {
-        $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-wrap', 'china-red' => 'china-brush', 'default' => 'fish'];
+        $map = ['han-xuzhou' => 'han-seal', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-wrap', 'china-red' => 'china-brush', 'new-year' => 'new-year-couplet', 'default' => 'fish'];
         $preset = $map[wy_theme_light_palette()] ?? 'fish';
     }
     $presets = wy_effects_decoration_presets('cursor-pointer');
@@ -125,7 +128,7 @@ function wy_effects_border_open()
 function wy_effects_border_preset_value()
 {
     $preset = wy_get_option('effects_border_preset', 'theme');
-    $allowed = ['theme', 'han', 'luomo', 'china', 'leaf', 'blossom', 'solid', 'dashed', 'custom'];
+    $allowed = ['theme', 'han', 'luomo', 'china', 'new-year', 'leaf', 'blossom', 'solid', 'dashed', 'custom'];
     return in_array($preset, $allowed, true) ? $preset : 'theme';
 }
 
@@ -135,7 +138,7 @@ function wy_effects_border_preset()
     if ($preset !== 'theme') {
         return $preset;
     }
-    $map = ['default' => 'none', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'han-xuzhou' => 'han', 'luomo-xuzhou' => 'luomo', 'china-red' => 'china'];
+    $map = ['default' => 'none', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'han-xuzhou' => 'han', 'luomo-xuzhou' => 'luomo', 'china-red' => 'china', 'new-year' => 'new-year'];
     return $map[wy_theme_light_palette()] ?? 'solid';
 }
 
@@ -149,6 +152,7 @@ function wy_effects_border_image_url()
         'han' => 'han-stone.png',
         'luomo' => 'luomo-aozi.png',
         'china' => 'china-knot.png',
+        'new-year' => 'new-year-fu.png',
         'leaf' => 'leaf-menu.png',
         'blossom' => 'blossom-menu.png',
     ];
@@ -282,7 +286,7 @@ function wy_effects_sanitize_options($options, $old = null)
             }
         }
     }
-    if (isset($options['effects_border_preset']) && !in_array($options['effects_border_preset'], ['theme', 'han', 'luomo', 'china', 'leaf', 'blossom', 'solid', 'dashed', 'custom'], true)) {
+    if (isset($options['effects_border_preset']) && !in_array($options['effects_border_preset'], ['theme', 'han', 'luomo', 'china', 'new-year', 'leaf', 'blossom', 'solid', 'dashed', 'custom'], true)) {
         $options['effects_border_preset'] = 'theme';
     }
     if (isset($options['effects_menu_image_position']) && !in_array($options['effects_menu_image_position'], ['left', 'right'], true)) {
@@ -408,7 +412,7 @@ function wy_effects_menu_icon_url()
         if ($palette === 'han-xuzhou') {
             return wy_get_static_url() . '/assets/img/decorations/generated/small/han-stone-40.png';
         }
-        $map = ['default' => 'fish', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack', 'china-red' => 'china-papercut'];
+        $map = ['default' => 'fish', 'soft-green' => 'leaf', 'light-pink' => 'blossom', 'luomo-xuzhou' => 'luomo-rack', 'china-red' => 'china-papercut', 'new-year' => 'new-year-firecrackers'];
         $preset = $map[$palette] ?? 'fish';
     }
     if ($preset === 'custom') {

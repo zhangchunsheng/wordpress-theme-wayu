@@ -61,6 +61,8 @@ China Red papercut and Chinese knot SVG decorations are also original vector
 drawings created for Wayu and rasterized locally to transparent PNG files.
 The luomo wrap, China calligraphy brush, and themed index-finger hand cursors
 are original vector drawings with separate normal and interaction hotspots.
+New Year firecracker, Fu-character, spring-couplet, and hand-cursor artwork is
+also original vector artwork created for Wayu and rasterized locally.
 
 The files are bundled without source modifications so Wayu can serve the runtime
 and default model locally instead of relying on a third-party CDN. Live2D itself

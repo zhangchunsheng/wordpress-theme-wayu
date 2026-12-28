@@ -27,6 +27,10 @@ function wy_theme_palette_options()
             'label' => __('中国红', WAYU),
             'color' => '#c81623',
         ],
+        'new-year' => [
+            'label' => __('过年啦', WAYU),
+            'color' => '#d92d20',
+        ],
     ];
 }
 
@@ -73,6 +77,7 @@ function wy_theme_palette_preload_images()
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/han-sachet.png';
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/luomo-aozi.png';
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/china-knot.png';
+        $images[] = wy_get_static_url() . '/assets/img/decorations/generated/new-year-fu.png';
         $image = wy_effects_border_image_url();
         if ($image !== '') {
             $images[] = $image;

@@ -47,6 +47,7 @@ $headMetas = [
                 'han' => wy_get_static_url() . '/assets/img/decorations/generated/han-stone.png',
                 'luomo' => wy_get_static_url() . '/assets/img/decorations/generated/luomo-aozi.png',
                 'china' => wy_get_static_url() . '/assets/img/decorations/generated/china-knot.png',
+                'new-year' => wy_get_static_url() . '/assets/img/decorations/generated/new-year-fu.png',
                 'leaf' => wy_get_static_url() . '/assets/img/decorations/generated/leaf-menu.png',
                 'blossom' => wy_get_static_url() . '/assets/img/decorations/generated/blossom-menu.png',
             ],

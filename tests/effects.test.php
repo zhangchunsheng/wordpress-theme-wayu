@@ -168,6 +168,13 @@ effects_assert(strpos(wy_effects_cursor_pointer_url(), 'cursor-hand-china.png') 
 $cursor_css = wy_effects_cursor_css();
 effects_assert(strpos($cursor_css, 'cursor-china-brush.png') !== false && strpos($cursor_css, 'cursor-hand-china.png') !== false, 'Cursor CSS should include both normal and hand states.');
 effects_assert(strpos($cursor_css, '2 2,auto') !== false && strpos($cursor_css, '10 2,pointer') !== false, 'Normal and hand cursors should use their own hotspots.');
+$palette = 'new-year';
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'new-year-firecrackers-40.png') !== false, 'New Year should use the firecracker menu icon.');
+effects_assert(wy_effects_border_preset() === 'new-year' && strpos(wy_effects_border_image_url(), 'new-year-fu.png') !== false, 'New Year should use the Fu border decoration.');
+effects_assert(in_array('wayu-border-new-year', wy_effects_body_class([]), true), 'New Year border class should be enabled.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-new-year-couplet.png') !== false, 'New Year should use the spring couplet cursor.');
+effects_assert(strpos(wy_effects_cursor_pointer_url(), 'cursor-hand-new-year.png') !== false, 'New Year links should use the matching hand cursor.');
+effects_assert(strpos(wy_effects_menu_icon_html(), 'new-year-firecrackers-40.png') !== false, 'New Year first-paint menu should include the firecracker icon.');
 $palette = 'default';
 effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
 $palette = 'han-xuzhou';
@@ -213,10 +220,10 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food', 'xuzhou-han-culture', 'xuzhou-city-life', 'xuzhou-feast'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png', 'china-papercut-40.png'] as $decoration) {
+foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png', 'china-papercut-40.png', 'new-year-firecrackers-40.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
 }
-foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png', 'cursor-china-brush.png'] as $decoration) {
+foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png', 'cursor-china-brush.png', 'cursor-new-year-couplet.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Arrow cursor resource is missing: ' . $decoration);
 }
 foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $cursor) {
@@ -227,11 +234,13 @@ $luomoCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated
 effects_assert(strpos($luomoCursor, 'M3 2c6 1') !== false && strpos($luomoCursor, 'a95e1e') !== false, 'Luomo cursor should depict a diagonal wrap with sanzi texture.');
 $chinaCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/cursor-china-brush.svg');
 effects_assert(strpos($chinaCursor, 'M2 2c4') !== false && strpos($chinaCursor, '#a91824') !== false, 'China Red cursor should depict a diagonal calligraphy brush.');
-foreach (['cursor-hand-default.png', 'cursor-hand-leaf.png', 'cursor-hand-blossom.png', 'cursor-hand-han.png', 'cursor-hand-luomo.png', 'cursor-hand-china.png'] as $hand) {
+foreach (['cursor-hand-default.png', 'cursor-hand-leaf.png', 'cursor-hand-blossom.png', 'cursor-hand-han.png', 'cursor-hand-luomo.png', 'cursor-hand-china.png', 'cursor-hand-new-year.png'] as $hand) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $hand), 'Hand cursor resource is missing: ' . $hand);
 }
 effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/luomo-aozi.png'), 'Luomo aozi image is missing.');
 effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/china-knot.png'), 'Chinese knot image is missing.');
+effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/new-year-fu.png'), 'New Year Fu image is missing.');
+effects_assert(wy_effects_sanitize_options(['effects_border_preset' => 'new-year'])['effects_border_preset'] === 'new-year', 'New Year border preset should survive settings sanitization.');
 effects_assert(wy_effects_sanitize_options(['effects_border_preset' => 'china'])['effects_border_preset'] === 'china', 'China border preset should survive settings sanitization.');
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');

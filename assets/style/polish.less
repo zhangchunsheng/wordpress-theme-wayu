@@ -220,6 +220,49 @@ body.wayu-palette-china-red:not(.wayu-dark) {
   }
 }
 
+body.wayu-palette-new-year:not(.wayu-dark) {
+  --wy-c-primary: #d92d20;
+  --wy-c-font: #402923;
+  --wy-c-sub: #86645a;
+  --wy-bg-body: #fff8e7;
+  --wy-bg-card: #fffdf5;
+  --wy-bg-box: #fffdf5;
+  --wy-bg-light: #fffaf0;
+  --wy-bg-grey: #f5e7ce;
+  --wy-c-input-bg: #f9ecd6;
+  --wy-bg-box-content: #f7ead3;
+  --wy-c-border: #e7c69a;
+  --wy-bg-header: rgb(255 248 231 / 88%);
+  --wy-c-block-shadow: rgb(151 73 34 / 13%);
+  --bs-body-color: var(--wy-c-font);
+  --bs-body-color-rgb: 64, 41, 35;
+  --bs-body-bg: var(--wy-bg-body);
+  --bs-body-bg-rgb: 255, 248, 231;
+  --bs-emphasis-color: var(--wy-c-font);
+  --bs-emphasis-color-rgb: 64, 41, 35;
+  --bs-secondary-bg: var(--wy-bg-grey);
+  --bs-secondary-bg-rgb: 245, 231, 206;
+  --bs-tertiary-bg: var(--wy-bg-box-content);
+  --bs-tertiary-bg-rgb: 247, 234, 211;
+  --bs-primary: var(--wy-c-primary);
+  --bs-primary-rgb: 217, 45, 32;
+  --bs-link-color: var(--wy-c-primary);
+  --bs-link-hover-color: #a91f17;
+  --bs-border-color: var(--wy-c-border);
+  background-image: radial-gradient(circle at 10px 10px, rgb(217 45 32 / 3%) 0 1px, transparent 1.5px);
+  background-size: 26px 26px;
+
+  #header,
+  #header-box {
+    border-bottom: 2px solid #d5a43a;
+  }
+
+  .p-block,
+  .widget {
+    border-color: #e7c69a;
+  }
+}
+
 body.wayu-border-image {
   #posts .post-item,
   #posts .post-item-block,
@@ -305,6 +348,32 @@ body.wayu-border-china {
       height: 50%;
       aspect-ratio: 1;
       background: url("../../img/decorations/generated/china-knot.png") center / contain no-repeat;
+      opacity: .3;
+      pointer-events: none;
+    }
+  }
+}
+
+body.wayu-border-new-year {
+  #posts .post-item,
+  #posts .post-item-block,
+  .widget {
+    position: relative;
+    border: 1px solid transparent;
+    border-image: none;
+    background-image: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 1;
+      width: auto;
+      max-width: 50%;
+      height: 50%;
+      aspect-ratio: 1;
+      background: url("../../img/decorations/generated/new-year-fu.png") center / contain no-repeat;
       opacity: .3;
       pointer-events: none;
     }

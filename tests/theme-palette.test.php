@@ -22,12 +22,13 @@ require __DIR__ . '/../inc/setting/options/BaseOptionItem.php';
 require __DIR__ . '/../inc/setting/options/OptionGlobal.php';
 
 $palettes = wy_theme_palette_options();
-palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink', 'han-xuzhou', 'luomo-xuzhou', 'china-red'], 'Palette presets should include all light themes and China Red.');
+palette_assert(array_keys($palettes) === ['default', 'soft-green', 'light-pink', 'han-xuzhou', 'luomo-xuzhou', 'china-red', 'new-year'], 'Palette presets should include all light themes and New Year.');
 palette_assert($palettes['soft-green']['color'] === '#577909', 'Soft green accent should use the reference-inspired olive color.');
 palette_assert($palettes['light-pink']['color'] === '#e17092', 'Light pink swatch should use the reference-inspired pink color.');
 palette_assert($palettes['han-xuzhou']['color'] === '#9e2b25', 'Xuzhou Han culture should use a Han-vermilion accent.');
 palette_assert($palettes['luomo-xuzhou']['color'] === '#b86b32', 'Luomo palette should use a warm baked-wheat accent.');
 palette_assert($palettes['china-red']['color'] === '#c81623', 'China Red should use a traditional vivid red accent.');
+palette_assert($palettes['new-year']['color'] === '#d92d20', 'New Year should use a festive red accent.');
 palette_assert(wy_theme_light_palette() === 'default', 'Default palette should preserve the original theme.');
 
 $_COOKIE['wayu_palette'] = 'soft-green';
@@ -77,6 +78,8 @@ palette_assert(strpos($style, 'body.wayu-border-luomo') !== false && strpos($sty
 palette_assert(strpos($style, 'top: 6px') !== false && strpos($style, 'right: 6px') !== false, 'Luomo aozi should stay at the top-right corner.');
 palette_assert(strpos($style, 'body.wayu-palette-china-red:not(.wayu-dark)') !== false, 'China Red should have a dedicated light palette.');
 palette_assert(strpos($style, 'body.wayu-border-china') !== false && strpos($style, 'china-knot.png') !== false, 'China Red blocks should use the top-right Chinese knot.');
+palette_assert(strpos($style, 'body.wayu-palette-new-year:not(.wayu-dark)') !== false, 'New Year should have a dedicated festive light palette.');
+palette_assert(strpos($style, 'body.wayu-border-new-year') !== false && strpos($style, 'new-year-fu.png') !== false, 'New Year blocks should use the top-right Fu decoration.');
 
 $script = file_get_contents(__DIR__ . '/../assets/js/wayu.js');
 palette_assert(strpos($script, 'themePaletteInit()') !== false, 'Palette picker should be implemented in the theme script.');
@@ -107,6 +110,8 @@ palette_assert(strpos($script, "'luomo-xuzhou': 'luomo'") !== false, 'Luomo pale
 palette_assert(strpos($script, "'china-red': 'china-papercut'") !== false && strpos($script, "'china-red': 'china'") !== false, 'China Red should map to papercut menus and Chinese knot borders.');
 palette_assert(strpos($script, "'china-red': 'china-brush'") !== false, 'China Red should use the calligraphy brush cursor.');
 palette_assert(strpos($script, 'decorations.cursorPointers') !== false && strpos($script, '10 2,pointer') !== false, 'Interactive elements should use the hand cursor hotspot.');
+palette_assert(strpos($script, "'new-year': 'new-year-firecrackers'") !== false && strpos($script, "'new-year': 'new-year-couplet'") !== false, 'New Year should map to firecracker menus and couplet cursors.');
+palette_assert(strpos($script, "'new-year': 'new-year'") !== false, 'New Year should map to the Fu border decoration.');
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 palette_assert(strpos($script, '--wy-border-image') !== false, 'Border images should update dynamically with the palette.');

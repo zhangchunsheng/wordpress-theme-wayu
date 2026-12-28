@@ -131,5 +131,5 @@ Roundabout skill needs valid frontmatter.
 Error: Process completed with exit code 1.
 主题增加中国红，边框装饰为中国结，同香包一样仅右上角，菜单装饰使用中国剪纸
 期望的鼠标装饰参考cursor/preview/logo-1-12.png，目前鼠标装饰缺少手型鼠标，烙馍主题鼠标装饰期望为烙馍卷馓子，中国红主题鼠标装饰为毛笔
-主题增加过年了，边框装饰为福字，同香包一样仅右上角，菜单装饰使用鞭炮
+主题增加过年啦，边框装饰为福字，同香包一样仅右上角，菜单装饰使用鞭炮，鼠标装饰为春联
 ```
