@@ -67,6 +67,7 @@ function wy_theme_palette_preload_images()
     }
     if (wy_is_checked('effects_cursor_open', false)) {
         $images = array_merge($images, array_values(wy_effects_decoration_presets('cursor')));
+        $images = array_merge($images, array_values(wy_effects_decoration_presets('cursor-pointer')));
     }
     if (wy_effects_border_open()) {
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/han-sachet.png';

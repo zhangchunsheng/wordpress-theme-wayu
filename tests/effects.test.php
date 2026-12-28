@@ -163,6 +163,11 @@ effects_assert(wy_effects_border_preset() === 'china', 'China Red should automat
 effects_assert(strpos(wy_effects_border_image_url(), 'china-knot.png') !== false, 'China Red should use the Chinese knot image.');
 effects_assert(in_array('wayu-border-china', wy_effects_body_class([]), true), 'China Red border class should be enabled.');
 effects_assert(strpos(wy_effects_menu_icon_html(), 'china-papercut-40.png') !== false, 'China Red first-paint menu should include the papercut icon.');
+effects_assert(strpos(wy_effects_decoration_url('cursor'), 'cursor-china-brush.png') !== false, 'China Red should automatically use the calligraphy brush cursor.');
+effects_assert(strpos(wy_effects_cursor_pointer_url(), 'cursor-hand-china.png') !== false, 'China Red links should use the matching hand cursor.');
+$cursor_css = wy_effects_cursor_css();
+effects_assert(strpos($cursor_css, 'cursor-china-brush.png') !== false && strpos($cursor_css, 'cursor-hand-china.png') !== false, 'Cursor CSS should include both normal and hand states.');
+effects_assert(strpos($cursor_css, '2 2,auto') !== false && strpos($cursor_css, '10 2,pointer') !== false, 'Normal and hand cursors should use their own hotspots.');
 $palette = 'default';
 effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
 $palette = 'han-xuzhou';
@@ -211,7 +216,7 @@ foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food',
 foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png', 'china-papercut-40.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
 }
-foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png'] as $decoration) {
+foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png', 'cursor-china-brush.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Arrow cursor resource is missing: ' . $decoration);
 }
 foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $cursor) {
@@ -219,7 +224,12 @@ foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $c
     effects_assert(strpos($svg, 'M6 2 6 25') !== false && strpos($svg, 'stroke-linejoin="round"') !== false, 'Cursor should use an upper-left arrow shape, not a square icon.');
 }
 $luomoCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/cursor-luomo.svg');
-effects_assert(strpos($luomoCursor, 'M2 1 5 24') !== false, 'Luomo wrap cursor should point from upper-left to lower-right.');
+effects_assert(strpos($luomoCursor, 'M3 2c6 1') !== false && strpos($luomoCursor, 'a95e1e') !== false, 'Luomo cursor should depict a diagonal wrap with sanzi texture.');
+$chinaCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/cursor-china-brush.svg');
+effects_assert(strpos($chinaCursor, 'M2 2c4') !== false && strpos($chinaCursor, '#a91824') !== false, 'China Red cursor should depict a diagonal calligraphy brush.');
+foreach (['cursor-hand-default.png', 'cursor-hand-leaf.png', 'cursor-hand-blossom.png', 'cursor-hand-han.png', 'cursor-hand-luomo.png', 'cursor-hand-china.png'] as $hand) {
+    effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $hand), 'Hand cursor resource is missing: ' . $hand);
+}
 effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/luomo-aozi.png'), 'Luomo aozi image is missing.');
 effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/china-knot.png'), 'Chinese knot image is missing.');
 effects_assert(wy_effects_sanitize_options(['effects_border_preset' => 'china'])['effects_border_preset'] === 'china', 'China border preset should survive settings sanitization.');

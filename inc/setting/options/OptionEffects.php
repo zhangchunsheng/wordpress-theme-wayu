@@ -178,9 +178,10 @@ class OptionEffects extends BaseOptionItem
                         ['label' => __('清新叶子', WAYU), 'value' => 'leaf'],
                         ['label' => __('浅粉樱花', WAYU), 'value' => 'blossom'],
                         ['label' => __('烙馍卷馓子', WAYU), 'value' => 'luomo-wrap'],
+                        ['label' => __('中国毛笔', WAYU), 'value' => 'china-brush'],
                         ['label' => __('自定义图片地址', WAYU), 'value' => 'custom'],
                     ],
-                    'tips' => __('预设图标均为 32×32，烙馍主题使用烙馍卷馓子箭头，其他主题自动匹配装饰', WAYU),
+                    'tips' => __('预设图标均为 32×32，普通区域使用主题装饰，链接和按钮自动使用手型指针；烙馍主题为卷馓子，中国红为毛笔', WAYU),
                 ],
                 [
                     'id' => 'effects_cursor_url',

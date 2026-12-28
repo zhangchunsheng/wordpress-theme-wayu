@@ -1004,17 +1004,23 @@ class Wayu {
                 'soft-green': 'leaf',
                 'light-pink': 'blossom',
                 'han-xuzhou': 'han-seal',
-                'luomo-xuzhou': 'luomo-wrap'
+                'luomo-xuzhou': 'luomo-wrap',
+                'china-red': 'china-brush'
             };
             const preset = cursorMap[palette] || 'fish';
             const url = decorations.cursor ? decorations.cursor[preset] : '';
             if (url) {
+                const pointerUrl = decorations.cursorPointers
+                    ? (decorations.cursorPointers[preset] || decorations.cursorPointers.fish || url)
+                    : url;
                 let style = $('#wayu-dynamic-cursor');
                 if (!style.length) {
                     style = $('<style id="wayu-dynamic-cursor"></style>');
                     $('head').append(style);
                 }
-                style.text('body.wayu-effects-custom-cursor,body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button{cursor:url("' + encodeURI(url) + '") 2 2,auto}');
+                const normalCss = 'body.wayu-effects-custom-cursor{cursor:url("' + encodeURI(url) + '") 2 2,auto}';
+                const pointerCss = 'body.wayu-effects-custom-cursor a,body.wayu-effects-custom-cursor button,body.wayu-effects-custom-cursor [role="button"],body.wayu-effects-custom-cursor input[type="button"],body.wayu-effects-custom-cursor input[type="submit"],body.wayu-effects-custom-cursor input[type="reset"],body.wayu-effects-custom-cursor select,body.wayu-effects-custom-cursor summary{cursor:url("' + encodeURI(pointerUrl) + '") 10 2,pointer}';
+                style.text(normalCss + pointerCss);
             }
         } else {
             $('#wayu-dynamic-cursor').remove();

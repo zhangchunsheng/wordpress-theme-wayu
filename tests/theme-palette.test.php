@@ -105,6 +105,8 @@ palette_assert(strpos($script, "'han-xuzhou': 'han-stone'") !== false && strpos(
 palette_assert(strpos($script, "'luomo-xuzhou': 'luomo-rack'") !== false && strpos($script, "'luomo-xuzhou': 'luomo-wrap'") !== false, 'Luomo palette should map to rack and wrap cursor decorations.');
 palette_assert(strpos($script, "'luomo-xuzhou': 'luomo'") !== false, 'Luomo palette should switch to the aozi border decoration.');
 palette_assert(strpos($script, "'china-red': 'china-papercut'") !== false && strpos($script, "'china-red': 'china'") !== false, 'China Red should map to papercut menus and Chinese knot borders.');
+palette_assert(strpos($script, "'china-red': 'china-brush'") !== false, 'China Red should use the calligraphy brush cursor.');
+palette_assert(strpos($script, 'decorations.cursorPointers') !== false && strpos($script, '10 2,pointer') !== false, 'Interactive elements should use the hand cursor hotspot.');
 palette_assert(strpos($script, "addClass('wayu-han-decor')") !== false, 'Han border class should update with the selected palette.');
 palette_assert(strpos($script, 'wayu-dynamic-cursor') !== false, 'Cursor image should update dynamically with the palette.');
 palette_assert(strpos($script, '--wy-border-image') !== false, 'Border images should update dynamically with the palette.');
