@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <path d="m4 2 7 1 18 23-5 4L6 8Z" fill="#c81623" stroke="#7e1b16" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m6 5 4 1 15 20-2 1Z" fill="none" stroke="#f2c14e" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="m4 2 7 1 1 4-7-1ZM24 25l5-2 1 3-5 4-2-2Z" fill="#f2c14e" stroke="#9c6c17" stroke-width="1"/>
+  <text x="14" y="17" fill="#f2c14e" font-family="Songti SC,STSong,SimSun,serif" font-size="10" font-weight="700" transform="rotate(-40 14 17)" text-anchor="middle">春</text>
+  <path d="m13 20 4 3M11 17l4 3" stroke="#f2c14e" stroke-width=".8" opacity=".75"/>
+</svg>

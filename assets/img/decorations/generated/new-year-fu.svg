@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <path d="m96 13 82 83-82 83-82-83Z" fill="#c81623" stroke="#a5101b" stroke-width="4"/>
+  <path d="m96 25 70 71-70 70-70-70Z" fill="none" stroke="#f2c14e" stroke-width="4"/>
+  <path d="m96 33 62 63-62 62-62-62Z" fill="none" stroke="#f2c14e" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+  <text x="96" y="127" text-anchor="middle" fill="#f2c14e" font-family="Songti SC,STSong,SimSun,serif" font-size="112" font-weight="700">福</text>
+  <g fill="#f2c14e">
+    <path d="m96 3 5 7-5 7-5-7ZM189 96l-7 5-7-5 7-5ZM96 189l-5-7 5-7 5 7ZM3 96l7-5 7 5-7 5Z"/>
+  </g>
+</svg>
