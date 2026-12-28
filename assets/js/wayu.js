@@ -933,9 +933,9 @@ class Wayu {
         const decorations = this.data.params.effect_decorations || {};
         const body = $('body');
         const border = decorations.border || {};
-        const borderMap = {'default': 'none', 'soft-green': 'leaf', 'light-pink': 'blossom', 'han-xuzhou': 'han', 'luomo-xuzhou': 'luomo'};
+        const borderMap = {'default': 'none', 'soft-green': 'leaf', 'light-pink': 'blossom', 'han-xuzhou': 'han', 'luomo-xuzhou': 'luomo', 'china-red': 'china'};
         const borderPreset = border.preset === 'theme' ? (borderMap[palette] || 'solid') : border.preset;
-        ['han', 'luomo', 'leaf', 'blossom', 'solid', 'dashed', 'custom'].forEach((preset) => {
+        ['han', 'luomo', 'china', 'leaf', 'blossom', 'solid', 'dashed', 'custom'].forEach((preset) => {
             body.removeClass('wayu-border-' + preset);
         });
         body.removeClass('wayu-han-decor wayu-border-image');
@@ -965,7 +965,8 @@ class Wayu {
                 'soft-green': 'leaf',
                 'light-pink': 'blossom',
                 'han-xuzhou': 'han-stone',
-                'luomo-xuzhou': 'luomo-rack'
+                'luomo-xuzhou': 'luomo-rack',
+                'china-red': 'china-papercut'
             };
             const preset = menuMap[palette] || 'fish';
             const url = decorations.menuPreset === 'theme'

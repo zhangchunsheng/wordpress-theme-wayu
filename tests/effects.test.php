@@ -157,6 +157,12 @@ effects_assert(wy_effects_border_preset() === 'luomo', 'Luomo palette should aut
 effects_assert(strpos(wy_effects_border_image_url(), 'luomo-aozi.png') !== false, 'Luomo border should use the aozi image.');
 effects_assert(in_array('wayu-border-luomo', wy_effects_body_class([]), true), 'Luomo border class should be enabled.');
 effects_assert(strpos(wy_effects_menu_icon_html(), 'luomo-guoqiangzi-40.png') !== false, 'Luomo first-paint menu should include its icon directly.');
+$palette = 'china-red';
+effects_assert(strpos(wy_effects_decoration_url('menu'), 'china-papercut-40.png') !== false, 'China Red should automatically use the papercut menu icon.');
+effects_assert(wy_effects_border_preset() === 'china', 'China Red should automatically use the Chinese knot border preset.');
+effects_assert(strpos(wy_effects_border_image_url(), 'china-knot.png') !== false, 'China Red should use the Chinese knot image.');
+effects_assert(in_array('wayu-border-china', wy_effects_body_class([]), true), 'China Red border class should be enabled.');
+effects_assert(strpos(wy_effects_menu_icon_html(), 'china-papercut-40.png') !== false, 'China Red first-paint menu should include the papercut icon.');
 $palette = 'default';
 effects_assert(wy_effects_border_preset() === 'none', 'Default palette should preserve the original border.');
 $palette = 'han-xuzhou';
@@ -202,7 +208,7 @@ effects_assert(is_file(__DIR__ . '/../assets/music/徐州味道.mp3') && filesiz
 foreach (['xuzhou-han-ambient', 'fresh-morning', 'warm-acoustic', 'xuzhou-food', 'xuzhou-han-culture', 'xuzhou-city-life', 'xuzhou-feast'] as $track) {
     effects_assert(is_file(__DIR__ . '/../assets/music/' . $track . '.mp3') && filesize(__DIR__ . '/../assets/music/' . $track . '.mp3') > 100000, 'Generated music track is missing: ' . $track);
 }
-foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png'] as $decoration) {
+foreach (['han-menu-cloud-40.png', 'han-stone-40.png', 'leaf-menu-40.png', 'blossom-menu-40.png', 'wayu-fish-cursor-40.png', 'luomo-guoqiangzi-40.png', 'china-papercut-40.png'] as $decoration) {
     effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/small/' . $decoration), 'Optimized menu icon is missing: ' . $decoration);
 }
 foreach (['cursor-han.png', 'cursor-default.png', 'cursor-leaf.png', 'cursor-blossom.png', 'cursor-luomo.png'] as $decoration) {
@@ -215,6 +221,8 @@ foreach (['cursor-han', 'cursor-default', 'cursor-leaf', 'cursor-blossom'] as $c
 $luomoCursor = file_get_contents(__DIR__ . '/../assets/img/decorations/generated/cursor-luomo.svg');
 effects_assert(strpos($luomoCursor, 'M2 1 5 24') !== false, 'Luomo wrap cursor should point from upper-left to lower-right.');
 effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/luomo-aozi.png'), 'Luomo aozi image is missing.');
+effects_assert(is_file(__DIR__ . '/../assets/img/decorations/generated/china-knot.png'), 'Chinese knot image is missing.');
+effects_assert(wy_effects_sanitize_options(['effects_border_preset' => 'china'])['effects_border_preset'] === 'china', 'China border preset should survive settings sanitization.');
 $release = file_get_contents(__DIR__ . '/../scripts/package-release.sh');
 effects_assert(strpos($release, 'assets/dist/js/effects.min.js') !== false, 'Release must include the effects loader.');
 effects_assert(strpos($release, 'assets/music') !== false, 'Release must include music assets.');

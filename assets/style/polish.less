@@ -179,6 +179,47 @@ body.wayu-palette-luomo-xuzhou:not(.wayu-dark) {
   }
 }
 
+body.wayu-palette-china-red:not(.wayu-dark) {
+  --wy-c-primary: #c81623;
+  --wy-c-font: #3d2926;
+  --wy-c-sub: #80645f;
+  --wy-bg-body: #fff7f2;
+  --wy-bg-card: #fffdfa;
+  --wy-bg-box: #fffdfa;
+  --wy-bg-light: #fffaf5;
+  --wy-bg-grey: #f5e8df;
+  --wy-c-input-bg: #f9ece5;
+  --wy-bg-box-content: #f7ebe3;
+  --wy-c-border: #e7c2b5;
+  --wy-bg-header: rgb(255 247 242 / 88%);
+  --wy-c-block-shadow: rgb(139 49 38 / 12%);
+  --bs-body-color: var(--wy-c-font);
+  --bs-body-color-rgb: 61, 41, 38;
+  --bs-body-bg: var(--wy-bg-body);
+  --bs-body-bg-rgb: 255, 247, 242;
+  --bs-emphasis-color: var(--wy-c-font);
+  --bs-emphasis-color-rgb: 61, 41, 38;
+  --bs-secondary-bg: var(--wy-bg-grey);
+  --bs-secondary-bg-rgb: 245, 232, 223;
+  --bs-tertiary-bg: var(--wy-bg-box-content);
+  --bs-tertiary-bg-rgb: 247, 235, 227;
+  --bs-primary: var(--wy-c-primary);
+  --bs-primary-rgb: 200, 22, 35;
+  --bs-link-color: var(--wy-c-primary);
+  --bs-link-hover-color: #98101a;
+  --bs-border-color: var(--wy-c-border);
+
+  #header,
+  #header-box {
+    border-bottom: 2px solid #d5a43a;
+  }
+
+  .p-block,
+  .widget {
+    border-color: #e7c2b5;
+  }
+}
+
 body.wayu-border-image {
   #posts .post-item,
   #posts .post-item-block,
@@ -238,6 +279,32 @@ body.wayu-border-luomo {
       height: 50%;
       aspect-ratio: 1;
       background: url("../../img/decorations/generated/luomo-aozi.png") center / contain no-repeat;
+      opacity: .3;
+      pointer-events: none;
+    }
+  }
+}
+
+body.wayu-border-china {
+  #posts .post-item,
+  #posts .post-item-block,
+  .widget {
+    position: relative;
+    border: 1px solid transparent;
+    border-image: none;
+    background-image: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 1;
+      width: auto;
+      max-width: 50%;
+      height: 50%;
+      aspect-ratio: 1;
+      background: url("../../img/decorations/generated/china-knot.png") center / contain no-repeat;
       opacity: .3;
       pointer-events: none;
     }

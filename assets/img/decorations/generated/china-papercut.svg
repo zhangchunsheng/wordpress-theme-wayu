@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g fill="#c81623" fill-rule="evenodd">
+    <path id="petal" d="M32 30C20 23 20 11 32 5c12 6 12 18 0 25Zm0-7c4-3 4-9 0-12-4 3-4 9 0 12Z"/>
+    <use href="#petal" transform="rotate(45 32 32)"/>
+    <use href="#petal" transform="rotate(90 32 32)"/>
+    <use href="#petal" transform="rotate(135 32 32)"/>
+    <use href="#petal" transform="rotate(180 32 32)"/>
+    <use href="#petal" transform="rotate(225 32 32)"/>
+    <use href="#petal" transform="rotate(270 32 32)"/>
+    <use href="#petal" transform="rotate(315 32 32)"/>
+    <path d="m32 24 8 8-8 8-8-8Zm0 5 3 3-3 3-3-3Z"/>
+    <path d="m32 1 4 4-4 4-4-4ZM63 32l-4 4-4-4 4-4ZM32 63l-4-4 4-4 4 4ZM1 32l4-4 4 4-4 4Z"/>
+  </g>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#c81623" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg>

@@ -23,6 +23,10 @@ function wy_theme_palette_options()
             'label' => __('烙馍主题', WAYU),
             'color' => '#b86b32',
         ],
+        'china-red' => [
+            'label' => __('中国红', WAYU),
+            'color' => '#c81623',
+        ],
     ];
 }
 
@@ -67,6 +71,7 @@ function wy_theme_palette_preload_images()
     if (wy_effects_border_open()) {
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/han-sachet.png';
         $images[] = wy_get_static_url() . '/assets/img/decorations/generated/luomo-aozi.png';
+        $images[] = wy_get_static_url() . '/assets/img/decorations/generated/china-knot.png';
         $image = wy_effects_border_image_url();
         if ($image !== '') {
             $images[] = $image;
